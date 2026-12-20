@@ -1,0 +1,55 @@
+# Requirements checklist
+
+[MASTER_PROJECT_SPEC.md](MASTER_PROJECT_SPEC.md) owns requirement definitions and acceptance criteria. Check an item only after its acceptance criteria pass and the evidence is recorded. Canceled or superseded requirements retain their ID and an approved change reference.
+
+## Essential
+
+- [ ] **REG-01** Restaurant and branch identities and locations.
+- [ ] **REG-02** Practices, inspections, hygiene records and verification.
+- [ ] **REG-03** Versioned menus, recipes, supplier links, purchases and deliveries.
+- [ ] **REG-04** Periodic verification and updates on changes.
+- [ ] **SUP-01** Supplier, ingredient, product, batch and origin registration.
+- [ ] **SUP-02** Delivery history and bidirectional tracing.
+- [ ] **IN-01** Seven-question complaint and multiple exposures.
+- [ ] **IN-02** Approximate times, unknown answers and informal establishments.
+- [ ] **IN-03** Consent-based approximate location and manual entry.
+- [ ] **IN-04** Complaint ID, status, follow-up and verified advisories.
+- [ ] **IN-05** Hospital uploads and structured evidence with extraction provenance.
+- [ ] **IN-06** Laboratory intake across sample types and result states.
+- [ ] **IN-07** Hospital and laboratory acknowledgements and scoped requests.
+- [ ] **DATA-01** Normalization, raw value retention and retrieval.
+- [ ] **DATA-02** Entity matching and reviewable duplicate case detection.
+- [ ] **DATA-03** Validation, missing information and contradiction handling.
+- [ ] **DATA-04** Evidence provenance and historical versions.
+- [ ] **SCI-01** Independently versioned, authoritative scientific reference catalog.
+- [ ] **INV-01** Symptom and incubation compatibility.
+- [ ] **INV-02** Temporal and geographical candidate outbreak detection.
+- [ ] **INV-03** Exposure reconstruction and historical supply-chain graph.
+- [ ] **INV-04** Competing hypothesis ranking and insufficient-evidence outcome.
+- [ ] **INV-05** Investigation recommendations by information value and feasibility.
+- [ ] **REP-01** Evidence-linked investigation report.
+- [ ] **REP-02** PDF and versioned JSON exports.
+- [ ] **REP-03** Evidence feedback, reassessment and report versioning.
+- [ ] **SAFE-01** De-identification, access controls and auditability.
+- [ ] **SAFE-02** Scientific claim boundaries and finding labels.
+- [ ] **SAFE-03** Stakeholder and regulatory boundaries.
+
+## Advanced
+
+- [ ] **INV-06** Cohort and case-control statistics.
+- [ ] **INV-07** Probabilistic ranking and sensitivity analysis.
+- [ ] **INV-08** Quantified investigation recommendation priority.
+- [ ] **DATA-05** OCR with human verification.
+
+## Simulated integrations
+
+- [ ] **SIM-01** Authorized hospital API intake in a sandbox.
+- [ ] **SIM-02** Simulated agency delivery and investigation feedback.
+
+## Phase verification log
+
+When a phase closes, update this checklist and [PROJECT_STATUS.md](PROJECT_STATUS.md) in the same change. Record the date, IDs reviewed, version or commit reference, verification artifacts and any unresolved criteria.
+
+| Phase | IDs and evidence | Result |
+| --- | --- | --- |
+| 0 | Requirements baseline and six planning documents. | Documentation delivered. All 35 application requirements await verification. |
