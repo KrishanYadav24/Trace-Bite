@@ -53,3 +53,4 @@ When a phase closes, update this checklist and [PROJECT_STATUS.md](PROJECT_STATU
 | Phase | IDs and evidence | Result |
 | --- | --- | --- |
 | 0 | Requirements baseline and six planning documents. | Documentation delivered. All 35 application requirements await verification. |
+| Architecture · 2026-12-21 | All 35 IDs reviewed for design coverage in [architecture v1.0](SYSTEM_ARCHITECTURE.md), the [API contract](API_SPECIFICATION.md), [security design](SECURITY_DESIGN.md) and [repository plan](REPOSITORY_STRUCTURE.md). | Validated ID coverage, Markdown links and tables, and all nine Mermaid diagrams with the Mermaid parser. Application acceptance criteria remain unverified and checklist items remain open. |
