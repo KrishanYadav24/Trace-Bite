@@ -1,0 +1,219 @@
+{
+  "is_synthetic": true,
+  "records": [
+    {
+      "is_synthetic": true,
+      "source_id": "d1a4a9da-4c3c-512d-9dd8-b2771e1f3c02",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-01T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "3cc05feb-41a9-5cda-82e6-abcdddcd9ecf",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-01T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "15db9627-d6d0-555f-8277-0b8474007399",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-08T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "3287d8d0-1afe-5f96-bf50-ba6236a4d877",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-08T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "5df40beb-70e3-5da3-9c69-eb7e113fd2c9",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-15T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "e75a8cd5-1daf-51cb-ac17-d32890d37f63",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-15T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "95392d06-6698-59a7-9a68-2d111a56aade",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-22T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "40fda878-b395-53e9-90e7-dfae93aed2c2",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-22T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "b5d64aa2-bad5-57fe-804f-ac2b7028debc",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": null
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "7f70a79b-ce13-50a5-95e9-205758abbc50",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": null
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "048a690e-2bf0-5c4e-9d57-95eba99df2e7",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-07-06T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "b5a01a75-3000-509f-a1e2-2945b184948f",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-07-06T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "8a52ba98-62ac-5751-8d96-adf6ac6e6171",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-01T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "b37777c9-1e62-5e20-bac9-2370d85cfc25",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-06-08T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "09f5c03a-da15-52e9-87b6-50a0cf5a93e6",
+      "kind": "hospital",
+      "symptoms": [
+        "nausea"
+      ],
+      "suspected_diagnosis": "Undifferentiated GI illness",
+      "onset": "2025-07-06T21:00:00+00:00"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "cdc2ce68-be8e-5df4-b3ae-5be5b2079084",
+      "kind": "laboratory",
+      "sample_ref": "8952d8d3-ca6c-53de-b245-4c11f66b1afe",
+      "outcome": "positive",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "4b98a1a0-970e-5373-b133-0f453f3c06c5",
+      "kind": "laboratory",
+      "sample_ref": "8952d8d3-ca6c-53de-b245-4c11f66b1afe",
+      "outcome": "negative",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "eec7f333-c274-570a-8101-822da3d41b47",
+      "kind": "laboratory",
+      "sample_ref": "ac4edf74-81f8-5bf2-801d-7617317f80b2",
+      "outcome": "inconclusive",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "8fd2ab52-5e3d-52f1-8011-f2d68d61261b",
+      "kind": "laboratory",
+      "sample_ref": "47a297f6-7167-5915-8ac6-94500281aa4d",
+      "outcome": "positive",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "b91e500f-ac38-5a59-b890-4260b45ab2c6",
+      "kind": "laboratory",
+      "sample_ref": "4505ca63-d36d-5462-8a57-b8b2a7e363aa",
+      "outcome": "inconclusive",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "a380f314-1f55-5f46-9543-0c80807d0de1",
+      "kind": "laboratory",
+      "sample_ref": "06fdd388-a4bc-5f59-baff-b0c71cac29a4",
+      "outcome": "positive",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "36ebce5b-dc58-577b-b4c2-3e5a690047d3",
+      "kind": "laboratory",
+      "sample_ref": "7d5ba920-02c2-5e53-98ab-075ac2fa45df",
+      "outcome": "pending",
+      "method": "Synthetic panel"
+    },
+    {
+      "is_synthetic": true,
+      "source_id": "34e434d4-6974-5eee-9bfe-8b6a3c97d139",
+      "kind": "laboratory",
+      "sample_ref": "5c30364c-84cc-5000-94e0-244e374eb7f8",
+      "outcome": "negative",
+      "method": "Synthetic panel"
+    }
+  ]
+}

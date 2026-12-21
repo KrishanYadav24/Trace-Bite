@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: trace_bite
+      POSTGRES_USER: trace_bite
+      POSTGRES_PASSWORD: "${TRACE_BITE_DB_PASSWORD:?Set TRACE_BITE_DB_PASSWORD for the local database}"
+    ports:
+      - "127.0.0.1:${TRACE_BITE_DB_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trace_bite -d trace_bite"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - trace_bite_db:/var/lib/postgresql/data
+
+volumes:
+  trace_bite_db:

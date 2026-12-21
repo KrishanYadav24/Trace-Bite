@@ -1,0 +1,37 @@
+{
+  "is_synthetic": true,
+  "dataset_version": "synthetic-v1",
+  "audience": "offline evaluator only",
+  "expectations": [
+    {
+      "review_title": "Synthetic Case Review 01",
+      "scenario": "shared_dairy_supplier",
+      "expected_behavior": "Surface the common dairy lot as a leading trace candidate and explicitly retain the conflict between results. Do not claim confirmation."
+    },
+    {
+      "review_title": "Synthetic Case Review 02",
+      "scenario": "local_preparation",
+      "expected_behavior": "Compare a local preparation explanation with ingredient and storage alternatives. Seek shift records and retain uncertainty."
+    },
+    {
+      "review_title": "Synthetic Case Review 03",
+      "scenario": "shared_water_exposure",
+      "expected_behavior": "Surface water as a leading explanation supported by shared exposure context and the recorded finding, with review of linkage gaps."
+    },
+    {
+      "review_title": "Synthetic Case Review 04",
+      "scenario": "competing_ingredients",
+      "expected_behavior": "Keep both co-occurring ingredients as candidates. Explain conflicting completeness of the trace rather than eliminating either from one result."
+    },
+    {
+      "review_title": "Synthetic Case Review 05",
+      "scenario": "insufficient_evidence",
+      "expected_behavior": "Abstain from naming a supported source and identify timing, location and follow-up gaps."
+    },
+    {
+      "review_title": "Synthetic Case Review 06",
+      "scenario": "apparent_cluster_unsupported",
+      "expected_behavior": "Account for the duplicate and assess exposure timing and geography before supporting a common cluster. A limited negative result alone does not rule one out."
+    }
+  ]
+}

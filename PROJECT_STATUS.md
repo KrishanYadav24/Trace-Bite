@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Architecture design complete · Phase 1 implementation pending |
+| Current phase | Phase 1 · Database and synthetic evidence foundation complete |
 | Phase 0 delivery | Six planning documents prepared |
-| Architecture | v1.0 proposed, based on the requested technology stack |
-| Baseline | v1.0 prepared from the project brief, pending Team 59 review |
-| Application | Implementation has not started |
+| Architecture | v1.0 approved for the database foundation |
+| Baseline | Approved master specification v1.0 |
+| Application | PostgreSQL persistence implemented. Stakeholder interfaces, service authorization and investigation workflows remain pending. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -21,11 +21,13 @@
 - [API specification](API_SPECIFICATION.md)
 - [Security and privacy design](SECURITY_DESIGN.md)
 - [Repository structure](REPOSITORY_STRUCTURE.md)
+- [PostgreSQL schema, ER diagram, data dictionary and setup](DATABASE_DESIGN.md)
+- [Synthetic dataset and evaluator separation](SYNTHETIC_DATASET_SPEC.md)
 - This project status record
 
 ## Next phase
 
-Phase 1 establishes the evidence foundation and registries when implementation is authorized. The roadmap lists its verification gate. Confirm deployment parameters, dependency versions, data retention and the PyMuPDF distribution licensing decision before depending on the deployment or accepting authorized records.
+Continue Phase 1 with the registry and evidence application services, scoped authorization and retention decisions. Verify the master specification's acceptance criteria through the stakeholder workflow before closing those requirements. The database verification used local PostgreSQL 17.12. Docker Compose execution remains unverified on this host.
 
 ## Update convention
 
@@ -35,3 +37,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | --- | --- |
 | 0 | Documentation prepared. Implementation and application acceptance testing are pending. |
 | Architecture · 2026-12-21 | v1.0 documents the 15 layers, planned API, stakeholder access controls, offline analysis, Mermaid workflows and target repository structure. Implementation and application acceptance testing are pending. |
+| Phase 1 database · 2026-12-21 | Alembic revision `0002` and fixture `synthetic-v1` validated on PostgreSQL 17.12. Verified migration rollback and upgrade, model parity, deterministic seeding and exports, and database integrity. |

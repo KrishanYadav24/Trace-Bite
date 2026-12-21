@@ -1,0 +1,201 @@
+is_synthetic,complaint_id,case_id,symptomatic,venue_kind,reported_food,area,consumed_at
+True,5cbcf3da-90de-53af-980b-ae4e3e88e52c,35841046-7328-50c8-988d-9431c141d424,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-01T12:00:00+00:00
+True,fb689c44-e39c-52e7-a57e-ec5de7e6faad,7183893c-0a0c-5d0f-b9d6-5090ee7f60ed,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-02T12:00:00+00:00
+True,632073b6-baf8-5331-a404-03d146516807,56e831db-73c0-5a7f-a018-e5ef8440b34b,True,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-01T12:00:00+00:00
+True,62a58ad0-e2a4-59fe-8498-f841ce6c8dd9,f552477d-6df7-5ed2-8d13-c31627225214,False,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-02T12:00:00+00:00
+True,63cc63d1-3018-5405-b489-3aa1c133f2c3,b8bc8086-dc7c-5dc2-aa4e-4e2a81630817,False,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-01T12:00:00+00:00
+True,4410403c-f721-52f9-b7f8-a6efae52eca5,02311aae-6e53-51b8-86e0-b6dddc16e770,True,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-02T12:00:00+00:00
+True,8f8883ab-8141-5b2c-b02e-6c1ebc202936,c0ebbcaf-7e67-5847-a734-ea1edce7b991,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-01T12:00:00+00:00
+True,2cf71e12-7c29-5224-8353-9154309f9d02,19e4f6a0-0462-52b1-ac9b-3ccf52bb7136,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-02T12:00:00+00:00
+True,b7b83d45-0d13-59ea-96dc-27e9913ae397,69d27585-4a41-57ac-a8b1-5b815a55dc93,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-01T12:00:00+00:00
+True,337b10c2-85dd-5e6a-879c-a50bb8feb788,be2c3d86-0fd7-5cc0-acd6-2b1b91c1bf73,False,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-02T12:00:00+00:00
+True,f63c54ed-7502-57a6-8e07-d03305c77251,c704b932-d134-5cc0-bad2-5728d3e6c672,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-01T12:00:00+00:00
+True,2aa9daee-4e75-544d-83ba-238feefabab0,c14fc1df-9004-53e9-a4d8-3f9fb8bd9840,True,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-02T12:00:00+00:00
+True,bfb6f15a-ece4-51c2-9f25-0b051dcf8ce2,117b6ac3-d180-5189-b2d4-dc95ce6b7938,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-01T12:00:00+00:00
+True,c9028cb4-60b8-523a-816b-1df60c865c96,948fd50a-9e09-5b8e-a295-d431e5bb6685,False,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-02T12:00:00+00:00
+True,3be32d4f-6349-52ed-b93e-a978f5881fc9,c71b1cff-b838-529b-81bb-20c8d5712430,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-01T12:00:00+00:00
+True,bf6923be-0b4a-5a43-9109-93f596e7ae56,b13c93e3-3183-54e8-a06c-6fc5ae828c99,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-02T12:00:00+00:00
+True,02a9885a-d6fc-5482-8c16-ca9510a5994a,54ae7ad9-6409-547a-8990-4645f1b7d754,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-01T12:00:00+00:00
+True,83db0ffc-2bc7-5e4d-8995-036ecf6f5b52,268ec664-7b5b-5c23-affe-634ffe1813f4,True,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-02T12:00:00+00:00
+True,e115c820-ffeb-559e-8cda-33c0d7b21f76,83c9939a-0337-5a51-a0c9-2455dd7663b1,False,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-01T12:00:00+00:00
+True,1188c55c-b188-54a7-8d70-59b038814c53,8c0701e8-5617-53c5-bb51-40b21509b7fd,False,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-02T12:00:00+00:00
+True,2a7b4365-8d55-5b78-b319-3fb74090d070,155e7cbc-7d39-51c1-877c-309aae2d63b3,True,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-01T12:00:00+00:00
+True,063fcda0-e83f-59b0-aae7-dd30835f0134,eec76e03-a702-55b8-b166-31403cb0f0c2,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-02T12:00:00+00:00
+True,f229e86e-75f1-5e49-a70a-2d3fddaa4c35,348ecd18-c065-51dd-830d-15c9203f7322,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-01T12:00:00+00:00
+True,81c45b3d-88d3-5cf7-a0df-ed7bbf958146,5e48041f-88fa-5ba5-b40e-21668061b01c,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-02T12:00:00+00:00
+True,e0f98c8f-5954-5e53-84ea-3991b79abb77,f7806dd4-9ea3-5d84-9a37-2dcbdc2fcdfc,False,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-01T12:00:00+00:00
+True,13d77610-2b30-5f07-9bbc-2807760ed39e,3ea92dec-ed04-572b-8c0b-0cb111509ca3,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-02T12:00:00+00:00
+True,26e3b1f2-d495-5b22-8d5c-8a7953b619f6,a9d8af1a-95d2-5e72-be01-6c861a1b0a68,True,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-01T12:00:00+00:00
+True,067a5d47-e503-54c0-a2c4-b40bc456d35b,4322e704-e987-58ee-916e-e061afe70f9b,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-06-02T12:00:00+00:00
+True,b418b026-63fe-5cc9-9c0d-3a8c0f718581,6f71c059-0da2-5b25-ab3e-a484a90969a8,False,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-06-01T12:00:00+00:00
+True,bfc54088-0c04-5ce4-adad-1940013141f1,cdf06c77-7e08-5de5-bb38-4c8d2c5752b5,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-06-02T12:00:00+00:00
+True,23881cb8-6aea-5577-bcda-2b40d5e8060c,4bd83505-d931-52d8-8f10-7e2e6242a66e,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,da4a60e7-6831-5479-9b8c-db7ea2cfbdc1,6a00fb28-0013-595c-a44c-b7d8fc136a39,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,314f9335-d2d8-5b7a-ae9e-71573d31d42f,b3f466fe-7876-5089-8d4a-c149ff88a78a,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,792fbdef-7048-58dc-a7fd-fb1ffe2ba0a2,713db66f-1b0f-58c5-8c92-a776ad28239b,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,c1cac3aa-f4de-5cd2-a485-ae468b13fcdd,1247dc0e-910a-5e63-81c3-9850a777e388,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,10af933b-2e41-53f9-ae4f-85b1d57bcaf0,0cd02718-1aca-57bb-99bb-f208441b8181,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,48e5dd72-8a82-5847-b499-edda8f823a09,6d164790-b0ec-59e7-bf53-6368817c78ad,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,4f6bfa24-9d50-5675-868f-bae987cbe21a,e88314f8-bc1c-56ab-8777-089847de7723,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,6581db06-3220-5bd6-b4bc-7b6a22479c96,fe606379-e8d7-5914-b638-83362fa0835c,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,267b9765-4886-5f4e-9561-3543e1e039e8,3eb9a225-f8a7-5e19-8296-6ec5696f9d8b,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,1f66c1b0-b07a-59d3-8404-0191e5a7679d,43937c52-fdcf-519f-bcfd-11a5357a8d14,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,c8b1cda8-6eec-5df9-832d-459a0b856993,117e1a56-92a4-53ad-bf30-949573a2084f,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,3c735c20-5a6e-58d5-964b-da85b73a02ed,f8ef4baa-09cc-55de-981f-6ae24dcbb57e,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,a3635873-9eef-571e-aebc-c45842be52bf,6ea5510d-9acf-51fb-adac-ab53961a7428,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,d652295d-6999-576d-9337-af0bacb0f8a0,1eb25dd4-c4f2-5452-a729-25726c83849e,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,c1de670d-905e-57bf-9272-95cf7ec18a66,cc9a79c1-f7c2-5a3f-93da-7b10de1bb04f,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,f08fe319-b485-5614-95af-42aae4abd910,8fb63b68-c54f-5cd4-aada-d4cbd3995aae,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,209f7eec-f054-5361-89d6-b469d307e04a,0b2b887f-5d46-51bb-b695-8ea3a0a50f09,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,04842348-dbe2-50a7-b6b7-9df97ad1615b,88cb9b6f-9c33-58a6-97a1-e859b8e8e49a,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,a2fd73a0-d88f-5357-8d0a-2533ac2c49a9,c7c3ee02-a695-5c25-94eb-a043717b7fa1,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,b9700baa-e6ad-5e9c-9566-d1aab759cb39,81d9f6ab-48bd-5c1d-86bb-c795c0dadb13,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,015e43b6-03b4-5e86-a9dc-2f13ebae531b,c77191a9-b89f-5c88-b1d4-d879f46f2b7b,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,60b3b4fa-cb72-5709-af17-9bf586f85a7c,e8d3f29b-5e72-53ff-9909-d5c066605fb6,True,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,982ceb43-9ff5-593d-b69b-94694ed264f4,177dab32-4349-5ac1-919e-1db40814e560,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-09T12:00:00+00:00
+True,edff8f1a-ea4c-5d23-8cd1-8e18a6fe485a,db7abda4-8c0e-5c56-bf24-042caa92f044,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-06-08T12:00:00+00:00
+True,c487c183-82aa-5f3a-8ffd-5b95ee446f6e,ce0ce0cd-e0f0-5829-b26c-fd0dd904584f,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,4342ee8d-a49e-5887-997b-e392587984d8,69836099-632f-56ba-9a38-377c1d3bbb1e,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,b4972eec-18e5-5aea-9e10-123f30847066,73d488e5-b5b2-5e04-bd59-3d5bd2b69ab6,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,e6128158-f04c-59b7-9f82-685ec492c94e,8cf343a1-37f2-54b7-b742-ae4fc1ed9288,False,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,3d469f4f-db9f-5e5c-9bb4-dce5acd91624,b24d47f6-de53-5d1e-ba43-d5814fa12f9a,False,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,3d10fb28-1c33-513c-a314-6622b2d15364,fe56ff4b-b5af-5421-a3b5-eb2021d44205,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,b7950995-4e9d-5a61-a194-75857b26cbfe,215afb33-a784-5b0a-926b-ea33282e38d9,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,f5b6d9ec-cad9-5ad7-a6ca-12b5bfaa26a0,6082c055-027e-5c76-858d-61aee495b452,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,85458a06-9e5d-5a40-ab79-932062123a9a,98509d61-3fa4-534c-b99d-4ae22c8b52d4,False,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,3ff63964-47a2-5489-960e-0063ef81f1e1,c1f40153-960c-5e30-9528-257e2500497f,False,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,cc0ef12a-7ef4-5f4d-a4dc-d36ac40d4f31,f85caa0b-a3e9-520d-bf4e-fa70db07fc98,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,18bf9038-ef2d-5c6f-a867-6bb097322899,9f990d33-204e-5366-b01a-357b7f48bf88,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,cbfbe294-d4aa-54ea-9b7f-c1e46cc13b8a,72257e40-06b6-50ee-a2e8-0631d0e2fbd2,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,83a53e70-13b2-53d2-8eb8-98c65355f92a,1478460e-5740-5f7e-ada3-daf0d6fddd0e,False,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,5e693b9c-7cb6-5e10-95ed-572b0b708224,9447fea8-29d9-597a-81fd-fa05f38aa6da,False,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,a029a7d1-52c5-5ccb-851b-f589e3f384bb,3028a9ba-8195-5731-8fe2-c47af1b49040,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,ec0c6528-e941-5e77-99b0-c6870b6c7e9e,7c8f27ae-4e18-521a-96d0-49d065e572ed,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,2fcd5227-d1b5-5331-9998-7e414ecbe5ac,f155c605-e1ad-5c86-9e71-08582b0cb5b7,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,23d17501-cf68-5840-876c-e073aa6dfa1b,657013b4-c149-50ad-b7cf-8344a84172bd,False,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,a9b94059-b33f-53b5-a82a-21600660db2b,585c16d7-9d63-5009-9ac0-b6395c36402a,False,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,1c3756cd-3077-5069-8322-3f6ff3c597fa,cb563b85-c597-5d2f-9bb5-b093a46602c0,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,1fb38c44-79b0-55a6-af78-899b74b43d1d,f119ac53-f4eb-5451-a423-1bf3b443712c,True,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,ef785a82-ebe2-5ec7-8c79-d0733b7a68bf,8c1586ee-eb6d-51c4-96ad-54d42e0c00dc,True,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,8c32e2f3-659c-5fcc-be27-05d1b9638520,3ca481a4-9c6e-5fe4-8858-7c5ef2327035,False,home,Drinking water,Synthetic Canal District,2025-06-16T12:00:00+00:00
+True,35abcaee-9b8e-5939-80de-48a8666a6bc2,1896460b-ecda-5d58-a5f2-d6870bfda062,False,home,Drinking water,Synthetic Canal District,2025-06-15T12:00:00+00:00
+True,6d465f9d-ed05-586d-a85d-0b4643dd5391,fcf699d3-e8c1-542a-896b-1d0f2143434d,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,b181806d-3719-588e-a6fd-5b1e69e8aebf,caae16d0-6a9a-56ee-a441-e2d9aa254aa4,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,2e803e3f-e20a-5ad2-96ca-e48217fc832d,b879bc5d-1c44-5783-9fb6-83573810136b,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,f6c5e3b9-4f0f-5dd7-9926-4a62c3b04350,0a4acff3-6d0e-5e2e-b6cc-b97a4ebadbe3,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,7280b800-97c0-5315-b59b-c85fe4c14144,4bc09464-9ce6-5012-aa63-bef61a9590b9,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,b7de1721-9e35-57e0-883e-7efd009345e6,8b73d022-9dd7-5119-9d25-1635ceb4425b,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,38807280-7333-50a6-8e8b-bdf38f6339d9,3b6c2605-7de4-50c1-902f-daa6f19a4fd6,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,aa92fe94-2b5e-5323-830b-0c6895497352,16e8fd96-8d58-5735-a2a3-4e0bd745c8a3,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,5b68e970-c610-51ed-9ad9-ae3abd65b609,2418eb57-3a7b-5290-a4d5-ca64e64f9c32,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,8eaa4fef-9984-5f2d-aa04-efa939151758,9d8e551c-f63e-5ec1-917e-59d4b752c484,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,326aad2d-11c5-5d38-8938-b7dfcb0fc97a,bea224a8-c92b-5757-8176-25b7e5c58362,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,479d561b-74a3-5979-a193-c6c10c3da5da,4b0e1ef5-d8d8-592b-80fd-89bd7b6ed5ef,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,0524e10d-1346-5e09-b350-a10592ac647f,2292435c-66d4-5aa1-bef9-bbfe8debe0d1,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,b79f5a0b-762c-5b92-8b9f-8afab408de44,bdb60422-ed1e-550c-bd9a-5f587c65b221,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,633400be-25e9-5f8d-8b4d-0756517ef8f4,cf897cc0-2037-543d-9a92-26e94a43fed8,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,2de72833-ff6e-5703-b08f-f9af371dfb5b,7e0bfec8-f734-587b-b07f-b6f9b309e312,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,7d5d9096-4656-5b0d-9ed3-9ac680a8cf2f,c6b2fadf-7456-5e01-8220-0f83a681e8fa,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,11d087b7-1aed-5171-a60a-9472b93a0ae6,8ed04eb4-4ae7-51c0-9fe8-463d03df1245,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,7cb98195-7c02-55e4-8851-3ab6749aaf75,4c4f81a0-b0a8-5807-a07a-3fba31d797ee,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,a30f5812-e617-5b82-a2a2-ac719336c64c,864902be-1d76-5e83-9246-96e7399213f1,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,c6593bd9-3854-5e83-9d19-df6305dddbcf,88951eb6-a64e-5893-8caf-1dfdc32bccc3,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,b059af40-58c4-54e9-86e3-1c8b8b4a04f1,5c393382-52ff-53fc-8aba-e53992edba7a,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,2d08bb17-21b5-5284-86ff-009de09c97a7,d120d6c9-86c0-5a1c-ae8f-19343c641683,True,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,a974ab25-0715-551d-85e1-980ee5c5ee64,82a1e6a3-2347-5080-aad5-60fca3309886,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-23T12:00:00+00:00
+True,1fa9a22a-581d-58cc-902f-c961f1f5e800,22bbc17e-9ef9-547b-8b98-0596f6ffecde,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-06-22T12:00:00+00:00
+True,5d6715bb-aff8-5f92-82c8-88be2bc0d1e3,06f9cd57-5978-5c5a-8e0a-def1c6eefde7,True,unknown,,,
+True,5ed1fb9a-1e70-5bde-9d13-5d0a9fafd643,a076e997-ceb6-5cb0-86f7-b362f9a9ae87,True,unknown,,,
+True,a29b2a5e-eccd-5e33-9961-852d3ac1cec3,61c0b831-b34a-5d99-ad48-2819b157d578,False,unknown,,,
+True,40f9348c-dea2-5040-8396-4e725c3c955b,682d0644-1a71-5f23-a408-9fe8728b782e,False,unknown,,,
+True,22097857-f9f9-53d1-a060-de32e7947c1a,445fea62-437f-5ad5-90c8-27a9f8e28888,False,unknown,,,
+True,1a464558-cf6a-5067-a729-d576c3ffed81,f3091ffe-b6ea-55bb-9100-549effb67170,True,unknown,,,
+True,dda86f5e-6754-5911-b621-325689a5729f,7fcd16d5-9216-539e-a532-68fc3586ead8,True,unknown,,,
+True,0a2eaf4f-88da-51ca-85dc-9833a3d96d54,4ad293ff-52bf-5ccd-bb35-3ebb93751370,False,unknown,,,
+True,5176d3eb-7028-588c-a601-6948b8311e37,e691685f-2802-5039-9ba7-f8c0585e425c,False,unknown,,,
+True,c022a8fb-073c-5271-bd66-b5717224f236,9f16b9f8-50ef-55de-9a48-c0ac615fc76b,False,unknown,,,
+True,bb076701-7f1e-554e-aa24-bec537f31a5a,b61a43e6-d7d9-5fcf-ae5b-74337c73f4fe,True,unknown,,,
+True,c64a8ee0-7b27-5d1b-bc3b-bed14b3b6020,8f52e211-7940-5cc8-87e3-048b3cefbe8f,True,unknown,,,
+True,4d7777b0-a6f8-5475-9c57-eac40f25ac00,f4c787a7-dc3f-5871-9b6f-96ee9c261639,False,unknown,,,
+True,1925de3d-f329-562c-89b7-7e9f2e0e0b36,dca50199-c4ee-5f2d-9a23-401e25759d04,False,unknown,,,
+True,d113ea52-d78f-57c0-9b4f-d27c452c7023,13cedb9e-dd20-572d-b076-6edcf9540969,False,unknown,,,
+True,1bd2cd28-475d-5f08-845c-81a7cefc7deb,88e3ab5e-c506-5c20-aca7-5c526212e04f,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-07-06T12:00:00+00:00
+True,f4a2047e-ed41-5bc0-a863-10689ecd615f,e84a3bc0-bd4d-5476-adaf-1f51f3eaf253,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-07-08T12:00:00+00:00
+True,0fbadde6-d1cc-59c6-bcea-37691a1c09e4,9e2468fd-02cd-515e-9caf-cc82ce549188,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-07-08T12:00:00+00:00
+True,479476c9-c2b7-5f87-8c7d-1c3c9ba6c4a9,3b7354b8-4266-50b0-9727-e5d982437daa,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-07-07T12:00:00+00:00
+True,f17e4f1c-f83e-537b-852b-acb02475cabf,34d5d010-139d-5c36-9561-b410efdeac7a,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-07-10T12:00:00+00:00
+True,9668efcc-2ef4-5b8e-82b0-824907fe56e3,8e48bf43-c712-5238-be4e-de53865a6026,True,registered_restaurant,Synthetic Menu Item 06,Synthetic Area 06,2025-07-12T12:00:00+00:00
+True,1d4a5443-a6c6-55ee-8055-92ac88ca7e65,f3ca20b2-cacb-561d-a048-60d787b61235,True,registered_restaurant,Synthetic Menu Item 07,Synthetic Area 07,2025-07-06T12:00:00+00:00
+True,9aee6757-8216-598c-af32-5bd466e87a3e,736bd896-2081-5c69-a09c-ff234c9bd079,False,registered_restaurant,Synthetic Menu Item 08,Synthetic Area 08,2025-07-14T12:00:00+00:00
+True,cca3b9a1-a26f-5b60-b400-52c62224e9d0,a50a98ac-e8dc-5a05-8e0d-2e25f21cd09e,False,registered_restaurant,Synthetic Menu Item 09,Synthetic Area 09,2025-07-14T12:00:00+00:00
+True,947a3cea-3f48-5abe-9ecb-d162376d55b6,3938d1c8-3d63-522c-ab7b-c6a56ad8e5f5,False,registered_restaurant,Synthetic Menu Item 10,Synthetic Area 10,2025-07-07T12:00:00+00:00
+True,6dde83c4-eb99-5df2-a23f-23f8362880af,941d7115-881c-5efb-80fc-df982d33d95d,True,registered_restaurant,Synthetic Menu Item 11,Synthetic Area 11,2025-07-07T12:00:00+00:00
+True,f5a9dbde-0412-5623-baf4-1e06551309d2,19488c37-13cd-5c75-9f41-1dfffbfbafb3,True,registered_restaurant,Synthetic Menu Item 12,Synthetic Area 12,2025-07-09T12:00:00+00:00
+True,a33ed529-01c8-5645-a157-211f8c4987a3,87e588c6-1d20-57cd-8273-675da2f30d74,False,registered_restaurant,Synthetic Menu Item 13,Synthetic Area 13,2025-07-06T12:00:00+00:00
+True,3dbfcc37-f4e7-5cca-a38f-25898a9c4f0d,2137044a-9ba9-58b9-84ba-1120e70f044c,False,registered_restaurant,Synthetic Menu Item 14,Synthetic Area 14,2025-07-11T12:00:00+00:00
+True,823602f4-07cf-55cf-a3f0-2839a5b8464a,a84fdbca-7703-5566-8928-0d78b4a2378c,False,registered_restaurant,Synthetic Menu Item 15,Synthetic Area 15,2025-07-11T12:00:00+00:00
+True,61136b90-9dcd-5caf-a97c-f8c206888230,69ac225a-515f-5655-8ee9-75abfc13e934,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-07-07T12:00:00+00:00
+True,6c4e8af9-2164-58e5-ae1f-c7d148c6fb5f,019d28f0-af56-5663-aca4-b42b8d4e2ec3,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-07-13T12:00:00+00:00
+True,56aa8d33-b0db-5b92-b61b-f09f4e206a8e,5be63ddd-dbb6-5ec1-8c23-2bfd21f677cf,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-07-15T12:00:00+00:00
+True,13b504f2-3f06-5f56-a972-4f74994bece8,7e295849-8501-55dd-ac26-613da3cbc619,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-07-06T12:00:00+00:00
+True,3c9ac6c3-919d-552b-9454-dcbe984df5fc,d3fda2da-156d-570e-ad8a-ef7cfbbd01b3,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-07-08T12:00:00+00:00
+True,ec2f8932-bb37-52fd-9a50-5e38a8ccbd17,3a90b6eb-38f5-5cfa-9c04-cba25e539115,True,registered_restaurant,Synthetic Menu Item 06,Synthetic Area 06,2025-07-08T12:00:00+00:00
+True,98360963-ddd7-51a4-abce-aa37401291af,c4b6ff12-e1c3-5d94-bd0f-55fbbb84e173,True,registered_restaurant,Synthetic Menu Item 07,Synthetic Area 07,2025-07-07T12:00:00+00:00
+True,875ce209-37f4-5b4b-98a3-ef8afdcd318b,2937f2c6-71cc-5d7b-bf3d-7d1c61e04aac,False,registered_restaurant,Synthetic Menu Item 08,Synthetic Area 08,2025-07-10T12:00:00+00:00
+True,272c9ae2-1d15-55e4-9801-e498952cec8c,2a854e5b-1b72-5813-810f-43f7fb94efcb,False,registered_restaurant,Synthetic Menu Item 09,Synthetic Area 09,2025-07-12T12:00:00+00:00
+True,b5fef492-1cb8-53a4-87bc-9e9078216c9b,c977b626-be2b-5ac0-bf13-de1cab9bc839,False,registered_restaurant,Synthetic Menu Item 10,Synthetic Area 10,2025-07-06T12:00:00+00:00
+True,77cc93c6-bc65-5687-9692-51eed5b064f4,32fc74bd-7c02-5242-acd4-82da94d670d5,True,registered_restaurant,Synthetic Menu Item 11,Synthetic Area 11,2025-07-14T12:00:00+00:00
+True,01b91574-00e6-5014-b4d0-fb70084bd134,1ba424da-9878-5527-985c-52e334901a87,True,registered_restaurant,Synthetic Menu Item 12,Synthetic Area 12,2025-07-14T12:00:00+00:00
+True,c7ea1017-11a6-5382-913d-f8da0001d938,245596a9-cc57-5776-9b92-339b4ac6a55d,False,registered_restaurant,Synthetic Menu Item 13,Synthetic Area 13,2025-07-07T12:00:00+00:00
+True,cb94bd71-8a8f-5af6-9b46-8d2722ae3a9f,7ce15a05-09b3-59f9-9a10-1fe5e8ac5545,False,registered_restaurant,Synthetic Menu Item 14,Synthetic Area 14,2025-07-07T12:00:00+00:00
+True,6a652237-db1e-5fd8-801a-a459efd9e7bf,a8328026-6116-52dc-93a6-b234a176bd99,False,registered_restaurant,Synthetic Menu Item 15,Synthetic Area 15,2025-07-09T12:00:00+00:00
+True,e5bcbfe6-5172-5999-a743-ca8a85c98d51,22591f01-1cb9-5a8a-aecf-340028a2d9ce,True,street_vendor,Synthetic snack,Synthetic Area 01,2025-07-16T12:00:00+00:00
+True,27bc5a7f-85c3-5814-8242-6c6791060718,88642d76-8af5-5e7b-ae3f-9f9b833fa5a9,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-07-17T12:00:00+00:00
+True,3f0268aa-1e9f-531a-bc45-35b7d41f7f46,d61b8cf6-486a-5b8b-9487-18c4bfc6cddc,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-07-18T12:00:00+00:00
+True,88982906-0456-5d3b-a3aa-5be11dbdb73b,c9135923-3187-5a2b-b6dc-3141a911e334,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-07-19T12:00:00+00:00
+True,96fdb966-2212-58b8-865b-7f53a72cb479,234913fb-507a-56fb-af4e-26b311c2f9fc,False,unregistered_restaurant,Synthetic snack,Synthetic Area 05,2025-07-20T12:00:00+00:00
+True,cbba52f9-a7a1-53ab-8f57-1d39a2c5944d,e17cf755-c1ed-53ac-a4e6-dcdac90a1545,True,registered_restaurant,Synthetic Menu Item 06,Synthetic Area 06,2025-07-21T12:00:00+00:00
+True,eeaf889f-0567-547e-9337-efd3bd2832a4,70f53c4e-3364-59b2-ae71-5af22bfdedff,True,registered_restaurant,Synthetic Menu Item 07,Synthetic Area 07,2025-07-22T12:00:00+00:00
+True,965caf5f-bc9c-5780-8e54-8eba41a73694,7cc227bc-8d51-5864-9c36-938c0a381990,False,registered_restaurant,Synthetic Menu Item 08,Synthetic Area 08,2025-07-23T12:00:00+00:00
+True,47c5b31b-346f-5079-9356-8e475baab088,de2dc70e-f761-5783-9bbd-c391fed2da04,False,street_vendor,Synthetic snack,Synthetic Area 09,2025-07-24T12:00:00+00:00
+True,e67879c2-11ec-58c2-9305-8f48c2c3fcd6,551b9933-d166-54d0-a529-6be541685e90,False,registered_restaurant,Synthetic Menu Item 10,Synthetic Area 10,2025-07-25T12:00:00+00:00
+True,e9f7cfee-30cb-5f11-af92-22b6b3c11a68,3bd5f403-b8e7-58f6-8c05-0c79367e2ac1,True,registered_restaurant,Synthetic Menu Item 11,Synthetic Area 11,2025-07-26T12:00:00+00:00
+True,451bec02-6231-54b6-ba9d-357b4ba62065,5b653a37-3d33-5d4b-b020-aa7f4972e8e5,True,registered_restaurant,Synthetic Menu Item 12,Synthetic Area 12,2025-07-27T12:00:00+00:00
+True,75c4c54e-1249-5a58-ac88-fa4aadff9320,04f00558-6be8-5526-9d1f-00ab72a120fe,False,unregistered_restaurant,Synthetic snack,Synthetic Area 13,2025-07-16T12:00:00+00:00
+True,30675acc-08a7-538a-9416-36934c171fc7,c324db62-57a5-5fdf-b47a-c84abc2875c3,False,registered_restaurant,Synthetic Menu Item 14,Synthetic Area 14,2025-07-17T12:00:00+00:00
+True,14f8a9a0-042b-5d24-ac99-7631182e1ae0,7d48e092-1d13-5dfb-bba7-d57f504e534e,False,registered_restaurant,Synthetic Menu Item 15,Synthetic Area 15,2025-07-18T12:00:00+00:00
+True,27040fd7-189e-516a-919a-2ecc2d5f3f00,001dce6e-fbf8-5816-955b-3674c4580f16,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-07-19T12:00:00+00:00
+True,86c903b4-c503-5806-82e8-b3bd589b6eae,23e5a3f5-cac9-509b-bc36-98a49ddac08b,True,street_vendor,Synthetic snack,Synthetic Area 02,2025-07-20T12:00:00+00:00
+True,a321aab3-3034-5f23-b6d2-29502760e6c2,12d4fc67-c9d2-5aa0-afef-14248d16f42f,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-07-21T12:00:00+00:00
+True,05f73be5-0714-5c5c-a644-fc31d34334a5,3fe45465-725e-5c07-bb8c-d94432886f22,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-07-22T12:00:00+00:00
+True,6838cad3-91b5-55ad-8570-4e17b967ddd4,953fd0ea-7a9e-530e-bd66-a3611f207e87,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-07-23T12:00:00+00:00
+True,31ef63c1-adeb-5fd7-9bb1-919c55346648,9d03fe5a-ed64-5b52-8575-df902c328aa8,True,unregistered_restaurant,Synthetic snack,Synthetic Area 06,2025-07-24T12:00:00+00:00
+True,a43878c3-39fc-5cd4-a879-831ae031f3e7,1b589e4c-7b6c-5df8-a1a2-720c55688d4c,True,registered_restaurant,Synthetic Menu Item 07,Synthetic Area 07,2025-07-25T12:00:00+00:00
+True,d739faef-8da9-5b3b-ae63-6727d690def6,6c31f77a-97cf-5c6b-9179-2828d9ca324a,False,registered_restaurant,Synthetic Menu Item 08,Synthetic Area 08,2025-07-26T12:00:00+00:00
+True,870a9f6b-56c9-5c7c-8e19-a0baaba32a98,a7ed4700-bb9f-5dd7-9115-3bb4bb68ee1e,False,registered_restaurant,Synthetic Menu Item 09,Synthetic Area 09,2025-07-27T12:00:00+00:00
+True,f1e193f6-b1a2-5a6a-8b94-355b556e8bf3,6af28db7-53d6-581b-a83f-e144e11e199b,False,street_vendor,Synthetic snack,Synthetic Area 10,2025-07-16T12:00:00+00:00
+True,462530e2-cd36-5dc8-ba79-68896777f499,c1ef1818-80ca-5529-b34d-49a756b23f21,True,registered_restaurant,Synthetic Menu Item 11,Synthetic Area 11,2025-07-17T12:00:00+00:00
+True,36bb6120-debe-533e-be1a-a056ac25714c,3eb3a3d1-11df-5546-977c-38b5b057b428,True,registered_restaurant,Synthetic Menu Item 12,Synthetic Area 12,2025-07-18T12:00:00+00:00
+True,8bb11b79-41ad-5f9c-b80f-0b2aa2f911db,b1d0389f-de1a-5495-90f0-7e35efb81b08,False,registered_restaurant,Synthetic Menu Item 13,Synthetic Area 13,2025-07-19T12:00:00+00:00
+True,561f13c3-9dc8-5637-a8af-437c728b6fd7,587d614d-fc22-53ab-bfe3-eb7cb09e1e2f,False,unregistered_restaurant,Synthetic snack,Synthetic Area 14,2025-07-20T12:00:00+00:00
+True,3b35c83c-cab4-5840-b124-0dd43488df09,2e4d5988-9cb3-559b-89a2-ac504dde96db,False,registered_restaurant,Synthetic Menu Item 15,Synthetic Area 15,2025-07-21T12:00:00+00:00
+True,ce429c9f-1dd7-556a-ac22-5400caf6006b,8b7785d0-bb5a-53e0-b285-fe3b266317f9,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-07-22T12:00:00+00:00
+True,48878d0f-7dc6-5c37-9840-c5bf3c3f5a82,86940ae0-ae58-5a9b-8f45-9da25abcf3db,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-07-23T12:00:00+00:00
+True,4d4b3096-c687-54a2-ab62-83583d39444b,57df75a1-13b6-51a0-8b6a-40a87a3805b0,False,street_vendor,Synthetic snack,Synthetic Area 03,2025-07-24T12:00:00+00:00
+True,c98068ba-ec8c-54cb-b3c0-0259545bab8c,567f0928-b33b-5267-b58b-e3338509d596,False,registered_restaurant,Synthetic Menu Item 04,Synthetic Area 04,2025-07-25T12:00:00+00:00
+True,00afa7c5-9ce1-57f7-823b-5d9a4459fb15,c40db707-dd4d-506a-883d-bdad584e1dbe,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-07-26T12:00:00+00:00
+True,36e3da62-3577-5387-b974-75f87d558de3,c2cb4b8e-41e4-5218-900c-c90ef239e285,True,registered_restaurant,Synthetic Menu Item 06,Synthetic Area 06,2025-07-27T12:00:00+00:00
+True,982ba08c-c13f-5040-8dfe-142a38017f22,cd1f5a3a-8db0-54e3-97f7-8bc1a6c61978,True,unregistered_restaurant,Synthetic snack,Synthetic Area 07,2025-07-16T12:00:00+00:00
+True,2b708a4f-4ea1-5152-b995-4b8c3c8d9135,b8548e49-a70a-52a1-bc73-b5be74bc9cbf,False,registered_restaurant,Synthetic Menu Item 08,Synthetic Area 08,2025-07-17T12:00:00+00:00
+True,05f6b4da-6898-5d10-9d18-9c2dc763f1e2,ee790668-2d8d-5391-b37c-6667d99e7792,False,registered_restaurant,Synthetic Menu Item 09,Synthetic Area 09,2025-07-18T12:00:00+00:00
+True,10e2e5ed-3cf0-5d83-997c-6abc815e2d23,9ed23bc1-052e-5740-b1a0-c6270a19f4fc,False,registered_restaurant,Synthetic Menu Item 10,Synthetic Area 10,2025-07-19T12:00:00+00:00
+True,990ba6d6-7a08-58e7-98f1-c503e743b422,a0e67822-59f8-5ad7-8ba1-4db8a417265b,True,street_vendor,Synthetic snack,Synthetic Area 11,2025-07-20T12:00:00+00:00
+True,0e690648-c899-5634-a722-386443331670,32dc8adb-b39a-594a-b025-c3a9b8d65c07,True,registered_restaurant,Synthetic Menu Item 12,Synthetic Area 12,2025-07-21T12:00:00+00:00
+True,3a4043bd-7fdb-5e9b-ac68-f600a5a80aa2,4131f92f-74ce-5ca1-b669-fef647da400b,False,registered_restaurant,Synthetic Menu Item 13,Synthetic Area 13,2025-07-22T12:00:00+00:00
+True,8ca115fc-a997-57d5-95bd-c052f8afe7b1,80ca1efe-442f-5aaf-b170-33a877835ea8,False,registered_restaurant,Synthetic Menu Item 14,Synthetic Area 14,2025-07-23T12:00:00+00:00
+True,0568a640-880d-52cf-8245-079dc3be5dc6,022da6e6-a998-587b-902f-4fe6646ecc00,False,unregistered_restaurant,Synthetic snack,Synthetic Area 15,2025-07-24T12:00:00+00:00
+True,31777406-741d-5564-ac05-adcc9d447e50,a03e39a1-b499-59c5-939a-aab91c5a12c2,True,registered_restaurant,Synthetic Menu Item 01,Synthetic Area 01,2025-07-25T12:00:00+00:00
+True,00ac4388-8763-5b20-9a25-af1295a0296f,56c42151-41ae-586f-bbaf-fbddb7ac3020,True,registered_restaurant,Synthetic Menu Item 02,Synthetic Area 02,2025-07-26T12:00:00+00:00
+True,6206766b-0ec6-5257-aefd-4078985bd83a,559fd9e7-7208-5540-9c2a-7fb136bafc49,False,registered_restaurant,Synthetic Menu Item 03,Synthetic Area 03,2025-07-27T12:00:00+00:00
+True,58e1a2fd-2358-53b3-9289-342f18f3cc0c,3c8b800a-6e10-5213-9003-70b791378326,False,street_vendor,Synthetic snack,Synthetic Area 04,2025-07-16T12:00:00+00:00
+True,5cb6f829-fb25-5535-9aa8-145a9dbb6d98,288e4f32-4b47-54ed-9a22-707bb5cfc9c1,False,registered_restaurant,Synthetic Menu Item 05,Synthetic Area 05,2025-07-17T12:00:00+00:00
