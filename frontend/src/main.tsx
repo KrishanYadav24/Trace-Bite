@@ -6,6 +6,7 @@ import { OrganisationRegistration, Registry, RegistryReview } from './Registry';
 import { ReportComplaint, TrackComplaint } from './Complaints';
 import { ProfessionalCenter } from './Professional';
 import { ScientificReferences } from './Knowledge';
+import { Investigations } from './Investigations';
 import './styles.css';
 
 function Shell() {
@@ -36,7 +37,7 @@ function Shell() {
         <Route path="/workspace/laboratory" element={<Protected roles={['laboratory_representative']}><ProfessionalCenter kind="laboratory"/></Protected>}/>
         <Route path="/workspace/evidence-review" element={<Protected roles={['investigator','reviewer']}><ProfessionalCenter/></Protected>}/>
         <Route path="/workspace/scientific-references" element={<Protected roles={['investigator','reviewer']}><ScientificReferences/></Protected>}/>
-        <Route path="/workspace/investigations" element={<Protected roles={['investigator','administrator','reviewer']}><Pending title="Investigator workspace" text="Investigation analysis is pending."/></Protected>}/>
+        <Route path="/workspace/investigations" element={<Protected roles={['investigator','reviewer']}><Investigations/></Protected>}/>
         <Route path="/workspace/registry-review" element={<Protected roles={['investigator','administrator','reviewer']}><RegistryReview/></Protected>}/>
         <Route path="/workspace/inbox" element={<Protected roles={['simulated_reviewer']}><Pending title="Simulated Government Reviewer (Academic)" text="No report delivery is available yet."/></Protected>}/>
         <Route path="*" element={<Pending title="Page not found" text="Use the navigation to return to the project."/ >}/>

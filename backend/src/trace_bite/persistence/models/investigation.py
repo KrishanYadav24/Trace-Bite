@@ -47,6 +47,61 @@ class InvestigationEvidence(Record, Recorded, Base):
     reason: Mapped[str]
 
 
+class IntegrationReview(Identified, Record, Recorded, Base):
+    __tablename__ = "integration_reviews"
+
+    investigation_id: Mapped[UUID] = reference("investigations.id")
+    finding_key: Mapped[str]
+    revision: Mapped[int]
+    decision: Mapped[str]
+    choice_id: Mapped[UUID | None]
+    reason: Mapped[str]
+    reviewed_by: Mapped[UUID] = reference("users.id")
+    __table_args__ = (
+        UniqueConstraint("investigation_id", "finding_key", "revision"),
+        choices("decision", "retain_uncertainty", "resolved", "link_candidate"),
+        CheckConstraint("revision > 0", name="positive_revision"),
+        CheckConstraint("(decision = 'link_candidate') = (choice_id IS NOT NULL)", name="matching_choice"),
+    )
+
+
+class EvidenceRelationship(Identified, Record, Recorded, Base):
+    __tablename__ = "evidence_relationships"
+
+    investigation_id: Mapped[UUID] = reference("investigations.id")
+    from_version_id: Mapped[UUID] = reference("evidence_versions.id")
+    to_version_id: Mapped[UUID] = reference("evidence_versions.id")
+    relationship: Mapped[str]
+    reason: Mapped[str]
+    attributed_by: Mapped[UUID] = reference("users.id")
+    __table_args__ = (
+        choices("relationship", "supports", "contradicts", "context"),
+        UniqueConstraint("investigation_id", "from_version_id", "to_version_id", "relationship"),
+        CheckConstraint("from_version_id <> to_version_id", name="distinct_evidence"),
+    )
+
+
+class ComparisonStudy(Identified, Record, Recorded, Base):
+    __tablename__ = "comparison_studies"
+
+    investigation_id: Mapped[UUID] = reference("investigations.id")
+    evidence_version_id: Mapped[UUID] = reference("evidence_versions.id")
+    recorded_by: Mapped[UUID] = reference("users.id")
+    design: Mapped[str]
+    population: Mapped[str]
+    case_definition: Mapped[str]
+    exposure_definition: Mapped[str]
+    exposed_ill: Mapped[int]
+    exposed_well: Mapped[int]
+    unexposed_ill: Mapped[int]
+    unexposed_well: Mapped[int]
+    complete: Mapped[bool]
+    __table_args__ = (
+        choices("design", "cohort", "case_control"),
+        CheckConstraint("least(exposed_ill, exposed_well, unexposed_ill, unexposed_well) >= 0", name="nonnegative_cells"),
+    )
+
+
 class CatalogRelease(Identified, Record, Recorded, Base):
     __tablename__ = "catalog_releases"
     version: Mapped[str] = mapped_column(unique=True)

@@ -13,6 +13,7 @@ from trace_bite.registry_api import router as registry_router
 from trace_bite.complaint_api import router as complaint_router
 from trace_bite.professional_api import router as professional_router
 from trace_bite.knowledge_api import router as knowledge_router
+from trace_bite.investigation_api import router as investigation_router
 from trace_bite.security import Throttle
 
 LOG = logging.getLogger(__name__)
@@ -90,6 +91,7 @@ def create_app(settings=None, engine=None):
     app.include_router(complaint_router)
     app.include_router(professional_router)
     app.include_router(knowledge_router)
+    app.include_router(investigation_router)
     return app
 
 

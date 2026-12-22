@@ -84,6 +84,11 @@ textarea { min-height: 90px; }
 .receipt dd { font-family: monospace; }
 .advisories { margin-top: 1rem; }
 .extract-field { border-bottom: 1px solid var(--line); padding-bottom: .65rem; overflow-wrap: anywhere; }
+.investigation-detail { border-bottom: 1px solid var(--line); padding: .65rem .12rem; overflow-wrap: anywhere; }
+.investigation-detail summary, .panel summary { cursor: pointer; font-weight: 650; }
+.investigation-detail form, .panel details form { margin: .55rem 0; }
+.evidence-table { overflow-x: auto; margin-top: .55rem; }
+.evidence-table th, .evidence-table td { padding: .4rem .55rem; border-bottom: 1px solid var(--line); text-align: left; }
 .evidence-label { display: inline-flex; border-radius: 5px; padding: .15rem .45rem; font-size: .83rem; font-weight: 700; text-transform: capitalize; }
 .evidence-label.verified { background: #dff4e9; color: #225b43; }
 .evidence-label.suspected, .evidence-label.unverified { background: #fff0cf; color: #684a10; }
