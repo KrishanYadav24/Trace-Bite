@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Numeric
+from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Numeric, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base, Identified, Record, Recorded, choices, reference
@@ -79,4 +79,57 @@ class RestaurantReceipt(Identified, Record, Recorded, Base):
     __table_args__ = (
         ForeignKeyConstraint(["product_id", "batch_id"], ["product_batches.product_id", "product_batches.id"], ondelete="RESTRICT"),
         CheckConstraint("quantity > 0", name="positive_quantity"),
+    )
+
+
+class ComplaintSession(Base):
+    __tablename__ = "complaint_sessions"
+
+    token_digest: Mapped[str] = mapped_column(primary_key=True)
+    csrf_token: Mapped[str]
+    complaint_id: Mapped[UUID | None] = reference("complaints.id")
+    expires_at: Mapped[datetime] = mapped_column(index=True)
+
+
+class ComplaintTracking(Record, Base):
+    __tablename__ = "complaint_tracking"
+
+    complaint_id: Mapped[UUID] = reference("complaints.id", primary_key=True, index=False)
+    secret_digest: Mapped[str]
+    intake_digest: Mapped[str]
+    idempotency_key: Mapped[UUID]
+    payload_digest: Mapped[str]
+    upload_id: Mapped[UUID | None]
+    __table_args__ = (
+        UniqueConstraint("intake_digest", "idempotency_key"),
+        ForeignKeyConstraint(["upload_id"], ["private_uploads.id"], ondelete="RESTRICT"),
+    )
+
+
+class ComplaintFollowUp(Identified, Record, Recorded, Base):
+    __tablename__ = "complaint_followups"
+
+    complaint_id: Mapped[UUID] = reference("complaints.id")
+    investigation_id: Mapped[UUID] = reference("investigations.id")
+    created_by: Mapped[UUID] = reference("users.id")
+    prompt: Mapped[str]
+    answer: Mapped[str | None]
+    answered_at: Mapped[datetime | None]
+    __table_args__ = (
+        CheckConstraint("(answer IS NULL) = (answered_at IS NULL)", name="answer_time"),
+    )
+
+
+class Advisory(Identified, Record, Recorded, Base):
+    __tablename__ = "advisories"
+
+    title: Mapped[str]
+    summary: Mapped[str]
+    source_url: Mapped[str]
+    published_by: Mapped[UUID] = reference("users.id")
+    valid_from: Mapped[datetime]
+    valid_to: Mapped[datetime | None]
+    withdrawn_at: Mapped[datetime | None]
+    __table_args__ = (
+        CheckConstraint("valid_from < valid_to", name="valid_interval"),
     )

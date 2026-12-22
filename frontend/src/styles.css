@@ -69,6 +69,20 @@ textarea { min-height: 90px; }
 .record-list { display: grid; gap: .5rem; margin-top: .65rem; }
 .record-list li { border: 1px solid var(--line); border-radius: 7px; padding: .65rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .record-list li > span:not(.evidence-label) { width: 100%; overflow-wrap: anywhere; }
+.complaint-panel { max-width: 760px; }
+.complaint-panel legend { font-weight: 720; margin-bottom: .35rem; }
+.complaint-panel h2 { margin-top: .8rem; }
+.complaint-panel form + form { margin-top: 1rem; }
+.form-row, .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.search-row { align-items: end; }
+.check { display: flex; align-items: center; gap: .48rem; min-height: 42px; text-transform: capitalize; }
+.exposure { border: 1px solid var(--line); border-radius: 8px; padding: .75rem; display: grid; gap: .55rem; }
+.exposure legend { padding-inline: .3rem; }
+.text-action { color: var(--teal); text-decoration: underline; text-align: left; font-weight: 650; }
+.receipt { display: grid; gap: .35rem; margin-top: .8rem; overflow-wrap: anywhere; }
+.receipt dt { font-weight: 740; }
+.receipt dd { font-family: monospace; }
+.advisories { margin-top: 1rem; }
 .evidence-label { display: inline-flex; border-radius: 5px; padding: .15rem .45rem; font-size: .83rem; font-weight: 700; text-transform: capitalize; }
 .evidence-label.verified { background: #dff4e9; color: #225b43; }
 .evidence-label.suspected, .evidence-label.unverified { background: #fff0cf; color: #684a10; }
@@ -81,4 +95,5 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .91r
   .bar nav { font-size: .94rem; gap: .75rem; }
   .desktop-break { display: none; }
   .content { padding-block: 1rem 2rem; }
+  .form-row { grid-template-columns: 1fr; }
 }

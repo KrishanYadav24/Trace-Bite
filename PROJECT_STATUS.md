@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompt 5 · Restaurant and supplier registries |
+| Current phase | Prompt 6 · Individual complaint intake |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | React and FastAPI foundation plus organisation registration, registry workflows, versioned supply history and trace views. |
+| Application | Scoped stakeholder workspaces, registries, versioned supply traces and public complaint intake with receipt tracking. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -25,11 +25,12 @@
 - [Synthetic dataset and evaluator separation](SYNTHETIC_DATASET_SPEC.md)
 - [Application setup and synthetic accounts](APPLICATION_SETUP.md)
 - [Restaurant and supplier workflows](REGISTRY_WORKFLOWS.md)
+- [Individual complaint workflow](COMPLAINT_WORKFLOW.md)
 - This project status record
 
 ## Next phase
 
-Implement the public complaint intake and receipt flow. Professional extraction, analysis and simulated report delivery are pending. Docker Compose execution remains unverified on this host.
+Implement professional report extraction and review. Analysis and simulated report delivery are pending. Docker Compose execution remains unverified on this host.
 
 ## Update convention
 
@@ -42,3 +43,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Phase 1 database · 2026-12-21 | Alembic revision `0002` and fixture `synthetic-v1` validated on PostgreSQL 17.12. Verified migration rollback and upgrade, model parity, deterministic seeding and exports, and database integrity. |
 | Prompt 4 | Implemented the application shell, real staff authentication, organisation scope, audited upload staging and development setup. |
 | Prompt 5 | Implemented registry forms, private document links, reviewed organisation registration, CSV preview/import and dated supply tracing with uncertain batch use. |
+| Prompt 6 | Implemented complaint, one-time location consent, duplicate candidate detection, private receipt tracking and authorised follow-up. |

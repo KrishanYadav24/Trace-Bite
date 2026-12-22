@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth';
 import { About, Landing, Login, Pending, Privacy, Protected, UploadStage, Workspace } from './Pages';
 import { OrganisationRegistration, Registry, RegistryReview } from './Registry';
+import { ReportComplaint, TrackComplaint } from './Complaints';
 import './styles.css';
 
 function Shell() {
@@ -20,8 +21,8 @@ function Shell() {
     <main id="main" className="container content">
       <Routes>
         <Route path="/" element={<Landing/>}/>
-        <Route path="/report" element={<Pending title="Report suspected foodborne illness" text="Public intake is pending."/ >}/>
-        <Route path="/track" element={<Pending title="Track a complaint" text="Complaint tracking is pending."/ >}/>
+        <Route path="/report" element={<ReportComplaint/>}/>
+        <Route path="/track" element={<TrackComplaint/>}/>
         <Route path="/organizations/register" element={<OrganisationRegistration/>}/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/privacy" element={<Privacy/>}/>
