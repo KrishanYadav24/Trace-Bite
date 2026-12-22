@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompt 6 · Individual complaint intake |
+| Current phase | Prompt 7 · Professional evidence ingestion |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | Scoped stakeholder workspaces, registries, versioned supply traces and public complaint intake with receipt tracking. |
+| Application | Registry and public intake workflows plus professional reports, deterministic extraction, private originals and human review. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -26,11 +26,12 @@
 - [Application setup and synthetic accounts](APPLICATION_SETUP.md)
 - [Restaurant and supplier workflows](REGISTRY_WORKFLOWS.md)
 - [Individual complaint workflow](COMPLAINT_WORKFLOW.md)
+- [Professional evidence ingestion](PROFESSIONAL_INGESTION.md)
 - This project status record
 
 ## Next phase
 
-Implement professional report extraction and review. Analysis and simulated report delivery are pending. Docker Compose execution remains unverified on this host.
+Build the scientific knowledge base. Analysis and simulated report delivery are pending. Docker Compose execution and OCR with local language data remain unverified on this host.
 
 ## Update convention
 
@@ -44,3 +45,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Prompt 4 | Implemented the application shell, real staff authentication, organisation scope, audited upload staging and development setup. |
 | Prompt 5 | Implemented registry forms, private document links, reviewed organisation registration, CSV preview/import and dated supply tracing with uncertain batch use. |
 | Prompt 6 | Implemented complaint, one-time location consent, duplicate candidate detection, private receipt tracking and authorised follow-up. |
+| Prompt 7 | Implemented professional PDF, CSV and JSON ingestion, mock hospital submissions, deterministic extraction with provenance, corrections and human acceptance. |

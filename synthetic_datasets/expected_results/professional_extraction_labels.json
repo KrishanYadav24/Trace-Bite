@@ -1,0 +1,38 @@
+{
+  "audience": "offline evaluator only",
+  "is_synthetic": true,
+  "documents": {
+    "hospital_summary.json": {
+      "kind": "hospital",
+      "fields": {
+        "report_ref": "SYN-H-REPORT-100",
+        "patient_ref": "FICTIONAL-P-100",
+        "symptoms": ["nausea", "stomach pain"],
+        "onset": "2025-06-02T08:00:00+05:30",
+        "consultation_date": "2025-06-02",
+        "report_date": "2025-06-03"
+      }
+    },
+    "laboratory_summary.csv": {
+      "kind": "laboratory",
+      "fields": {
+        "report_ref": "SYN-L-REPORT-200",
+        "sample_id": "SYN-FICTIONAL-200",
+        "sample_type": "water",
+        "strain": null,
+        "outcome": "inconclusive",
+        "report_date": "2025-06-04"
+      }
+    },
+    "hospital_note.pdf": {
+      "kind": "hospital",
+      "fields": {
+        "report_ref": "SYN-PDF-301",
+        "patient_ref": "FICTIONAL-P-301",
+        "onset": null,
+        "symptoms": ["vomiting", "nausea"],
+        "report_date": "2025-06-06"
+      }
+    }
+  }
+}

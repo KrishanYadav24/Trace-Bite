@@ -83,6 +83,7 @@ textarea { min-height: 90px; }
 .receipt dt { font-weight: 740; }
 .receipt dd { font-family: monospace; }
 .advisories { margin-top: 1rem; }
+.extract-field { border-bottom: 1px solid var(--line); padding-bottom: .65rem; overflow-wrap: anywhere; }
 .evidence-label { display: inline-flex; border-radius: 5px; padding: .15rem .45rem; font-size: .83rem; font-weight: 700; text-transform: capitalize; }
 .evidence-label.verified { background: #dff4e9; color: #225b43; }
 .evidence-label.suspected, .evidence-label.unverified { background: #fff0cf; color: #684a10; }

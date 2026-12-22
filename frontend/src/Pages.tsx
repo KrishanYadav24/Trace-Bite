@@ -114,38 +114,9 @@ export function Workspace() {
     {staff?.is_synthetic && <p className="kicker">SYNTHETIC DEMO ACCOUNT</p>}
     <div className="tile-grid">{Array.from(available.values()).map(area =>
       <Panel key={area.path}><h2>{area.title}</h2><Link to={area.path}>Open workspace →</Link>
-        {area.path === '/workspace/investigations' && <div><Link to="/workspace/registry-review">Registry review →</Link></div>}
+        {area.path === '/workspace/investigations' && <div><Link to="/workspace/registry-review">Registry review →</Link>
+          {' · '}<Link to="/workspace/evidence-review">Professional evidence review →</Link></div>}
       </Panel>)}</div>
     {available.size === 0 && <Notice>Your account has no active workspace.</Notice>}
   </>;
-}
-
-export function UploadStage({kind}: {kind: 'hospital' | 'laboratory'}) {
-  const {staff} = useAuth();
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    form.set('purpose', kind);
-    setBusy(true);
-    setError('');
-    setMessage('');
-    try {
-      const saved = await api<{id: string}>('/uploads', {method: 'POST', body: form}, staff?.csrf_token);
-      setMessage('Document stored privately. Upload ID ' + saved.id);
-    } catch (failure) {
-      setError((failure as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  return <><Header title={kind === 'hospital' ? 'Hospital report submission' : 'Laboratory report submission'}/>
-    <Panel className="narrow"><form onSubmit={submit}>
-      <Notice>Private staging is available for synthetic documents. Extraction and review are pending.</Notice>
-      {error && <Notice variant="error">{error}</Notice>}{message && <Notice variant="success">{message}</Notice>}
-      <label>Synthetic report<input name="file" type="file" accept=".pdf,.csv,.json,.txt" required/></label>
-      <Button disabled={busy}>{busy ? 'Uploading…' : 'Stage document'}</Button>
-    </form></Panel></>;
 }

@@ -3,6 +3,7 @@ from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Numeric, UniqueConstraint
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base, Identified, Record, Recorded, choices, reference
@@ -132,4 +133,37 @@ class Advisory(Identified, Record, Recorded, Base):
     withdrawn_at: Mapped[datetime | None]
     __table_args__ = (
         CheckConstraint("valid_from < valid_to", name="valid_interval"),
+    )
+
+
+class ProfessionalSubmission(Identified, Record, Recorded, Base):
+    __tablename__ = "professional_submissions"
+
+    organisation_id: Mapped[UUID] = reference("organisations.id")
+    source_id: Mapped[UUID] = mapped_column(unique=True)
+    evidence_id: Mapped[UUID | None] = reference("evidence.id")
+    kind: Mapped[str]
+    payload_digest: Mapped[str]
+    state: Mapped[str]
+    __table_args__ = (
+        choices("kind", "hospital", "laboratory"),
+        choices("state", "needs_review", "accepted", "returned"),
+        UniqueConstraint("organisation_id", "kind", "payload_digest"),
+        ForeignKeyConstraint(["source_id", "kind"], ["evidence_sources.id", "evidence_sources.kind"], ondelete="RESTRICT"),
+    )
+
+
+class ProfessionalDraft(Identified, Record, Recorded, Base):
+    __tablename__ = "professional_drafts"
+
+    submission_id: Mapped[UUID] = reference("professional_submissions.id")
+    version: Mapped[int]
+    actor_id: Mapped[UUID | None] = reference("users.id")
+    fields: Mapped[dict] = mapped_column(JSONB)
+    locators: Mapped[dict] = mapped_column(JSONB)
+    flags: Mapped[list] = mapped_column(JSONB)
+    reason: Mapped[str]
+    __table_args__ = (
+        UniqueConstraint("submission_id", "version"),
+        CheckConstraint("version > 0", name="positive_version"),
     )

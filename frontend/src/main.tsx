@@ -1,9 +1,10 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth';
-import { About, Landing, Login, Pending, Privacy, Protected, UploadStage, Workspace } from './Pages';
+import { About, Landing, Login, Pending, Privacy, Protected, Workspace } from './Pages';
 import { OrganisationRegistration, Registry, RegistryReview } from './Registry';
 import { ReportComplaint, TrackComplaint } from './Complaints';
+import { ProfessionalCenter } from './Professional';
 import './styles.css';
 
 function Shell() {
@@ -30,8 +31,9 @@ function Shell() {
         <Route path="/workspace" element={<Protected><Workspace/></Protected>}/>
         <Route path="/workspace/restaurant" element={<Protected roles={['restaurant_representative']}><Registry/></Protected>}/>
         <Route path="/workspace/supplier" element={<Protected roles={['supplier_representative']}><Registry supplier/></Protected>}/>
-        <Route path="/workspace/hospital" element={<Protected roles={['hospital_representative']}><UploadStage kind="hospital"/></Protected>}/>
-        <Route path="/workspace/laboratory" element={<Protected roles={['laboratory_representative']}><UploadStage kind="laboratory"/></Protected>}/>
+        <Route path="/workspace/hospital" element={<Protected roles={['hospital_representative']}><ProfessionalCenter kind="hospital"/></Protected>}/>
+        <Route path="/workspace/laboratory" element={<Protected roles={['laboratory_representative']}><ProfessionalCenter kind="laboratory"/></Protected>}/>
+        <Route path="/workspace/evidence-review" element={<Protected roles={['investigator','reviewer']}><ProfessionalCenter/></Protected>}/>
         <Route path="/workspace/investigations" element={<Protected roles={['investigator','administrator','reviewer']}><Pending title="Investigator workspace" text="Investigation analysis is pending."/></Protected>}/>
         <Route path="/workspace/registry-review" element={<Protected roles={['investigator','administrator','reviewer']}><RegistryReview/></Protected>}/>
         <Route path="/workspace/inbox" element={<Protected roles={['simulated_reviewer']}><Pending title="Simulated Government Reviewer (Academic)" text="No report delivery is available yet."/></Protected>}/>

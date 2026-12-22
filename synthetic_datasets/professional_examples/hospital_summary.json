@@ -1,0 +1,14 @@
+{
+  "is_synthetic": true,
+  "fields": {
+    "report_ref": "SYN-H-REPORT-100",
+    "patient_ref": "FICTIONAL-P-100",
+    "symptoms": ["nausea", "stomach pain"],
+    "onset": "2025-06-02T08:00:00+05:30",
+    "consultation_date": "2025-06-02",
+    "suspected_diagnosis": "Undifferentiated gastrointestinal illness",
+    "clinical_test_results": [{"label": "Synthetic panel", "result": "Pending"}],
+    "food_exposures": [{"food_text": "Synthetic meal", "exposure_area": "Model Borough"}],
+    "report_date": "2025-06-03"
+  }
+}

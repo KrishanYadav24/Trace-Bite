@@ -11,6 +11,7 @@ from trace_bite.api import router
 from trace_bite.config import Settings
 from trace_bite.registry_api import router as registry_router
 from trace_bite.complaint_api import router as complaint_router
+from trace_bite.professional_api import router as professional_router
 from trace_bite.security import Throttle
 
 LOG = logging.getLogger(__name__)
@@ -86,6 +87,7 @@ def create_app(settings=None, engine=None):
     app.include_router(router)
     app.include_router(registry_router)
     app.include_router(complaint_router)
+    app.include_router(professional_router)
     return app
 
 

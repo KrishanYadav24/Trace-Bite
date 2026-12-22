@@ -198,7 +198,7 @@ class HospitalReport(Identified, Record, Base):
     source_id: Mapped[UUID] = mapped_column(unique=True)
     source_kind: Mapped[str] = mapped_column(server_default="hospital")
     case_id: Mapped[UUID] = reference("cases.id")
-    reported_at: Mapped[datetime]
+    reported_at: Mapped[datetime | None]
     suspected_diagnosis: Mapped[str | None]
     __table_args__ = (
         CheckConstraint("source_kind = 'hospital'", name="hospital_source"),
@@ -210,7 +210,7 @@ class LaboratoryReport(Identified, Record, Base):
     __tablename__ = "laboratory_reports"
     source_id: Mapped[UUID] = mapped_column(unique=True)
     source_kind: Mapped[str] = mapped_column(server_default="laboratory")
-    reported_at: Mapped[datetime]
+    reported_at: Mapped[datetime | None]
     __table_args__ = (
         CheckConstraint("source_kind = 'laboratory'", name="lab_source"),
         ForeignKeyConstraint(["source_id", "source_kind"], ["evidence_sources.id", "evidence_sources.kind"], ondelete="RESTRICT"),
