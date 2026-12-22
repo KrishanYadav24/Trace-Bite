@@ -113,7 +113,9 @@ export function Workspace() {
     {!error && !organisation && <Notice>Loading workspace…</Notice>}
     {staff?.is_synthetic && <p className="kicker">SYNTHETIC DEMO ACCOUNT</p>}
     <div className="tile-grid">{Array.from(available.values()).map(area =>
-      <Panel key={area.path}><h2>{area.title}</h2><Link to={area.path}>Open workspace →</Link></Panel>)}</div>
+      <Panel key={area.path}><h2>{area.title}</h2><Link to={area.path}>Open workspace →</Link>
+        {area.path === '/workspace/investigations' && <div><Link to="/workspace/registry-review">Registry review →</Link></div>}
+      </Panel>)}</div>
     {available.size === 0 && <Notice>Your account has no active workspace.</Notice>}
   </>;
 }

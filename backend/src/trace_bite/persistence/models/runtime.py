@@ -1,7 +1,8 @@
 from datetime import datetime
+from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint
+from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Numeric
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base, Identified, Record, Recorded, choices, reference
@@ -36,4 +37,46 @@ class PrivateUpload(Identified, Record, Recorded, Base):
     __table_args__ = (
         choices("purpose", "hospital", "laboratory", "purchase", "supplier_support", "complaint"),
         CheckConstraint("size_bytes > 0", name="positive_size"),
+    )
+
+
+class OrganisationApplication(Identified, Record, Recorded, Base):
+    __tablename__ = "organisation_applications"
+
+    name: Mapped[str]
+    kind: Mapped[str]
+    locality: Mapped[str]
+    contact: Mapped[str]
+    state: Mapped[str]
+    __table_args__ = (
+        choices("kind", "restaurant", "supplier", "hospital", "laboratory"),
+        choices("state", "pending", "closed"),
+    )
+
+
+class RegistryDocument(Identified, Record, Recorded, Base):
+    __tablename__ = "registry_documents"
+
+    upload_id: Mapped[UUID] = mapped_column(unique=True)
+    purchase_id: Mapped[UUID | None] = reference("purchase_orders.id")
+    product_id: Mapped[UUID | None] = reference("supplier_products.id")
+    __table_args__ = (
+        ForeignKeyConstraint(["upload_id"], ["private_uploads.id"], ondelete="RESTRICT"),
+        CheckConstraint("(purchase_id IS NULL) <> (product_id IS NULL)", name="one_target"),
+    )
+
+
+class RestaurantReceipt(Identified, Record, Recorded, Base):
+    __tablename__ = "restaurant_receipts"
+
+    branch_id: Mapped[UUID] = reference("branches.id")
+    product_id: Mapped[UUID] = reference("supplier_products.id")
+    batch_id: Mapped[UUID | None] = mapped_column(index=True)
+    received_at: Mapped[datetime]
+    quantity: Mapped[Decimal] = mapped_column(Numeric(12, 3))
+    unit: Mapped[str]
+    recorded_by: Mapped[UUID] = reference("users.id")
+    __table_args__ = (
+        ForeignKeyConstraint(["product_id", "batch_id"], ["product_batches.product_id", "product_batches.id"], ondelete="RESTRICT"),
+        CheckConstraint("quantity > 0", name="positive_quantity"),
     )

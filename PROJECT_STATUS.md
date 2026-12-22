@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompt 4 · Application foundation |
+| Current phase | Prompt 5 · Restaurant and supplier registries |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | React and FastAPI foundation with scoped staff sessions, protected workspaces and private upload staging. |
+| Application | React and FastAPI foundation plus organisation registration, registry workflows, versioned supply history and trace views. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -24,11 +24,12 @@
 - [PostgreSQL schema, ER diagram, data dictionary and setup](DATABASE_DESIGN.md)
 - [Synthetic dataset and evaluator separation](SYNTHETIC_DATASET_SPEC.md)
 - [Application setup and synthetic accounts](APPLICATION_SETUP.md)
+- [Restaurant and supplier workflows](REGISTRY_WORKFLOWS.md)
 - This project status record
 
 ## Next phase
 
-Implement the restaurant and supplier registry workflows. Public complaint intake, professional extraction, analysis and simulated report delivery are pending. Docker Compose execution remains unverified on this host.
+Implement the public complaint intake and receipt flow. Professional extraction, analysis and simulated report delivery are pending. Docker Compose execution remains unverified on this host.
 
 ## Update convention
 
@@ -40,3 +41,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Architecture · 2026-12-21 | v1.0 documents the 15 layers, planned API, stakeholder access controls, offline analysis, Mermaid workflows and target repository structure. Implementation and application acceptance testing are pending. |
 | Phase 1 database · 2026-12-21 | Alembic revision `0002` and fixture `synthetic-v1` validated on PostgreSQL 17.12. Verified migration rollback and upgrade, model parity, deterministic seeding and exports, and database integrity. |
 | Prompt 4 | Implemented the application shell, real staff authentication, organisation scope, audited upload staging and development setup. |
+| Prompt 5 | Implemented registry forms, private document links, reviewed organisation registration, CSV preview/import and dated supply tracing with uncertain batch use. |

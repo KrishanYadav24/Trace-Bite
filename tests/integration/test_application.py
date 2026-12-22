@@ -7,9 +7,10 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
 from database.seeds.seed import seed
+from database.seeds.synthetic import day, fixture_id
 from trace_bite.config import Settings
 from trace_bite.main import create_app
-from trace_bite.persistence.models.registry import Organisation, User
+from trace_bite.persistence.models.registry import Organisation, ProductBatch, User
 from trace_bite.persistence.models.runtime import Credential
 from trace_bite.security import PASSWORDS
 
@@ -17,14 +18,14 @@ ORIGIN = "http://testserver"
 
 
 @pytest.fixture()
-def application(tmp_path):
+def application(tmp_path, request):
     url = os.getenv("TRACE_BITE_DATABASE_URL")
     if not url:
         pytest.skip("Set TRACE_BITE_DATABASE_URL to a disposable migrated PostgreSQL database.")
     engine = create_engine(url)
     seed(engine)
     password = token_urlsafe(20)
-    username = "syn-hospital-01-representative"
+    username = getattr(request, "param", "syn-hospital-01-representative")
     with Session(engine) as db, db.begin():
         user_id = db.scalar(select(User.id).where(User.handle == username))
         existing = db.get(Credential, user_id)
@@ -51,6 +52,7 @@ def test_foundation_health_auth_scope_and_private_upload(application):
     assert client.get("/health/ready").json() == {"status": "ready"}
     assert client.get("/openapi.json").status_code == 200
     assert client.get("/api/v1/auth/me").status_code == 401
+
     result = client.post("/api/v1/auth/session", json={"username": username, "password": password},
                          headers={"Origin": ORIGIN})
     assert result.status_code == 200, result.text
@@ -68,3 +70,25 @@ def test_foundation_health_auth_scope_and_private_upload(application):
     assert client.post("/api/v1/auth/logout", json={}, headers={"Origin": ORIGIN}).status_code == 403
     assert client.post("/api/v1/auth/logout", json={}, headers=headers).status_code == 204
     assert client.get("/api/v1/auth/me").status_code == 401
+
+
+@pytest.mark.parametrize("application", ["syn-supplier-01-representative"], indirect=True)
+def test_supplier_batch_trace_and_restaurant_menu(application):
+    client, username, password, _ = application
+    auth = client.post("/api/v1/auth/session", json={"username": username, "password": password},
+                       headers={"Origin": ORIGIN}).json()
+    headers = {"Origin": ORIGIN, "X-CSRF-Token": auth["csrf_token"]}
+    batch = fixture_id(ProductBatch, 0)
+    result = client.get("/api/v1/registry/trace", params={"at": day(2).isoformat(), "batch_id": str(batch)})
+    assert result.status_code == 200, result.text
+    matches = result.json()["matches"]
+    assert len({match["branch_id"] for match in matches}) == 3
+    assert all(match["usage_status"] == "unverified" and match["candidate_menu_items"] for match in matches)
+    denied = client.post("/api/v1/registry/branches", json={
+        "code": "x", "name": "Synthetic", "address": "Fictional Lane", "latitude": 0, "longitude": 0,
+    }, headers=headers)
+    assert denied.status_code == 403
+    response = client.post("/api/v1/registry/csv-import",
+                           json={"collection": "batches", "content": f"product_id,label\n{batch},unknown\n"},
+                           headers=headers)
+    assert response.status_code == 200 and len(response.json()["errors"]) == 1

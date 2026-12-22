@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth';
 import { About, Landing, Login, Pending, Privacy, Protected, UploadStage, Workspace } from './Pages';
+import { OrganisationRegistration, Registry, RegistryReview } from './Registry';
 import './styles.css';
 
 function Shell() {
@@ -21,16 +22,17 @@ function Shell() {
         <Route path="/" element={<Landing/>}/>
         <Route path="/report" element={<Pending title="Report suspected foodborne illness" text="Public intake is pending."/ >}/>
         <Route path="/track" element={<Pending title="Track a complaint" text="Complaint tracking is pending."/ >}/>
-        <Route path="/organizations/register" element={<Pending title="Organisation registration" text="Existing representatives can sign in. Online registration is pending."/ >}/>
+        <Route path="/organizations/register" element={<OrganisationRegistration/>}/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/privacy" element={<Privacy/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/workspace" element={<Protected><Workspace/></Protected>}/>
-        <Route path="/workspace/restaurant" element={<Protected roles={['restaurant_representative']}><Pending title="Restaurant records" text="Registry editing is pending."/></Protected>}/>
-        <Route path="/workspace/supplier" element={<Protected roles={['supplier_representative']}><Pending title="Supplier distribution records" text="Registry editing is pending."/></Protected>}/>
+        <Route path="/workspace/restaurant" element={<Protected roles={['restaurant_representative']}><Registry/></Protected>}/>
+        <Route path="/workspace/supplier" element={<Protected roles={['supplier_representative']}><Registry supplier/></Protected>}/>
         <Route path="/workspace/hospital" element={<Protected roles={['hospital_representative']}><UploadStage kind="hospital"/></Protected>}/>
         <Route path="/workspace/laboratory" element={<Protected roles={['laboratory_representative']}><UploadStage kind="laboratory"/></Protected>}/>
         <Route path="/workspace/investigations" element={<Protected roles={['investigator','administrator','reviewer']}><Pending title="Investigator workspace" text="Investigation analysis is pending."/></Protected>}/>
+        <Route path="/workspace/registry-review" element={<Protected roles={['investigator','administrator','reviewer']}><RegistryReview/></Protected>}/>
         <Route path="/workspace/inbox" element={<Protected roles={['simulated_reviewer']}><Pending title="Simulated Government Reviewer (Academic)" text="No report delivery is available yet."/></Protected>}/>
         <Route path="*" element={<Pending title="Page not found" text="Use the navigation to return to the project."/ >}/>
       </Routes>

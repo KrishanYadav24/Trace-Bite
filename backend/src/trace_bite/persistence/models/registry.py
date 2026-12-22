@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Index, Numeric, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Index, Numeric, UniqueConstraint, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base, Effective, Identified, Record, Recorded, choices, effective_bounds, reference
@@ -32,6 +32,7 @@ class Organisation(Identified, Record, Recorded, Base):
     name: Mapped[str]
     kind: Mapped[str]
     retired_at: Mapped[datetime | None]
+    provisional: Mapped[bool] = mapped_column(server_default=false())
     __table_args__ = (
         choices("kind", "restaurant", "supplier", "hospital", "laboratory", "sandbox"),
         UniqueConstraint("id", "kind"),
@@ -153,6 +154,7 @@ class SupplierProduct(Identified, Record, Base):
     supplier_id: Mapped[UUID] = reference("suppliers.id")
     ingredient_id: Mapped[UUID] = reference("ingredients.id")
     code: Mapped[str]
+    category: Mapped[str | None]
     __table_args__ = (UniqueConstraint("supplier_id", "code"),)
 
 
@@ -179,11 +181,14 @@ class ProductBatch(Identified, Record, Base):
     label: Mapped[str]
     origin: Mapped[str | None]
     origin_state: Mapped[str]
+    produced_on: Mapped[date | None]
+    expires_on: Mapped[date | None]
     __table_args__ = (
         UniqueConstraint("product_id", "label"),
         UniqueConstraint("product_id", "id"),
         choices("origin_state", "known", "unknown", "missing"),
         CheckConstraint("(origin_state = 'known') = (origin IS NOT NULL)", name="origin_presence"),
+        CheckConstraint("produced_on <= expires_on", name="date_order"),
     )
 
 
