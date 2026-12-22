@@ -121,12 +121,12 @@ def summary(row):
     return {"id": row.id, "title": row.title, "status": row.status, "case_definition": row.case_definition}
 
 
-def snapshot(db, row, cutoff=None, lookback_days=30):
+def snapshot(db, row, cutoff=None, lookback_days=30, excluded_versions=()):
     timestamp = now()
     if cutoff and cutoff > timestamp:
         raise HTTPException(422, "Select a snapshot time at or before now.")
     try:
-        return EvidenceSnapshot(db, row, cutoff or timestamp, lookback_days=lookback_days)
+        return EvidenceSnapshot(db, row, cutoff or timestamp, lookback_days=lookback_days, excluded_versions=excluded_versions)
     except ScopeTooLarge as error:
         raise HTTPException(422, str(error)) from error
 

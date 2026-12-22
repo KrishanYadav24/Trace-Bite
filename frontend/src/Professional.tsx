@@ -5,7 +5,7 @@ import { Button, EvidenceLabel, Header, Notice, Panel } from './components/ui';
 
 type Kind = 'hospital' | 'laboratory';
 type Submission = {id:string; kind:Kind; state:string; received_at:string; evidence_id?:string; duplicate?:boolean};
-type Detail = Submission & {version:number; fields:Record<string,unknown>; flags:{field:string;code:string}[];
+type Detail = Submission & {version:number; evidence_version_id?:string; fields:Record<string,unknown>; flags:{field:string;code:string}[];
   locators: Record<string,{kind:string;locator:string;excerpt?:string}[]>; reason:string; has_original_file:boolean};
 const labels = (value:string) => value.replaceAll('_',' ');
 const display = (value:unknown) => value === null || value === undefined ? '' :
@@ -134,6 +134,7 @@ export function ProfessionalCenter({kind}: {kind?: Kind}) {
     {detail && <Panel className="advisories">
       <h2>Extraction for {detail.kind} report</h2>
       <p>Revision {detail.version} · {labels(detail.state)}. {detail.reason}</p>
+      {detail.evidence_version_id && <p>Evidence version ID for investigation feedback <code>{detail.evidence_version_id}</code></p>}
       {detail.has_original_file && <a href={'/api/v1/submissions/'+detail.id+'/original'} download>Download original privately</a>}
       {detail.flags.length > 0 && <Notice>{detail.flags.map((flag,index) => <div key={index}>
         {labels(flag.field)}: {labels(flag.code)}

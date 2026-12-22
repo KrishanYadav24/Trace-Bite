@@ -298,6 +298,52 @@ class DeliveryEvent(Identified, Record, Recorded, Base):
     __table_args__ = (choices("status", "queued", "failed", "delivered"),)
 
 
+class AuthorityEvidenceRequest(Identified, Record, Recorded, Base):
+    __tablename__ = "authority_evidence_requests"
+
+    delivery_id: Mapped[UUID] = reference("report_deliveries.id")
+    requested_by: Mapped[UUID] = reference("users.id")
+    kind: Mapped[str]
+    summary: Mapped[str]
+    request_key: Mapped[str]
+    state: Mapped[str]
+    __table_args__ = (
+        UniqueConstraint("delivery_id", "request_key"),
+        choices("kind", "records", "interviews", "laboratory", "inspection", "environmental"),
+        choices("state", "open", "fulfilled"),
+    )
+
+
+class InvestigationFeedback(Identified, Record, Recorded, Base):
+    __tablename__ = "investigation_feedback"
+
+    investigation_id: Mapped[UUID] = reference("investigations.id")
+    request_id: Mapped[UUID | None] = reference("authority_evidence_requests.id")
+    submitted_version_id: Mapped[UUID] = reference("evidence_versions.id")
+    accepted_version_id: Mapped[UUID | None] = reference("evidence_versions.id")
+    submitted_by: Mapped[UUID] = reference("users.id")
+    reviewed_by: Mapped[UUID | None] = reference("users.id")
+    review_reason: Mapped[str | None]
+    intake_fingerprint: Mapped[str]
+    state: Mapped[str]
+    __table_args__ = (
+        UniqueConstraint("investigation_id", "intake_fingerprint"),
+        choices("state", "pending", "accepted", "returned"),
+        CheckConstraint("(state = 'accepted') = (accepted_version_id IS NOT NULL)", name="acceptance_reference"),
+        CheckConstraint("(state = 'pending') = (reviewed_by IS NULL)", name="review_attribution"),
+    )
+
+
+class FeedbackReanalysis(Record, Recorded, Base):
+    __tablename__ = "feedback_reanalyses"
+
+    feedback_id: Mapped[UUID] = reference("investigation_feedback.id", primary_key=True, index=False)
+    run_id: Mapped[UUID] = reference("analysis_runs.id")
+    report_version_id: Mapped[UUID] = reference("report_versions.id")
+    previous_version_id: Mapped[UUID | None] = reference("report_versions.id")
+    difference: Mapped[dict] = mapped_column(JSONB)
+
+
 class AuditEvent(Identified, Record, Recorded, Base):
     __tablename__ = "audit_events"
     actor_id: Mapped[UUID | None] = reference("users.id")

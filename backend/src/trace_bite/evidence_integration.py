@@ -95,9 +95,10 @@ def normalized_field(field, registry, lab_items):
 
 
 class EvidenceSnapshot:
-    def __init__(self, db, investigation, cutoff, *, lookback_days=30):
+    def __init__(self, db, investigation, cutoff, *, lookback_days=30, excluded_versions=()):
         self.db, self.investigation, self.cutoff = db, investigation, cutoff
         self.lookback_days = lookback_days
+        self.excluded_versions = set(excluded_versions)
         self.registry = RegistryProjection(db, investigation.is_synthetic, cutoff)
         self.reviews = latest_reviews(db, investigation, cutoff)
         self.findings = {}
@@ -121,7 +122,8 @@ class EvidenceSnapshot:
 
     def _load(self):
         db = self.db
-        records = bounded(db, evidence_query(self.investigation, self.cutoff).order_by(e.Evidence.id, e.EvidenceVersion.version),
+        records = bounded(db, evidence_query(self.investigation, self.cutoff)
+                          .where(e.EvidenceVersion.id.not_in(self.excluded_versions)).order_by(e.Evidence.id, e.EvidenceVersion.version),
                           1800, "visible evidence versions")
         statuses = dict(bounded(db, membership_query(self.investigation.id, self.cutoff), 450, "case assignments"))
         sample_rows = db.execute(

@@ -44,6 +44,6 @@ Open [TraceBite in Compose](http://127.0.0.1:8080). Retain the original database
 
 ## Synthetic accounts
 
-Each account uses the local password supplied to the development-only credential seeder. Example usernames are `syn-restaurant-01-representative`, `syn-supplier-01-representative`, `syn-hospital-01-representative`, `syn-laboratory-01-representative`, `synthetic-investigator`, and `syn-sandbox-01-representative` (Simulated Government Reviewer, Academic).
+Each account uses the local password supplied to the development-only credential seeder. Example usernames are `syn-restaurant-01-representative`, `syn-supplier-01-representative`, `syn-hospital-01-representative`, `syn-laboratory-01-representative`, `synthetic-investigator`, `synthetic-platform-reviewer`, and `syn-sandbox-01-representative` (Simulated Government Reviewer, Academic).
 
 Run `python -m pytest -q` in the environment with the disposable database URL set and migrations applied. Run `npm.cmd --prefix frontend run build` to verify TypeScript and the production bundle.

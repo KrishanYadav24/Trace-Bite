@@ -208,10 +208,14 @@ def submission_detail(submission_id: UUID, db: Database, actor: Professional):
     row = scoped_submission(db, actor, submission_id)
     draft = latest(db, row.id)
     original = db.get(e.EvidenceSource, row.source_id)
+    evidence_version_id = db.scalar(select(e.EvidenceVersion.id).where(
+        e.EvidenceVersion.evidence_id == row.evidence_id,
+    ).order_by(e.EvidenceVersion.version.desc()).limit(1)) if row.evidence_id else None
     audit(db, actor, "professional.read_extraction", "professional_submission", row.id)
     result = {**submission_view(row), "version": draft.version, "fields": draft.fields,
               "flags": draft.flags, "locators": draft.locators, "reason": draft.reason,
-              "has_original_file": original.private_object_key is not None}
+              "has_original_file": original.private_object_key is not None,
+              "evidence_version_id": evidence_version_id}
     db.commit()
     return result
 

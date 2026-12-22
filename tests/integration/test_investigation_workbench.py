@@ -8,6 +8,7 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
 from database.seeds.seed import seed
+from database.seeds.demo_accounts import demo_reviewer
 from database.seeds.synthetic import day, fixture_id
 from trace_bite.config import Settings
 from trace_bite.main import create_app
@@ -41,7 +42,11 @@ def workbench(tmp_path):
                 session.flush()
                 session.add(r.UserRole(user_id=outsider.id, role_code="investigator", is_synthetic=True))
                 digest = PASSWORDS.hash(password)
-                for user in (investigator, outsider):
+                reviewer = demo_reviewer(session)
+                professionals = session.scalars(select(r.User).where(r.User.handle.in_((
+                    "syn-laboratory-01-representative", "syn-sandbox-01-representative",
+                )))).all()
+                for user in (investigator, outsider, reviewer, *professionals):
                     session.merge(Credential(user_id=user.id, password_hash=digest))
             with TestClient(app) as client:
                 yield client, connection, password
@@ -199,3 +204,91 @@ def test_hypothesis_runs_freeze_label_free_scenarios_and_reuse_identical_inputs(
             assert run["result"]["outcome"] == "insufficient_evidence"
         detail = client.get(url + "/" + run["id"])
         assert detail.status_code == 200 and detail.json()["result"] == run["result"]
+
+
+def test_simulated_review_feedback_changes_leading_source_and_preserves_versions(workbench):
+    client, _, password = workbench
+    base = endpoint(0)
+    analyst = sign_in(client, password)
+
+    def post(path, body, headers, expected=201):
+        response = client.post(path, json=body, headers=headers)
+        assert response.status_code == expected, response.text
+        return response.json()
+
+    initial = post(base + "/hypothesis-runs", {}, analyst)
+    advice = client.get(base + f"/hypothesis-runs/{initial['id']}/recommendations").json()
+    assert advice["mode"] == "qualitative_rules"
+    assert advice["items"][0]["id"] == "purchase_trace"
+    assert all(item["information_gain_bits"] is None and item["hypothesis_ids"] for item in advice["items"])
+    draft = post(base + "/reports", {"run_id": initial["id"]}, analyst)
+    version_url = base + "/reports/" + draft["id"]
+    recipients = client.get(base + "/reports").json()["recipients"]
+    recipient = {"recipient_id": recipients[0]["id"]}
+    post(version_url + "/deliveries", recipient, analyst, 409)
+    post(version_url + "/review", {"decision": "approved", "reason": "Synthetic independent review"}, analyst, 403)
+    reviewer = sign_in(client, password, "synthetic-platform-reviewer")
+    post(version_url + "/review", {"decision": "approved", "reason": "Synthetic independent review"}, reviewer, 200)
+    analyst = sign_in(client, password)
+    delivered = post(version_url + "/deliveries", recipient, analyst)
+    assert post(version_url + "/deliveries", recipient, analyst)["id"] == delivered["id"]
+
+    sandbox = sign_in(client, password, "syn-sandbox-01-representative")
+    received = client.get("/api/v1/sandbox/inbox").json()["items"]
+    assert received[0]["report"]["id"] == draft["id"]
+    assert received[0]["report"]["snapshot"]["audience"] == "simulated_academic_authority"
+    assert client.get(base + "/reports").status_code == 403
+    request_path = "/api/v1/sandbox/deliveries/" + delivered["id"] + "/requests"
+    request_body = {"kind": "laboratory", "summary": "Review existing independent synthetic environmental findings."}
+    request = post(request_path, request_body, sandbox)
+    assert post(request_path, request_body, sandbox)["id"] == request["id"]
+
+    lab = sign_in(client, password, "syn-laboratory-01-representative")
+    submission = post("/api/v1/laboratory-submissions", {
+        "metadata": {"external_submission_id": "SYN-FEEDBACK-WATER"},
+        "fields": {"sample_id": "SYN-FEEDBACK-WATER", "sample_type": "water",
+                   "branch_id": str(fixture_id(r.Branch, 0)), "outcome": "positive"},
+    }, lab, 202)
+    analyst = sign_in(client, password)
+    submission_url = "/api/v1/submissions/" + submission["id"]
+    post(submission_url + "/review", {"expected_version": 1, "decision": "accept",
+         "reason": "Reviewed synthetic document and its limitations", "acknowledged_unknowns": True}, analyst, 200)
+    evidence_id = client.get(submission_url).json()["evidence_version_id"]
+    body = {"request_id": request["id"], "evidence_version_id": evidence_id}
+    feedback = post(base + "/feedback", body, analyst)
+    assert post(base + "/feedback", body, analyst)["id"] == feedback["id"]
+    feedback_url = base + "/feedback/" + feedback["id"]
+    post(feedback_url + "/reanalyze", {}, analyst, 409)
+    assert post(base + "/hypothesis-runs", {}, analyst)["id"] == initial["id"]
+
+    reviewer = sign_in(client, password, "synthetic-platform-reviewer")
+    accepted = post(feedback_url + "/review", {"decision": "accepted", "reason": "Reviewed scope and source linkage"}, reviewer, 200)
+    assert accepted["accepted_version_id"] == evidence_id
+    analyst = sign_in(client, password)
+    updated = post(feedback_url + "/reanalyze", {}, analyst)
+    difference = updated["difference"]
+    assert difference["model_version_unchanged"]
+    assert difference["previous_leading_source_key"].startswith("shared_batch:")
+    assert difference["current_leading_source_key"].startswith("water:")
+    assert evidence_id in difference["new_evidence_version_ids"]
+    assert any(evidence_id in change["direct_new_evidence_version_ids"] for change in difference["hypothesis_changes"])
+    newer = client.get(base + "/reports/" + updated["reanalysis_report_version_id"]).json()
+    assert newer["version"] == 2 and newer["predecessor_id"] == draft["id"] and newer["review"] == "draft"
+    assert client.get(version_url).json()["snapshot"] == draft["snapshot"]
+    assert post(feedback_url + "/reanalyze", {}, analyst)["reanalysis_report_version_id"] == newer["id"]
+    assert client.get(base + "/reports").json()["requests"][0]["state"] == "fulfilled"
+
+
+def test_manual_feedback_preserves_unverified_original(workbench):
+    client, _, password = workbench
+    base = endpoint(4)
+    analyst = sign_in(client, password)
+    staged = client.post(base + "/feedback", json={"record": {"kind": "inspection",
+        "reference": "SYN-REVIEW-ONE", "summary": "Synthetic inspection record requiring review."}}, headers=analyst)
+    assert staged.status_code == 201, staged.text
+    row = staged.json()
+    reviewer = sign_in(client, password, "synthetic-platform-reviewer")
+    accepted = client.post(base + "/feedback/" + row["id"] + "/review",
+        json={"decision": "accepted", "reason": "Source record reviewed"}, headers=reviewer)
+    assert accepted.status_code == 200, accepted.text
+    assert accepted.json()["accepted_version_id"] != row["submitted_version_id"]

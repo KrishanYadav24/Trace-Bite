@@ -62,6 +62,7 @@ export function Hypotheses() {
         <label>Reviewed comparison study ID (optional)<input value={study} onChange={event=>setStudy(event.target.value)}/></label>
         <Button disabled={pending} onClick={()=>void load('create')}>{pending?'Working…':'Analyze evidence'}</Button>
         <p><Link to="/workspace/investigations">Return to investigations</Link></p>
+        <p><Link to={'/workspace/investigations/'+investigationId+'/reports'}>Recommendations, reports and feedback</Link></p>
       </Panel>
       <Panel><h2>Saved analyses</h2>
         <label>Run<select value={run?.id??''} disabled={pending} onChange={event=>void load(event.target.value)}>

@@ -49,7 +49,10 @@ def inspection_context(db, scope):
 
 def save_run(db, root, actor, *, analysis_time=None, study_id=None, lookback_days=30):
     """Caller serializes changes on the investigation and owns the transaction."""
-    scope = snapshot(db, root, analysis_time, lookback_days)
+    withheld = db.scalars(select(i.InvestigationFeedback.submitted_version_id).where(
+        i.InvestigationFeedback.investigation_id == root.id, i.InvestigationFeedback.state != "accepted",
+    )).all()
+    scope = snapshot(db, root, analysis_time, lookback_days, excluded_versions=withheld)
     patients = patient_profiles(scope)
     clusters = detect(patients, ClusterConfig())
     timing = exposure_intervals(patients)
@@ -69,6 +72,9 @@ def save_run(db, root, actor, *, analysis_time=None, study_id=None, lookback_day
         screened_case_groups=len(patients),
         candidate_cluster_count=len(clusters["clusters"]),
         verified_comparison=study,
+        evidence_gaps=[{"id": item["id"], "code": item["code"], "evidence_version_ids": item["evidence_version_ids"]}
+                       for item in sorted(scope.findings.values(), key=lambda value: value["id"])
+                       if not item["review"] or item["review"]["decision"] == "retain_uncertainty"],
     )
     manifest = {
         "case_groups": scope.groups,
