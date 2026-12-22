@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompt 7 · Professional evidence ingestion |
+| Current phase | Prompt 8 · Scientific knowledge and retrieval |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | Registry and public intake workflows plus professional reports, deterministic extraction, private originals and human review. |
+| Application | Stakeholder intake, versioned registries and trace views, professional evidence review and offline scientific retrieval. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -27,11 +27,13 @@
 - [Restaurant and supplier workflows](REGISTRY_WORKFLOWS.md)
 - [Individual complaint workflow](COMPLAINT_WORKFLOW.md)
 - [Professional evidence ingestion](PROFESSIONAL_INGESTION.md)
+- [Scientific knowledge base and retrieval](KNOWLEDGE_BASE_SPEC.md)
+- [Scientific source registry](SOURCE_REGISTRY.md)
 - This project status record
 
 ## Next phase
 
-Build the scientific knowledge base. Analysis and simulated report delivery are pending. Docker Compose execution and OCR with local language data remain unverified on this host.
+Continue with the investigation engine, quantitative evaluation and versioned report delivery in later prompts. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
 
 ## Update convention
 
@@ -46,3 +48,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Prompt 5 | Implemented registry forms, private document links, reviewed organisation registration, CSV preview/import and dated supply tracing with uncertain batch use. |
 | Prompt 6 | Implemented complaint, one-time location consent, duplicate candidate detection, private receipt tracking and authorised follow-up. |
 | Prompt 7 | Implemented professional PDF, CSV and JSON ingestion, mock hospital submissions, deterministic extraction with provenance, corrections and human acceptance. |
+| Prompt 8 | Published a source-traceable local corpus and implemented offline vector and keyword retrieval via CLI, API and investigator workspace. |

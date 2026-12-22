@@ -115,7 +115,8 @@ export function Workspace() {
     <div className="tile-grid">{Array.from(available.values()).map(area =>
       <Panel key={area.path}><h2>{area.title}</h2><Link to={area.path}>Open workspace →</Link>
         {area.path === '/workspace/investigations' && <div><Link to="/workspace/registry-review">Registry review →</Link>
-          {' · '}<Link to="/workspace/evidence-review">Professional evidence review →</Link></div>}
+          {' · '}<Link to="/workspace/evidence-review">Professional evidence review →</Link>
+          {' · '}<Link to="/workspace/scientific-references">Scientific references →</Link></div>}
       </Panel>)}</div>
     {available.size === 0 && <Notice>Your account has no active workspace.</Notice>}
   </>;

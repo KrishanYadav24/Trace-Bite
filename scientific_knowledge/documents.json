@@ -1,0 +1,19 @@
+{
+  "corpus_version": "2026.12.23-1",
+  "documents": [
+    {"id":"investigation-triangulation","title":"Combine independent evidence streams","sections":[
+      {"title":"Traceback, epidemiology and testing","text":"A defensible source assessment combines case and exposure patterns, documented supply paths, and attributed laboratory or environmental findings. A suspected shared meal or a compatible symptom pattern is an initial lead. Interpret a negative result in the context of the sampled item, the time it was taken and its relationship to the exposures under review.","sources":["cdc-investigation","cdc-outbreak-etiology"]},
+      {"title":"Timing is compatibility evidence","text":"Typical symptom-onset intervals describe the referenced clinical syndrome and population. A wider reported interval may answer a different question. An interval outside a typical window can reduce compatibility, but timing and symptom patterns alone do not meet outbreak confirmation criteria.","sources":["cdc-outbreak-etiology","cdc-symptoms"]}
+    ]},
+    {"id":"food-safety-context","title":"Food safety prevention and records","sections":[
+      {"title":"Prevention context","text":"When evaluating reported food or water exposures, consider sanitation, handling and water safety records as separate lines of evidence. The same food category may appear in more than one hypothesis. A documented handling deficiency warrants review without assigning causation.","sources":["who-food-safety","cdc-investigation"]},
+      {"title":"India hygiene and consumer context","text":"The FSSAI hygiene scheme reflects conditions observed during an audit. In an investigation, use the audit date and scope to decide what an observation can establish for a specific event. ICMR–NIN consumer guidance gives additional context for safe and clean food practices.","sources":["fssai-hygiene","icmr-nin-2024"]}
+    ]},
+    {"id":"india-surveillance","title":"India outbreak surveillance context","sections":[
+      {"title":"Verification and coordination","text":"The Integrated Disease Surveillance Programme describes public health signal verification, rapid response capacity, and collaboration across surveillance units. A flagged cluster in an academic system should remain a candidate until an appropriate review of the available evidence.","sources":["ncdc-idsp"]}
+    ]},
+    {"id":"historical-norovirus-attribution","title":"Food associations in historical norovirus outbreaks","sections":[
+      {"title":"Population scope","text":"Published outbreak observations can inform the list of plausible foods. The United States norovirus surveillance study covers a historical time period and a specific reporting system. Its observed associations are neither exclusive food relationships nor automatically transferable probabilities for another jurisdiction.","sources":["eid-norovirus"]}
+    ]}
+  ]
+}

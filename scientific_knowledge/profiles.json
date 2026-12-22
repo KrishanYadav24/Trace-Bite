@@ -1,0 +1,936 @@
+{
+  "corpus_version": "2026.12.23-1",
+  "profiles": [
+    {
+      "id": "salmonella-nontyphoidal",
+      "name": "Nontyphoidal Salmonella",
+      "group": "bacterial infection",
+      "aliases": [
+        "salmonellosis",
+        "salmonella"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "fever",
+            "abdominal cramps"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "typical",
+          "min_hours": 6,
+          "max_hours": 48,
+          "source": "cdc-outbreak-etiology",
+          "context": "Usual timing in CDC outbreak guidance."
+        },
+        {
+          "kind": "reported_range",
+          "min_hours": 6,
+          "max_hours": 240,
+          "source": "cdc-outbreak-etiology",
+          "context": "Wider range in the same outbreak reference."
+        },
+        {
+          "kind": "consumer_summary",
+          "min_hours": 6,
+          "max_hours": 144,
+          "source": "cdc-symptoms",
+          "context": "CDC consumer symptom summary."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "poultry",
+            "eggs",
+            "produce",
+            "unpasteurised dairy"
+          ],
+          "source": "cdc-symptoms"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Compare reported food and non-food exposures. Review food hygiene and verified supplier records where relevant.",
+          "source": "who-food-safety"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "An attributed clinical finding can support a case definition. Investigators still need corroboration for a common food vehicle.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Atypical timing and uncommon food categories are insufficient to exclude the hazard.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "campylobacter",
+        "stec"
+      ],
+      "source_comparability": [
+        {
+          "text": "The CDC outbreak and consumer pages present different timing summaries. Retain both ranges and their contexts.",
+          "source": "cdc-symptoms"
+        }
+      ]
+    },
+    {
+      "id": "stec",
+      "name": "Shiga toxin-producing E. coli",
+      "group": "bacterial infection",
+      "aliases": [
+        "stec",
+        "e coli",
+        "o157",
+        "enterohaemorrhagic e coli"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "bloody diarrhoea",
+            "abdominal cramps"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "typical",
+          "min_hours": 72,
+          "max_hours": 96,
+          "source": "cdc-outbreak-etiology",
+          "context": "Usual timing in the enterohaemorrhagic E. coli row."
+        },
+        {
+          "kind": "reported_range",
+          "min_hours": 24,
+          "max_hours": 240,
+          "source": "cdc-outbreak-etiology",
+          "context": "Broader outbreak reference interval."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "ground beef",
+            "leafy vegetables",
+            "unpasteurised dairy"
+          ],
+          "source": "cdc-symptoms"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Consider exposure water and food hygiene evidence alongside the reported meal.",
+          "source": "who-food-safety"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "A verified subtype-sensitive finding has more specific attribution than an unspecified E. coli result.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "E. coli includes different pathotypes. Apply these timing windows only to the relevant syndrome.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "salmonella-nontyphoidal",
+        "campylobacter"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "campylobacter",
+      "name": "Campylobacter jejuni/coli",
+      "group": "bacterial infection",
+      "aliases": [
+        "campylobacter",
+        "campylobacteriosis"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "bloody diarrhoea",
+            "abdominal pain",
+            "fever"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "typical",
+          "min_hours": 48,
+          "max_hours": 120,
+          "source": "cdc-outbreak-etiology",
+          "context": "Typical window for the outbreak reference."
+        },
+        {
+          "kind": "reported_range",
+          "min_hours": 48,
+          "max_hours": 240,
+          "source": "cdc-outbreak-etiology",
+          "context": "Wider interval in the same source."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "poultry",
+            "unpasteurised dairy",
+            "water"
+          ],
+          "source": "cdc-symptoms"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review food hygiene and alternative water or animal contacts during attribution.",
+          "source": "who-food-safety"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "A verified clinical result can inform case classification; food-source attribution needs separate evidence.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Clinical overlap with other enteric infections limits interpretation from symptoms alone.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "salmonella-nontyphoidal",
+        "stec"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "listeria-intestinal",
+      "name": "Listeria monocytogenes — intestinal illness",
+      "group": "bacterial infection",
+      "aliases": [
+        "listeria",
+        "listeriosis",
+        "intestinal listeria"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "vomiting"
+          ],
+          "source": "cdc-listeria-symptoms"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "usual_upper_bound",
+          "min_hours": null,
+          "max_hours": 24,
+          "source": "cdc-listeria-symptoms",
+          "context": "Usual onset by 24 hours in the intestinal-illness summary."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "deli meats",
+            "soft cheeses",
+            "refrigerated ready-to-eat foods"
+          ],
+          "source": "cdc-listeria-prevention"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review ready-to-eat food records and official recalls alongside exposure evidence.",
+          "source": "cdc-listeria-prevention"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Interpret an enteric result with the clinical syndrome and laboratory report limitations.",
+          "source": "cdc-listeria-symptoms"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Intestinal symptoms overlap many conditions. Keep the invasive syndrome as a separate profile.",
+          "source": "cdc-listeria-symptoms"
+        }
+      ],
+      "alternatives": [
+        "norovirus",
+        "listeria-invasive"
+      ],
+      "source_comparability": [
+        {
+          "text": "The CDC outbreak reference leaves timing unknown for diarrhoeal illness. The CDC symptom page provides a usual upper bound for intestinal illness.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ]
+    },
+    {
+      "id": "listeria-invasive",
+      "name": "Listeria monocytogenes — invasive illness",
+      "group": "bacterial infection",
+      "aliases": [
+        "listeria",
+        "listeriosis",
+        "invasive listeria"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "fever",
+            "muscle aches",
+            "fatigue",
+            "headache"
+          ],
+          "source": "cdc-listeria-symptoms"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "usual_upper_bound",
+          "min_hours": null,
+          "max_hours": 336,
+          "source": "cdc-listeria-symptoms",
+          "context": "Consumer guidance describes usual onset within two weeks."
+        },
+        {
+          "kind": "reported_range",
+          "min_hours": 336,
+          "max_hours": 1008,
+          "source": "cdc-outbreak-etiology",
+          "context": "CDC outbreak reference lists a systemic-illness interval of two to six weeks."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "deli meats",
+            "soft cheeses",
+            "refrigerated ready-to-eat foods"
+          ],
+          "source": "cdc-listeria-prevention"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Use ready-to-eat food records and recall information when reviewing candidate exposures.",
+          "source": "cdc-listeria-prevention"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Interpret verified clinical findings with case classification and clinical presentation. A food finding requires a defensible exposure link.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Clinical presentation can differ across affected populations. Do not apply intestinal timing to an invasive presentation.",
+          "source": "cdc-listeria-symptoms"
+        }
+      ],
+      "alternatives": [
+        "listeria-intestinal",
+        "salmonella-nontyphoidal"
+      ],
+      "source_comparability": [
+        {
+          "text": "The consumer and outbreak references use different framing for invasive or systemic illness. Their timing entries should stay separate.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ]
+    },
+    {
+      "id": "staph-enterotoxin",
+      "name": "Staphylococcus aureus enterotoxin illness",
+      "group": "bacterial food intoxication",
+      "aliases": [
+        "staph",
+        "staphylococcal food poisoning",
+        "staph toxin"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "vomiting",
+            "diarrhoea"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "typical",
+          "min_hours": 2,
+          "max_hours": 4,
+          "source": "cdc-outbreak-etiology",
+          "context": "Usual onset in the outbreak reference."
+        },
+        {
+          "kind": "reported_range",
+          "min_hours": 0.5,
+          "max_hours": 8,
+          "source": "cdc-outbreak-etiology",
+          "context": "Broader interval in the same reference."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "prepared foods",
+            "sandwiches",
+            "pastries"
+          ],
+          "source": "cdc-symptoms"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review food-handler hygiene, handling records and official prevention guidance for the suspected meal.",
+          "source": "cdc-staph-prevention"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Interpret evidence for a toxin-mediated illness separately from a nonspecific organism finding.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Early vomiting also occurs in other toxin-mediated illnesses.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "bacillus-emetic",
+        "seafood-histamine"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "bacillus-emetic",
+      "name": "Bacillus cereus — emetic syndrome",
+      "group": "bacterial food intoxication",
+      "aliases": [
+        "b cereus",
+        "bacillus cereus",
+        "emetic toxin"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "vomiting",
+            "diarrhoea"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "reported_range",
+          "min_hours": 1,
+          "max_hours": 6,
+          "source": "cdc-outbreak-etiology",
+          "context": "Outbreak reference interval for emetic syndrome."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "rice",
+            "other prepared starchy foods"
+          ],
+          "source": "fda-bad-bug-book"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review whether reported meals and food records refer to the same service period. Use official food-safety guidance for handling controls.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Interpret toxin-related findings with both the syndrome and independent meal attribution.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The emetic and diarrhoeal syndromes have distinct timing profiles.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "staph-enterotoxin",
+        "bacillus-diarrhoeal"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "bacillus-diarrhoeal",
+      "name": "Bacillus cereus — diarrhoeal syndrome",
+      "group": "bacterial food intoxication",
+      "aliases": [
+        "b cereus",
+        "bacillus cereus",
+        "diarrheal toxin"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "abdominal cramps",
+            "vomiting"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "reported_range",
+          "min_hours": 6,
+          "max_hours": 24,
+          "source": "cdc-outbreak-etiology",
+          "context": "Outbreak reference interval for diarrhoeal syndrome."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "mixed prepared foods",
+            "vegetable dishes",
+            "meat dishes"
+          ],
+          "source": "fda-bad-bug-book"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Use meal and preparation records for attribution and official hygiene guidance for controls.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Interpret organism or toxin-related evidence with the report context and associated illness pattern.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A food association or compatible syndrome on its own has low specificity.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "clostridium-perfringens",
+        "bacillus-emetic"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "clostridium-perfringens",
+      "name": "Clostridium perfringens food poisoning",
+      "group": "bacterial food intoxication",
+      "aliases": [
+        "c perfringens",
+        "perfringens food poisoning"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "abdominal cramps"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "reported_range",
+          "min_hours": 6,
+          "max_hours": 24,
+          "source": "cdc-outbreak-etiology",
+          "context": "Outbreak reference interval."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "meat",
+            "poultry",
+            "gravy"
+          ],
+          "source": "cdc-perfringens"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review meal service and food safety records as part of the evidence review.",
+          "source": "cdc-perfringens"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "A compatible result should be interpreted with sample context and timing evidence from cases.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Diarrhoea and cramps do not uniquely identify this agent.",
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "alternatives": [
+        "bacillus-diarrhoeal",
+        "norovirus"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "norovirus",
+      "name": "Norovirus gastroenteritis",
+      "group": "viral infection",
+      "aliases": [
+        "norovirus",
+        "norwalk virus",
+        "acute gastroenteritis"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "vomiting",
+            "nausea",
+            "abdominal cramps",
+            "low-grade fever"
+          ],
+          "source": "cdc-outbreak-etiology"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "reported_range",
+          "min_hours": 12,
+          "max_hours": 48,
+          "source": "cdc-outbreak-etiology",
+          "context": "CDC outbreak reference interval."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "leafy vegetables",
+            "fruit",
+            "shellfish",
+            "ready-to-eat foods"
+          ],
+          "source": "eid-norovirus"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Consider water, food hygiene and contact history as separate exposure categories during public health review.",
+          "source": "eid-norovirus"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "A confirmed clinical result informs classification. It does not establish whether cases share a food vehicle.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A shared meal can coincide with person-to-person transmission. Commodity associations vary by place and surveillance period.",
+          "source": "eid-norovirus"
+        }
+      ],
+      "alternatives": [
+        "bacillus-emetic",
+        "salmonella-nontyphoidal"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "giardia",
+      "name": "Giardia infection",
+      "group": "parasitic infection",
+      "aliases": [
+        "giardiasis",
+        "giardia duodenalis",
+        "giardia intestinalis"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "diarrhoea",
+            "gas",
+            "abdominal cramps",
+            "nausea"
+          ],
+          "source": "cdc-giardia-symptoms"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "typical",
+          "min_hours": 168,
+          "max_hours": 336,
+          "source": "cdc-giardia-symptoms",
+          "context": "CDC usual symptom onset from one to two weeks."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "water",
+            "food with documented exposure concern"
+          ],
+          "source": "cdc-giardia-spread"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Collect independent water, food and contact histories when evaluating the exposure setting.",
+          "source": "cdc-giardia-spread"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Review reported clinical results and any water context separately before linking them.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Some people have no symptoms and symptom duration varies.",
+          "source": "cdc-giardia-symptoms"
+        }
+      ],
+      "alternatives": [
+        "cyclospora",
+        "campylobacter"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "cyclospora",
+      "name": "Cyclospora cayetanensis infection",
+      "group": "parasitic infection",
+      "aliases": [
+        "cyclospora",
+        "cyclosporiasis"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "watery diarrhoea",
+            "abdominal cramps",
+            "nausea",
+            "fatigue"
+          ],
+          "source": "cdc-cyclospora-symptoms"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "typical_point",
+          "min_hours": 168,
+          "max_hours": 168,
+          "source": "cdc-cyclospora-symptoms",
+          "context": "CDC describes onset as usually around one week."
+        },
+        {
+          "kind": "reported_lower_bound",
+          "min_hours": 48,
+          "max_hours": null,
+          "source": "cdc-cyclospora-symptoms",
+          "context": "CDC notes onset as early as two days and later than two weeks in some cases."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "fresh produce",
+            "water"
+          ],
+          "source": "cdc-cyclospora-spread"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review exposure histories and documented fresh produce and water links.",
+          "source": "cdc-cyclospora-spread"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Review organism-specific clinical findings with case definitions and exposure evidence.",
+          "source": "cdc-investigation"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Self-reported timing can be imprecise when exposures recur.",
+          "source": "cdc-cyclospora-symptoms"
+        }
+      ],
+      "alternatives": [
+        "giardia",
+        "stec"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "seafood-histamine",
+      "name": "Scombrotoxin (histamine) fish poisoning",
+      "group": "non-infectious food hazard",
+      "aliases": [
+        "histamine fish poisoning",
+        "scombroid",
+        "seafood histamine"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "flushing",
+            "headache",
+            "nausea",
+            "rash",
+            "diarrhoea"
+          ],
+          "source": "fda-seafood"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "descriptive",
+          "min_hours": null,
+          "max_hours": null,
+          "source": "fda-seafood",
+          "context": "FDA describes usual onset within minutes to a few hours. The source does not give an exact hour ceiling."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "fish"
+          ],
+          "source": "fda-seafood"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Compare meal and seafood trace records within the investigation.",
+          "source": "fda-seafood"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "Review an attributed food chemistry result in the context of the implicated meal; clinical appearance can overlap allergy.",
+          "source": "fda-seafood"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Allergy and other seafood-related illness can look similar.",
+          "source": "fda-seafood"
+        }
+      ],
+      "alternatives": [
+        "food allergy",
+        "seafood-ciguatera",
+        "staph-enterotoxin"
+      ],
+      "source_comparability": []
+    },
+    {
+      "id": "seafood-ciguatera",
+      "name": "Ciguatera fish poisoning",
+      "group": "non-infectious food hazard",
+      "aliases": [
+        "ciguatera",
+        "ciguatoxin",
+        "reef fish poisoning"
+      ],
+      "symptoms": [
+        {
+          "terms": [
+            "nausea",
+            "vomiting",
+            "diarrhoea",
+            "tingling",
+            "altered temperature sensation"
+          ],
+          "source": "fda-seafood"
+        }
+      ],
+      "incubation": [
+        {
+          "kind": "usual_upper_bound",
+          "min_hours": null,
+          "max_hours": 6,
+          "source": "fda-seafood",
+          "context": "FDA describes onset typically within six hours in the consumer illness summary."
+        }
+      ],
+      "food_associations": [
+        {
+          "terms": [
+            "reef fish"
+          ],
+          "source": "fda-seafood"
+        }
+      ],
+      "prevention_context": [
+        {
+          "text": "Review the reported meal and traceability records for the fish species and source.",
+          "source": "fda-seafood"
+        }
+      ],
+      "laboratory_context": [
+        {
+          "text": "An attributed food result can inform the investigation. Record if relevant meal samples are unavailable.",
+          "source": "fda-seafood"
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Symptoms and timing vary. Other seafood intoxications can overlap.",
+          "source": "fda-seafood"
+        }
+      ],
+      "alternatives": [
+        "seafood-histamine",
+        "food allergy"
+      ],
+      "source_comparability": []
+    }
+  ]
+}

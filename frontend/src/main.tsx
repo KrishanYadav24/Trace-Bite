@@ -5,6 +5,7 @@ import { About, Landing, Login, Pending, Privacy, Protected, Workspace } from '.
 import { OrganisationRegistration, Registry, RegistryReview } from './Registry';
 import { ReportComplaint, TrackComplaint } from './Complaints';
 import { ProfessionalCenter } from './Professional';
+import { ScientificReferences } from './Knowledge';
 import './styles.css';
 
 function Shell() {
@@ -34,6 +35,7 @@ function Shell() {
         <Route path="/workspace/hospital" element={<Protected roles={['hospital_representative']}><ProfessionalCenter kind="hospital"/></Protected>}/>
         <Route path="/workspace/laboratory" element={<Protected roles={['laboratory_representative']}><ProfessionalCenter kind="laboratory"/></Protected>}/>
         <Route path="/workspace/evidence-review" element={<Protected roles={['investigator','reviewer']}><ProfessionalCenter/></Protected>}/>
+        <Route path="/workspace/scientific-references" element={<Protected roles={['investigator','reviewer']}><ScientificReferences/></Protected>}/>
         <Route path="/workspace/investigations" element={<Protected roles={['investigator','administrator','reviewer']}><Pending title="Investigator workspace" text="Investigation analysis is pending."/></Protected>}/>
         <Route path="/workspace/registry-review" element={<Protected roles={['investigator','administrator','reviewer']}><RegistryReview/></Protected>}/>
         <Route path="/workspace/inbox" element={<Protected roles={['simulated_reviewer']}><Pending title="Simulated Government Reviewer (Academic)" text="No report delivery is available yet."/></Protected>}/>

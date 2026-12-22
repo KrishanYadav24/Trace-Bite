@@ -1,0 +1,204 @@
+{
+  "corpus_version": "2026.12.23-1",
+  "retrieval_date": "2026-12-23",
+  "sources": [
+    {
+      "id": "cdc-outbreak-etiology",
+      "publisher": "CDC",
+      "title": "Confirming an Etiology in Foodborne Outbreaks",
+      "url": "https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html",
+      "published_on": "2025-07-30",
+      "retrieved_on": "2026-12-23",
+      "scope": "CDC outbreak reference. Distinguishes syndrome and timing from confirmation criteria.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-symptoms",
+      "publisher": "CDC",
+      "title": "Food Poisoning Symptoms",
+      "url": "https://www.cdc.gov/food-safety/signs-symptoms/index.html",
+      "published_on": "2025-11-24",
+      "retrieved_on": "2026-12-23",
+      "scope": "Consumer-oriented examples of symptoms, timings and food associations.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-investigation",
+      "publisher": "CDC",
+      "title": "Multistate Foodborne Outbreaks: Investigation Steps",
+      "url": "https://www.cdc.gov/foodborne-outbreaks/outbreak-basics/investigation-steps.html",
+      "published_on": "2025-11-21",
+      "retrieved_on": "2026-12-23",
+      "scope": "Traceback and laboratory findings are interpreted with epidemiologic evidence.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-listeria-symptoms",
+      "publisher": "CDC",
+      "title": "Symptoms of Listeria Infection",
+      "url": "https://www.cdc.gov/listeria/signs-symptoms/index.html",
+      "published_on": "2025-02-03",
+      "retrieved_on": "2026-12-23",
+      "scope": "Distinguishes intestinal illness from invasive illness.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-listeria-prevention",
+      "publisher": "CDC",
+      "title": "Preventing Listeria Infection",
+      "url": "https://www.cdc.gov/listeria/prevention/",
+      "published_on": "2026-12-18",
+      "retrieved_on": "2026-12-23",
+      "scope": "Public prevention and associated food categories.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-giardia-symptoms",
+      "publisher": "CDC",
+      "title": "Symptoms of Giardia Infection",
+      "url": "https://www.cdc.gov/giardia/signs-symptoms/index.html",
+      "published_on": "2026-11-13",
+      "retrieved_on": "2026-12-23",
+      "scope": "Public health description of giardiasis symptoms and usual onset.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-giardia-spread",
+      "publisher": "CDC",
+      "title": "Giardia Infection: Causes and How It Spreads",
+      "url": "https://www.cdc.gov/giardia/causes/index.html",
+      "published_on": "2026-11-13",
+      "retrieved_on": "2026-12-23",
+      "scope": "Food, water and alternative exposure contexts.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-cyclospora-symptoms",
+      "publisher": "CDC",
+      "title": "Symptoms of Cyclosporiasis",
+      "url": "https://www.cdc.gov/cyclosporiasis/signs-symptoms/index.html",
+      "published_on": "2026-09-11",
+      "retrieved_on": "2026-12-23",
+      "scope": "Watery diarrhoea and the distinction between usual and wider timing.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-cyclospora-spread",
+      "publisher": "CDC",
+      "title": "About Cyclosporiasis",
+      "url": "https://www.cdc.gov/cyclosporiasis/about/index.html",
+      "published_on": "2026-09-10",
+      "retrieved_on": "2026-12-23",
+      "scope": "Food and water exposure with produce associations.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-staph-prevention",
+      "publisher": "CDC",
+      "title": "Preventing Staphylococcal Food Poisoning",
+      "url": "https://www.cdc.gov/staph-food-poisoning/prevention/",
+      "published_on": "2026-10-29",
+      "retrieved_on": "2026-12-23",
+      "scope": "Prevention focus for prepared food.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "cdc-perfringens",
+      "publisher": "CDC",
+      "title": "About C. perfringens Food Poisoning",
+      "url": "https://www.cdc.gov/clostridium-perfringens/about/index.html",
+      "published_on": "2026-10-28",
+      "retrieved_on": "2026-12-23",
+      "scope": "Common food associations from CDC.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "eid-norovirus",
+      "publisher": "CDC Emerging Infectious Diseases",
+      "title": "Epidemiology of Foodborne Norovirus Outbreaks, United States, 2001–2008",
+      "url": "https://wwwnc.cdc.gov/eid/article/18/10/12-0833_article",
+      "published_on": "2012-10",
+      "retrieved_on": "2026-12-23",
+      "scope": "Peer-reviewed outbreak evidence. Commodity associations are historical and non-exclusive.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "fda-bad-bug-book",
+      "publisher": "FDA",
+      "title": "Bad Bug Book, second edition",
+      "url": "https://www.fda.gov/food/foodborne-pathogens/bad-bug-book-second-edition",
+      "published_on": "2012",
+      "retrieved_on": "2026-12-23",
+      "scope": "Representative food categories for Bacillus cereus. Reference points to the general publication overview.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "fda-seafood",
+      "publisher": "FDA",
+      "title": "How to Report Seafood-Related Toxin and Scombrotoxin Fish Poisoning Illnesses",
+      "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/how-report-seafood-related-toxin-and-scombrotoxin-fish-poisoning-illnesses",
+      "published_on": null,
+      "retrieved_on": "2026-12-23",
+      "scope": "Clinical overlap and source investigation for naturally occurring seafood hazards.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "who-food-safety",
+      "publisher": "WHO",
+      "title": "Food safety",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+      "published_on": "2026-06-04",
+      "retrieved_on": "2026-12-23",
+      "scope": "General hazard, food association and prevention context.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "fssai-hygiene",
+      "publisher": "FSSAI",
+      "title": "Hygiene Rating Scheme",
+      "url": "https://hygiene.fssai.gov.in/about.php",
+      "published_on": null,
+      "retrieved_on": "2026-12-23",
+      "scope": "India-specific food hygiene audit context. Applies to site practices, not outbreak attribution.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "icmr-nin-2024",
+      "publisher": "ICMR–National Institute of Nutrition",
+      "title": "Dietary Guidelines for Indians",
+      "url": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI07052024P.pdf",
+      "published_on": "2024",
+      "retrieved_on": "2026-12-23",
+      "scope": "Indian consumer guidance on safe and clean food. No quantitative outbreak scoring role.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    },
+    {
+      "id": "ncdc-idsp",
+      "publisher": "NCDC India",
+      "title": "Integrated Disease Surveillance Programme",
+      "url": "https://ncdc.mohfw.gov.in/includes/About/CentresAndDivision/IDSP.php",
+      "published_on": null,
+      "retrieved_on": "2026-12-23",
+      "scope": "India surveillance and verification context.",
+      "reuse": "citation_and_project_authored_summary",
+      "review_status": "source_checked"
+    }
+  ]
+}

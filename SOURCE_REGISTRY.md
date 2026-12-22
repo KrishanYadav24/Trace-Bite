@@ -1,0 +1,21 @@
+# Scientific source registry
+
+Retrieved December 23, 2026. The [machine-readable registry](scientific_knowledge/sources.json) retains the displayed date, retrieval date, publisher and scope for each reference. Publication, edition and review dates have their source's available precision. The corpus indexes project-authored summaries with attribution. Source pages and PDFs remain with their publishers.
+
+| Source group | What was checked | Original references |
+| --- | --- | --- |
+| CDC outbreak reference | Pathogen and syndrome-specific onset intervals, common manifestations and distinction between compatibility and confirmation. | [Confirming an etiology](https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html), [Food poisoning symptoms](https://www.cdc.gov/food-safety/signs-symptoms/index.html), [Investigation steps](https://www.cdc.gov/foodborne-outbreaks/outbreak-basics/investigation-steps.html) |
+| CDC listeriosis | Intestinal and invasive illness profiles, differing outbreak timing context and food categories. | [Symptoms](https://www.cdc.gov/listeria/signs-symptoms/index.html), [Prevention and foods](https://www.cdc.gov/listeria/prevention/) |
+| CDC parasites | Onset and common manifestations of giardiasis and cyclosporiasis, with separate broad food or water exposure context. | [Giardia symptoms](https://www.cdc.gov/giardia/signs-symptoms/index.html), [Giardia exposure context](https://www.cdc.gov/giardia/causes/index.html), [Cyclospora symptoms](https://www.cdc.gov/cyclosporiasis/signs-symptoms/index.html), [Cyclospora overview](https://www.cdc.gov/cyclosporiasis/about/index.html) |
+| CDC toxin-related foodborne illness | Prepared-food prevention context and reported commodity examples. | [Staphylococcal prevention](https://www.cdc.gov/staph-food-poisoning/prevention/), [C. perfringens overview](https://www.cdc.gov/clostridium-perfringens/about/index.html) |
+| Peer-reviewed surveillance | Historical norovirus food associations. The study period and geography limit generalizability. | [Emerging Infectious Diseases, October 2012](https://wwwnc.cdc.gov/eid/article/18/10/12-0833_article) |
+| FDA | Representative *Bacillus cereus* food categories, seafood toxin syndrome and clinical overlap. | [Bad Bug Book, second edition](https://www.fda.gov/food/foodborne-pathogens/bad-bug-book-second-edition), [Seafood-related illness reporting and profiles](https://www.fda.gov/food/outbreaks-foodborne-illness/how-report-seafood-related-toxin-and-scombrotoxin-fish-poisoning-illnesses) |
+| WHO and Indian authorities | General hazard and prevention context, hygiene audit scope, safe and clean food guidance and surveillance signal verification. | [WHO food safety](https://www.who.int/news-room/fact-sheets/detail/food-safety), [FSSAI Hygiene Rating Scheme](https://hygiene.fssai.gov.in/about.php), [ICMR–NIN Dietary Guidelines for Indians](https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI07052024P.pdf), [NCDC India IDSP](https://ncdc.mohfw.gov.in/includes/About/CentresAndDivision/IDSP.php) |
+
+## Recorded comparability decisions
+
+- Keep the Salmonella timing entries from both CDC contexts, including the difference between the consumer summary and the wider outbreak interval. [Clinical summary](https://www.cdc.gov/food-safety/signs-symptoms/index.html), [Outbreak context](https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html)
+- Keep intestinal and invasive listeriosis separate. The current consumer summary gives a usual intestinal onset bound. The outbreak table leaves diarrhoeal onset unknown and gives a separate systemic interval. [Listeria symptoms](https://www.cdc.gov/listeria/signs-symptoms/index.html), [Outbreak etiology](https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html)
+- Describe the FDA scombrotoxin timing qualitatively where the source uses “a few hours.” Reuse the clearly stated ciguatera timing in its own profile. [FDA seafood-related syndromes](https://www.fda.gov/food/outbreaks-foodborne-illness/how-report-seafood-related-toxin-and-scombrotoxin-fish-poisoning-illnesses)
+
+Confirmation criteria differ across purposes. The release translates references into compatibility and provenance fields. Source associations and qualitative descriptions carry no estimated likelihood.

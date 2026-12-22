@@ -77,8 +77,16 @@ def test_uploaded_and_mock_reports_review_preserves_provenance(tmp_path, monkeyp
             assert client.post(f"/api/v1/submissions/{sid}/review", json={
                 "expected_version": 1, "decision": "accept", "reason": "Wrong role",
             }, headers=hospital).status_code == 403
+            assert client.get("/api/v1/knowledge/profiles").status_code == 403
 
             reviewer = sign_in(handles[0])
+            search = client.post("/api/v1/knowledge/search", json={
+                "agent": "norovirus", "onset": {"lower_hours": 12, "upper_hours": 24},
+                "symptoms": ["vomiting"], "keyword_only": True,
+            }, headers=reviewer)
+            assert search.status_code == 200, search.text
+            assert search.json()["items"][0]["sources"]
+            assert search.json()["corpus_version"] == "2026.12.23-1"
             assert client.post(f"/api/v1/submissions/{sid}/review", json={
                 "expected_version": 1, "decision": "accept", "reason": "Read source",
             }, headers=reviewer).status_code == 422
