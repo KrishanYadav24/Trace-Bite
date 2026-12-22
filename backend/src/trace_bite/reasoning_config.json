@@ -1,0 +1,23 @@
+{
+  "version": "ordinal-v1",
+  "scale": "relative evidence points, uncalibrated",
+  "weights": {
+    "shared_exposure": 2, "single_exposure": 1, "specific_batch": 3, "linked_supplier": 1,
+    "compatible_syndrome": 2, "incompatible_interval": -1, "compatible_food": 1,
+    "reviewed_laboratory_positive": 5, "unverified_laboratory_positive": 1,
+    "linked_laboratory_negative": -1, "sensitive_comparison": 2, "reviewed_record": 1,
+    "conflicting_trace": -1, "multiple_patterns": 2, "dispersed_cases": 1
+  },
+  "ceilings": {"exposure": 3, "clinical": 2, "laboratory": 5, "clinical_laboratory": 5, "study": 2, "inspection": 1, "uncertainty": 2},
+  "max_candidates_per_kind": 24,
+  "source_gate_minimum_score": 4,
+  "source_gate_minimum_groups": 2,
+  "sensitivity_prior_points": 2,
+  "assumptions": [
+    "Independent causal pathways may coexist. Source and clinical profile rankings have separate dimensions.",
+    "Counts refer to observed, canonically deduplicated cases. Multiple reports do not multiply support.",
+    "Dated deliveries provide candidate links. Product use and responsibility require independent corroboration.",
+    "A limited negative result reduces relevant support only; contradictory results remain visible.",
+    "Missing data has no score. Parameters are illustrative decision-support weights, not estimated probabilities."
+  ]
+}

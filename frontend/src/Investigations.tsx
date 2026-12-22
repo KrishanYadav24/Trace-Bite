@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { Core, ElementDefinition } from 'cytoscape';
+import { Link } from 'react-router-dom';
 import { api, json } from './api';
 import { useAuth } from './auth';
 import { Button, EvidenceLabel, Header, Notice, Panel } from './components/ui';
@@ -218,7 +219,8 @@ export function Investigations() {
         onChange={event => setSelected(event.target.value)}><option value="">Choose an investigation</option>
         {list.map(row => <option key={row.id} value={row.id}>{row.title}</option>)}
       </select></label>}
-      {integration && <p>{integration.investigation.case_definition}</p>}
+      {integration && <><p>{integration.investigation.case_definition}</p>
+        <Link to={'/workspace/investigations/'+selected+'/hypotheses'}>Compare and save hypotheses →</Link></>}
     </Panel><Panel><details><summary>Create an investigation</summary><form onSubmit={create}>
       <label>Investigation title<input name="title" required maxLength={160}/></label>
       <label>Case definition<textarea name="case_definition" required maxLength={1200}/></label>

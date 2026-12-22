@@ -25,3 +25,6 @@ test = ["pytest==9.0.2", "httpx==0.28.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+trace_bite = ["reasoning_config.json"]

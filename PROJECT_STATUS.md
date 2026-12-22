@@ -3,7 +3,7 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompts 9–10 · Evidence integration and candidate investigation |
+| Current phase | Prompt 11 · Explainable hypothesis reasoning |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
@@ -30,11 +30,12 @@
 - [Scientific knowledge base and retrieval](KNOWLEDGE_BASE_SPEC.md)
 - [Scientific source registry](SOURCE_REGISTRY.md)
 - [Evidence integration and investigation workbench](INVESTIGATION_WORKBENCH.md)
+- [Hypothesis reasoning and model assumptions](AI_REASONING_MODEL.md)
 - This project status record
 
 ## Next phase
 
-Continue with formal hypothesis ranking, recommendations, versioned reports and simulated delivery in later prompts. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
+Continue with evidence-collection recommendations and a simulated review and reanalysis loop. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
 
 ## Update convention
 
@@ -53,3 +54,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Prompt 9 | Implemented scoped evidence integration, normalization, and reviewable duplicates, relationships and contradictions. |
 | Prompt 10 | Implemented candidate detection, timing compatibility, design-gated study statistics, bidirectional tracing, and interactive graph inspection. |
 | Prompts 9–10 verification | 37 Python tests passed against PostgreSQL, including seven labelled matching examples. Three Playwright tests and the production build passed. The database upgraded from empty, downgraded to revision `0006`, and upgraded again to `0008` with no metadata drift. |
+| Prompt 11 | Implemented grouped ordinal reasoning, sensitivity analysis, separate experimental Bayesian inference, and persisted scoped hypothesis runs. Exercised all six synthetic scenarios. |

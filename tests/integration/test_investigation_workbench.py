@@ -176,3 +176,26 @@ def test_study_api_accepts_explicit_verified_comparison_data(workbench):
     assert analysis.json()["study"]["relative_risk"]["value"]==pytest.approx(2)
     denied = client.post(endpoint(1)+"/analysis",json={"study_id":response.json()["id"]},headers=headers)
     assert denied.status_code==404
+
+
+def test_hypothesis_runs_freeze_label_free_scenarios_and_reuse_identical_inputs(workbench):
+    client, _, password = workbench
+    headers = sign_in(client, password)
+    for scenario in range(6):
+        url = endpoint(scenario) + "/hypothesis-runs"
+        created = client.post(url, json={}, headers=headers)
+        assert created.status_code == 201, created.text
+        run = created.json()
+        assert run["result"]["unknown_source_retained"]
+        assert all(item["posterior"] is None for item in run["result"]["hypotheses"])
+        assert len(run["result"]["sensitivity"]) == 6
+        if scenario == 0:
+            assert any(row["kind"] == "shared_batch" and row["supply_chain_paths"] for row in run["result"]["hypotheses"])
+            again = client.post(url, json={}, headers=headers)
+            assert again.status_code == 201, again.text
+            assert again.json()["id"] == run["id"] and again.json()["reused"]
+            assert client.get(endpoint(1) + "/hypothesis-runs/" + run["id"]).status_code == 404
+        if scenario == 4:
+            assert run["result"]["outcome"] == "insufficient_evidence"
+        detail = client.get(url + "/" + run["id"])
+        assert detail.status_code == 200 and detail.json()["result"] == run["result"]

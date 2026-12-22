@@ -136,9 +136,12 @@ class AnalysisRun(Identified, Record, Recorded, Base):
     configuration: Mapped[dict] = mapped_column(JSONB)
     registry_manifest: Mapped[dict] = mapped_column(JSONB)
     outcome: Mapped[str]
+    input_fingerprint: Mapped[str | None]
+    result_snapshot: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     __table_args__ = (
         UniqueConstraint("investigation_id", "run_number"),
         UniqueConstraint("investigation_id", "id"),
+        UniqueConstraint("investigation_id", "input_fingerprint"),
         CheckConstraint("run_number > 0", name="positive_run_number"),
         choices("outcome", "ranked", "insufficient_evidence", "cluster_not_supported"),
     )
@@ -176,7 +179,8 @@ class Hypothesis(Identified, Record, Recorded, Base):
     branch_id: Mapped[UUID | None] = reference("branches.id")
     __table_args__ = (
         UniqueConstraint("investigation_id", "id"),
-        choices("kind", "ingredient", "shared_batch", "preparation", "water", "storage", "cross_contamination", "unrelated", "unknown"),
+        choices("kind", "ingredient", "shared_batch", "preparation", "water", "storage", "cross_contamination", "unrelated", "unknown",
+                "pathogen", "food", "restaurant", "supplier", "multiple"),
     )
 
 
