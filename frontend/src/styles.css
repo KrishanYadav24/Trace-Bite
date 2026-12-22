@@ -89,6 +89,10 @@ textarea { min-height: 90px; }
 .investigation-detail form, .panel details form { margin: .55rem 0; }
 .evidence-table { overflow-x: auto; margin-top: .55rem; }
 .evidence-table th, .evidence-table td { padding: .4rem .55rem; border-bottom: 1px solid var(--line); text-align: left; }
+.trace-graph { height: clamp(22rem, 55vh, 42rem); width: 100%; border: 1px solid var(--line); border-radius: .45rem; background: #f7fbfb; }
+.graph-tools { margin-block: .65rem; }
+.analysis-counts { display: grid; gap: .15rem; }
+.analysis-counts div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: .2rem; }
 .evidence-label { display: inline-flex; border-radius: 5px; padding: .15rem .45rem; font-size: .83rem; font-weight: 700; text-transform: capitalize; }
 .evidence-label.verified { background: #dff4e9; color: #225b43; }
 .evidence-label.suspected, .evidence-label.unverified { background: #fff0cf; color: #684a10; }

@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from datetime import timedelta
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
@@ -9,8 +10,12 @@ from sqlalchemy.dialects.postgresql import insert
 
 from trace_bite.api import Input
 from trace_bite.evidence_integration import EvidenceSnapshot, ScopeTooLarge, evidence_query
+from trace_bite.outbreak_analysis import (
+    ClusterConfig, comparison_study, descriptive, detect, exposure_intervals, historical_comparison, patient_profiles,
+)
 from trace_bite.persistence.models import evidence as e, investigation as i
 from trace_bite.security import Database, Principal, audit, now, require_role
+from trace_bite.supply_graph import SupplyGraph, possible_pathways
 
 router = APIRouter(prefix="/api/v1/investigations", tags=["Investigations"])
 Analyst = Annotated[Principal, Depends(require_role("investigator", "reviewer"))]
@@ -64,6 +69,38 @@ class IntakeWindow(Input):
     start: AwareDatetime
     end: AwareDatetime
     reason: Reason
+
+
+class StudyInput(Input):
+    evidence_version_id: UUID
+    design: Literal["cohort", "case_control"]
+    population: Reason
+    case_definition: Reason
+    exposure_definition: Reason
+    exposed_ill: int = Field(ge=0, le=1_000_000)
+    exposed_well: int = Field(ge=0, le=1_000_000)
+    unexposed_ill: int = Field(ge=0, le=1_000_000)
+    unexposed_well: int = Field(ge=0, le=1_000_000)
+    complete: bool
+
+
+class BaselineInput(Input):
+    evidence_version_id: UUID
+    window_end: AwareDatetime
+    coverage_start: AwareDatetime
+    window_days: int = Field(ge=1, le=30)
+    prior_windows: int = Field(ge=3, le=12)
+
+
+class AnalysisInput(Input):
+    as_of: AwareDatetime | None = None
+    window_hours: int = Field(default=72, ge=1, le=720)
+    radius_km: float = Field(default=5, gt=0, le=250)
+    symptom_similarity: float = Field(default=0.35, gt=0, le=1)
+    min_members: int = Field(default=3, ge=2, le=40)
+    lookback_days: int = Field(default=30, ge=1, le=180)
+    study_id: UUID | None = None
+    baseline: BaselineInput | None = None
 
 
 def assignment(actor):
@@ -302,3 +339,80 @@ def relate(investigation_id: UUID, data: RelationshipInput, db: Database, actor:
     ).on_conflict_do_nothing(index_elements=["investigation_id", "from_version_id", "to_version_id", "relationship"]))
     log_read(db, actor, root, "investigation.relate_evidence")
     return {"relationship": data.relationship}
+
+
+def documented(scope, version_id):
+    evidence = scope.history.get(version_id)
+    if not evidence or evidence["verification"] != "verified" or evidence["source"]["kind"] == "complaint":
+        raise HTTPException(422, "Select verified evidence in the investigation for the comparison documentation.")
+
+
+@router.post("/{investigation_id}/studies", status_code=201)
+def register_study(investigation_id: UUID, data: StudyInput, db: Database, actor: Analyst):
+    root = get_investigation(db, actor, investigation_id, lock=True)
+    documented(snapshot(db, root), data.evidence_version_id)
+    row = i.ComparisonStudy(id=uuid4(), investigation_id=root.id, recorded_by=actor.user_id,
+                            is_synthetic=root.is_synthetic, **data.model_dump())
+    db.add(row)
+    study_id = row.id
+    log_read(db, actor, root, "investigation.record_study")
+    return {"id": study_id}
+
+
+@router.post("/{investigation_id}/analysis")
+def analyze(investigation_id: UUID, data: AnalysisInput, db: Database, actor: Analyst):
+    root = get_investigation(db, actor, investigation_id)
+    scope = snapshot(db, root, data.as_of, data.lookback_days)
+    config = ClusterConfig(data.window_hours, data.radius_km, data.symptom_similarity, data.min_members)
+    patients = patient_profiles(scope)
+    clusters = detect(patients, config)
+    study = None
+    if data.study_id:
+        row = db.scalar(select(i.ComparisonStudy).where(i.ComparisonStudy.id == data.study_id,
+                                                        i.ComparisonStudy.investigation_id == root.id,
+                                                        i.ComparisonStudy.recorded_at <= scope.cutoff))
+        if not row:
+            raise HTTPException(404, "Study was not found.")
+        documented(scope, row.evidence_version_id)
+        study = {column.name: getattr(row, column.name) for column in i.ComparisonStudy.__table__.columns}
+    baseline = data.baseline
+    if baseline:
+        documented(scope, baseline.evidence_version_id)
+        if not baseline.coverage_start < baseline.window_end <= scope.cutoff:
+            raise HTTPException(422, "Reporting coverage and analysis window are inconsistent.")
+    result = {
+        "investigation": summary(root), "cutoff": scope.cutoff, "configuration": asdict(config), **clusters,
+        "timing": exposure_intervals(patients), "descriptive": descriptive(patients),
+        "study": comparison_study(study), "baseline": historical_comparison(
+            patients, baseline.window_end, baseline.window_days, baseline.prior_windows, baseline.coverage_start,
+        ) if baseline else {"state": "unavailable", "reason": "No comparable reporting coverage was specified."},
+        "potential_pathways": possible_pathways(scope, clusters), "findings": list(scope.findings.values()),
+        "graph": SupplyGraph().from_snapshot(scope).view(),
+    }
+    log_read(db, actor, root, "investigation.analyze_candidates")
+    return result
+
+
+@router.get("/{investigation_id}/trace")
+def trace(investigation_id: UUID, db: Database, actor: Analyst, case_id: UUID | None = None,
+          batch_id: UUID | None = None, as_of: AwareDatetime | None = None):
+    if bool(case_id) == bool(batch_id):
+        raise HTTPException(422, "Choose one case for backward tracing or one batch for forward tracing.")
+    root = get_investigation(db, actor, investigation_id)
+    scope = snapshot(db, root, as_of)
+    network = SupplyGraph().from_snapshot(scope)
+    if case_id:
+        canonical = next((key for key, values in scope.groups.items() if str(case_id) in values), None)
+        if not canonical:
+            raise HTTPException(404, "Case was not found.")
+        result = {"direction": "backward", **network.view("individual:" + canonical)}
+    else:
+        seed = "batch:" + str(batch_id)
+        if seed not in network.graph:
+            raise HTTPException(404, "The batch was not observed in this investigation.")
+        distribution = scope.registry.forward(batch_id)
+        if distribution:
+            network.add_forward(distribution)
+        result = {"direction": "forward", "distribution": distribution, **network.view(seed, direction="forward")}
+    log_read(db, actor, root, "investigation.trace")
+    return result

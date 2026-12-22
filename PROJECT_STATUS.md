@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompt 9 · Evidence integration and review |
+| Current phase | Prompts 9–10 · Evidence integration and candidate investigation |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | Stakeholder intake, normalized evidence integration and the scoped investigator review workbench. |
+| Application | Stakeholder intake, evidence integration and review, candidate clustering, epidemiological summaries, and an interactive supply-chain workbench. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -34,7 +34,7 @@
 
 ## Next phase
 
-Continue with candidate detection, comparative statistics and interactive supply-chain tracing. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
+Continue with formal hypothesis ranking, recommendations, versioned reports and simulated delivery in later prompts. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
 
 ## Update convention
 
@@ -51,3 +51,5 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Prompt 7 | Implemented professional PDF, CSV and JSON ingestion, mock hospital submissions, deterministic extraction with provenance, corrections and human acceptance. |
 | Prompt 8 | Published a source-traceable local corpus and implemented offline vector and keyword retrieval via CLI, API and investigator workspace. |
 | Prompt 9 | Implemented scoped evidence integration, normalization, and reviewable duplicates, relationships and contradictions. |
+| Prompt 10 | Implemented candidate detection, timing compatibility, design-gated study statistics, bidirectional tracing, and interactive graph inspection. |
+| Prompts 9–10 verification | 37 Python tests passed against PostgreSQL, including seven labelled matching examples. Three Playwright tests and the production build passed. The database upgraded from empty, downgraded to revision `0006`, and upgraded again to `0008` with no metadata drift. |

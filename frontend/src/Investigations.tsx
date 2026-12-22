@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import type { Core, ElementDefinition } from 'cytoscape';
 import { api, json } from './api';
 import { useAuth } from './auth';
 import { Button, EvidenceLabel, Header, Notice, Panel } from './components/ui';
@@ -17,10 +18,86 @@ type Exposure = {id:string; case_ids:string[]; food:{raw:string|null}; branch_de
 type Integration = {investigation:Investigation; case_count:number; original_case_count:number; evidence:Evidence[];
   exposures:Exposure[]; findings:Finding[]; duplicate_candidates:Duplicate[];
   relationships:{id:string;from:string;to:string;relationship:string;reason:string}[]};
+type Graph = {nodes:{id:string;kind:string;label:string}[];
+  edges:{id:string;source:string;target:string;relation:string;state:string}[];
+  paths?:{nodes:string[];edges:string[];status:string}[]; truncated:boolean; interpretation:string};
+type Analysis = {clusters:{id:string;status:string;signal_level:string;case_ids:string[];earliest_onset:string;latest_onset:string;
+  patterns:{kind:string;reference:string;linked_pairs:number}[]}[];
+  unclustered_case_ids:string[];missing_timing_or_symptoms:number;missing_geography:number;graph:Graph;
+  timing:{catalog_version:string;exposures:{exposure_id:string;state:string;lower_hours?:number;upper_hours?:number;
+    references?:{profile_id:string;name:string;source_ids:string[]}[]}[]};
+  descriptive:{case_count:number;observed_people:number;symptom_frequencies:Record<string,number>;
+    food_exposure_frequencies:Record<string,number>;onset_curve_utc:Record<string,number>;uncertain_onset_day_count:number};
+  study:{state:string;reason?:string;table?:number[][];attack_rates?:Record<string,number>;
+    odds_ratio?:{value:number|null;confidence_95:(number|null)[]};relative_risk?:{value:number|null};fisher_exact_two_sided_p?:number};
+  baseline:{state:string;reason?:string;observed?:number;historical_mean?:number};
+  potential_pathways:{type:string;basis:string}[]};
+
 const plain = (value:string) => value.replaceAll('_',' ');
 const local = (value:string|null) => value ? new Date(value).toLocaleString() : 'Unknown';
 const text = (value:unknown) => value === null || value === undefined ? '—' :
   typeof value === 'string' ? value : JSON.stringify(value);
+
+function TraceGraph({graph}: {graph:Graph}) {
+  const host = useRef<HTMLDivElement>(null);
+  const core = useRef<Core|null>(null);
+  const [selected,setSelected] = useState('Select a node or edge to inspect it.');
+  const [failed,setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setSelected('Select a node or edge to inspect it.');
+    setFailed(false);
+    if (!graph.nodes.length) return;
+    import('cytoscape').then(({default:cytoscape}) => {
+      if (!active || !host.current) return;
+      const elements:ElementDefinition[] = [...graph.nodes.map(data => ({data})),...graph.edges.map(data => ({data}))];
+      const instance = cytoscape({
+        container:host.current,elements, minZoom:0.15,maxZoom:3,
+        layout:{name:'breadthfirst',directed:true,padding:28,animate:false},
+        style:[
+          {selector:'node',style:{label:'data(label)','background-color':'#0b7667',color:'#183343',
+            'font-size':10,'text-wrap':'ellipsis','text-max-width':'120px','text-valign':'bottom','text-margin-y':4}},
+          {selector:'node[kind = "individual"]',style:{'background-color':'#173951',shape:'round-rectangle'}},
+          {selector:'node[kind = "evidence"]',style:{'background-color':'#616f82',shape:'diamond'}},
+          {selector:'edge',style:{width:1.5,'curve-style':'bezier','line-color':'#7890a0',
+            'target-arrow-color':'#7890a0','target-arrow-shape':'triangle'}},
+          {selector:'edge[state = "candidate"]',style:{'line-style':'dashed','line-color':'#99652d','target-arrow-color':'#99652d'}},
+          {selector:':selected',style:{'overlay-opacity':0.18,'overlay-color':'#0c7667'}},
+        ],
+      });
+      core.current = instance;
+      instance.on('tap','node,edge',event => {
+        const data = event.target.data();
+        setSelected(data.kind ? data.label+' · '+plain(data.kind) : plain(data.relation)+' · '+data.state);
+      });
+      instance.on('tap',event => {
+        if (event.target === instance) setSelected('Select a node or edge to inspect it.');
+      });
+    }).catch(() => {if (active) setFailed(true);});
+    return () => {active=false;core.current?.destroy();core.current=null;};
+  },[graph]);
+  if (!graph.nodes.length) return <Notice>No traceable nodes in the current selection.</Notice>;
+  const nodes = new Map(graph.nodes.map(node => [node.id,node.label]));
+  return <>
+    <div className="actions graph-tools">
+      <Button className="secondary" onClick={() => core.current?.fit(undefined,25)}>Fit graph</Button>
+      <Button className="secondary" aria-label="Zoom in" onClick={() => core.current?.zoom((core.current?.zoom() ?? 1)*1.2)}>+</Button>
+      <Button className="secondary" aria-label="Zoom out" onClick={() => core.current?.zoom((core.current?.zoom() ?? 1)/1.2)}>−</Button>
+    </div>
+    {failed ? <Notice variant="error">Graph rendering is unavailable. Use the relationship table below.</Notice> :
+      <div className="trace-graph" ref={host} aria-label="Interactive investigation graph"/>}
+    <p aria-live="polite">{selected}</p>
+    <p>{graph.interpretation} Dashed edges show candidate relationships.</p>
+    {graph.truncated && <Notice>The display limit was reached. Select one case or batch to narrow the graph.</Notice>}
+    <details><summary>Graph relationships and evidence paths</summary>
+      <ul className="record-list">{graph.edges.map(edge => <li key={edge.id}>
+        <span>{nodes.get(edge.source)} → {nodes.get(edge.target)}</span>
+        <span>{plain(edge.relation)} · {edge.state}</span>
+      </li>)}</ul>
+      {graph.paths?.map((path,index) => <p key={index}>{path.nodes.map(key => nodes.get(key)).join(' → ')}</p>)}
+    </details>
+  </>;
+}
 
 function EvidenceCard({item}: {item:Evidence}) {
   return <details className="investigation-detail"><summary>{plain(item.source.kind)} · {item.id.slice(0,8)} · version {item.version}</summary>
@@ -33,13 +110,22 @@ function EvidenceCard({item}: {item:Evidence}) {
   </details>;
 }
 
+function gridStats(entries: Record<string,number>, empty: string): ReactNode {
+  const rows = Object.entries(entries);
+  return rows.length ? <dl className="analysis-counts">{rows.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    : <p>{empty}</p>;
+}
+
 export function Investigations() {
   const {staff} = useAuth();
   const [list,setList] = useState<Investigation[]>([]);
   const [selected,setSelected] = useState('');
   const [integration,setIntegration] = useState<Integration>();
+  const [analysis,setAnalysis] = useState<Analysis>();
+  const [trace,setTrace] = useState<Graph>();
   const [filtered,setFiltered] = useState<Evidence[]|null>(null);
   const [intake,setIntake] = useState<{id:string;kind:string;case_id:string|null;recorded_at:string}[]>();
+  const [view,setView] = useState<'review'|'analysis'>('review');
   const [working,setWorking] = useState(false);
   const [error,setError] = useState('');
   const [status,setStatus] = useState('');
@@ -53,7 +139,7 @@ export function Investigations() {
   },[]);
   useEffect(() => {
     let active = true;
-    setIntegration(undefined); setFiltered(null);
+    setIntegration(undefined); setAnalysis(undefined); setTrace(undefined); setFiltered(null);
     setError(''); setStatus('');
     if (selected) api<Integration>(base+'/integration').then(data => {if (active) setIntegration(data);})
       .catch(failure => {if (active) setError(failure.message);});
@@ -67,7 +153,7 @@ export function Investigations() {
   }
   async function refresh() {
     setIntegration(await api<Integration>(base+'/integration'));
-    setFiltered(null);
+    setAnalysis(undefined);setTrace(undefined);setFiltered(null);
   }
   async function create(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,6 +187,22 @@ export function Investigations() {
       await refresh();setStatus('Duplicate decision saved.');
     });
   }
+  async function run(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const parameters = Object.fromEntries(['window_hours','radius_km','symptom_similarity','min_members','lookback_days']
+      .map(key => [key,Number(form.get(key))]));
+    const kept = String(form.get('study_id')??'').trim();
+    await act(async () => {
+      setAnalysis(await api<Analysis>(base+'/analysis',json('POST',{...parameters,study_id:kept||undefined}),csrf));
+      setTrace(undefined);
+    });
+  }
+  async function traceSeed(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    await act(async () => setTrace(await api<Graph>(base+'/trace?'+new URLSearchParams({[String(values.type)]:String(values.id)}))));
+  }
   async function filterEvidence(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
@@ -109,7 +211,7 @@ export function Investigations() {
     await act(async () => setFiltered((await api<{items:Evidence[]}>(base+'/evidence?'+params)).items));
   }
 
-  return <><Header title="Investigator workspace" lead="Review attributed evidence, reconstructed exposures, and duplicate candidates."/>
+  return <><Header title="Investigator workspace" lead="Review attributed evidence, evaluate candidate clusters, and inspect supply-chain paths."/>
     {error && <Notice variant="error">{error}</Notice>}{status && <Notice variant="success">{status}</Notice>}
     <div className="work-grid"><Panel><h2>Assigned investigations</h2>
       {loading ? <Notice>Loading assigned investigations…</Notice> : <label>Investigation<select value={selected} disabled={working}
@@ -124,6 +226,11 @@ export function Investigations() {
     </form></details></Panel></div>
     {selected && !integration && !error && <Notice>Loading scoped evidence…</Notice>}
     {integration && <>
+      <nav className="actions registry-nav" aria-label="Investigation sections">
+        <Button className={view==='review'?'':'secondary'} onClick={() => setView('review')}>Evidence review</Button>
+        <Button className={view==='analysis'?'':'secondary'} onClick={() => setView('analysis')}>Candidate detection and tracing</Button>
+      </nav>
+      {view === 'review' ? <>
         <div className="work-grid">
           <Panel><h2>Evidence and provenance</h2>
             <p>{integration.case_count} reviewed-count case group(s) from {integration.original_case_count} original records.</p>
@@ -195,6 +302,60 @@ export function Investigations() {
             <Button disabled={working}>Link report</Button>
           </form>}
         </Panel>}
+      </> : <>
+        <div className="work-grid"><Panel><h2>Candidate detection settings</h2><form onSubmit={run}>
+          <div className="form-row">
+            <label>Time window (hours)<input name="window_hours" type="number" min={1} max={720} defaultValue={72} required/></label>
+            <label>Geographical radius (km)<input name="radius_km" type="number" min={0.1} max={250} step="any" defaultValue={5} required/></label>
+            <label>Minimum symptom similarity<input name="symptom_similarity" type="number" min={0.01} max={1} step="any" defaultValue={0.35} required/></label>
+            <label>Minimum candidate members<input name="min_members" type="number" min={2} max={40} defaultValue={3} required/></label>
+          </div>
+          <label>Delivery history window (days)<input name="lookback_days" type="number" min={1} max={180} defaultValue={30} required/></label>
+          <label>Reviewed comparison study ID (optional)<input name="study_id"/></label>
+          <Button disabled={working}>{working?'Analyzing…':'Find candidate clusters'}</Button>
+        </form></Panel><Panel><h2>Trace one case or batch</h2>
+          <form onSubmit={traceSeed}><label>Direction<select name="type"><option value="case_id">Backward from case</option>
+            <option value="batch_id">Forward from batch</option></select></label>
+            <label>Case or batch ID<input name="id" required/></label>
+            <Button disabled={working}>Trace supply chain</Button>
+          </form>
+          {integration.exposures.some(meal=>meal.recipes.length>0) && <details><summary>Observed batch and case IDs</summary>
+            <ul className="record-list">{[...new Map(integration.exposures.flatMap(meal=>meal.recipes.flatMap(recipe=>recipe.ingredients.flatMap(ingredient=>
+              ingredient.deliveries.filter(delivery=>delivery.batch_id).map(delivery=>[delivery.batch_id,delivery.batch+' · '+delivery.supplier] as const))))).entries()]
+              .slice(0,25).map(([batch,label])=><li key={batch}>{label} · {batch}</li>)}</ul>
+            <p>Canonical case identifiers are listed in candidate results.</p>
+          </details>}
+        </Panel></div>
+        {(trace||analysis) && <Panel className="advisories"><h2>{trace?'Selected supply-chain trace':'Investigation evidence graph'}</h2>
+          <TraceGraph graph={(trace||analysis?.graph)!}/></Panel>}
+        {analysis && <div className="work-grid"><Panel><h2>Candidate clusters</h2>
+          <p>{analysis.unclustered_case_ids.length} eligible unclustered · {analysis.missing_timing_or_symptoms} without usable timing or symptoms · {analysis.missing_geography} without usable geography</p>
+          {!analysis.clusters.length && <Notice>No cluster met the current criteria.</Notice>}
+          {analysis.clusters.map(cluster=><details key={cluster.id} className="investigation-detail">
+            <summary>{cluster.case_ids.length} cases · {plain(cluster.status)} · {plain(cluster.signal_level)}</summary>
+            <p>{local(cluster.earliest_onset)} to {local(cluster.latest_onset)}</p>
+            <ul className="record-list">{cluster.case_ids.map(id=><li key={id}>{id}</li>)}</ul>
+            <p>Shared signals: {Array.from(new Set(cluster.patterns.map(pattern=>pattern.kind))).join(', ')}</p>
+          </details>)}
+          <h2>Timing compatibility</h2><p>Scientific catalog {analysis.timing.catalog_version}</p>
+          <ul className="record-list">{analysis.timing.exposures.slice(0,30).map(row=><li key={row.exposure_id}>
+            {row.lower_hours!==undefined?<strong>{row.lower_hours.toFixed(1)}–{row.upper_hours?.toFixed(1)} hours</strong>:<strong>{plain(row.state)}</strong>}
+            {row.references?.length ? <span>{row.references.map(ref=>ref.name).join(', ')} · compare cited ranges in the API</span>:null}
+          </li>)}</ul>
+        </Panel><Panel><h2>Descriptive epidemiology</h2>
+          <p>{analysis.descriptive.case_count} affected case groups among {analysis.descriptive.observed_people} observed people.</p>
+          <h3>Onset curve (UTC dates)</h3>{gridStats(analysis.descriptive.onset_curve_utc,'No exact onset days.')}
+          <p>{analysis.descriptive.uncertain_onset_day_count} affected cases without a single onset day.</p>
+          <h3>Symptoms</h3>{gridStats(analysis.descriptive.symptom_frequencies,'No reported symptom frequencies.')}
+          <h3>Food exposures</h3>{gridStats(analysis.descriptive.food_exposure_frequencies,'No named exposures.')}
+          <h3>Comparison study</h3>{analysis.study.state==='computed' ? <p>Odds ratio {text(analysis.study.odds_ratio?.value)} ·
+            relative risk {text(analysis.study.relative_risk?.value)} · Fisher p {text(analysis.study.fisher_exact_two_sided_p)}</p>:
+            <p>{analysis.study.reason}</p>}
+          <h3>Historical baseline</h3><p>{analysis.baseline.reason||('Observed '+analysis.baseline.observed+' · historical mean '+analysis.baseline.historical_mean)}</p>
+          <h3>Alternative explanations</h3><ul className="record-list">{analysis.potential_pathways.map(item=><li key={item.type}>
+            <strong>{plain(item.type)}</strong><span>{item.basis}</span></li>)}</ul>
+        </Panel></div>}
+      </>}
     </>}
   </>;
 }
