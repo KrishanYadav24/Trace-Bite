@@ -24,3 +24,25 @@ test('denied location keeps the mobile complaint form usable', async ({page}) =>
   await expect(page.getByRole('button',{name:'Submit complaint'})).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+test('a search for another exposure preserves earlier confirmed locations', async ({page}) => {
+  await page.route('**/api/v1/complaint-intake-sessions', route => route.fulfill({json:{csrf_token:'synthetic-token'}}));
+  await page.route('**/api/v1/complaint-suggestions', route => {
+    const name = route.request().postDataJSON().q;
+    return route.fulfill({json:{branches:[{id:name,name,address:'Fictional Lane'}],foods:[]}});
+  });
+  await page.goto('/report');
+  const first = page.getByRole('group',{name:'Food exposure 1'});
+  await first.getByLabel('4. Where did you get or consume it?').selectOption('registered_restaurant');
+  await first.getByLabel('Search establishments').fill('First Shop');
+  await first.getByRole('button',{name:'Search',exact:true}).click();
+  await first.getByLabel('Confirm an establishment').selectOption('First Shop');
+  await page.getByRole('button',{name:'Add another food exposure'}).click();
+  const second = page.getByRole('group',{name:'Food exposure 2'});
+  await second.getByLabel('4. Where did you get or consume it?').selectOption('registered_restaurant');
+  await second.getByLabel('Search establishments').fill('Second Shop');
+  await second.getByRole('button',{name:'Search',exact:true}).click();
+  await second.getByLabel('Confirm an establishment').selectOption('Second Shop');
+  await expect(first.getByLabel('Confirm an establishment')).toHaveValue('First Shop');
+  await expect(second.getByLabel('Confirm an establishment')).toHaveValue('Second Shop');
+});

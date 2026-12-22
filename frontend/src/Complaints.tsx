@@ -42,7 +42,10 @@ function ExposureFields({id, number, suggestions, search, remove}: {
   const [source, setSource] = useState('unknown');
   const [query, setQuery] = useState('');
   const [food, setFood] = useState('');
+  const [confirmed, setConfirmed] = useState<Site>();
   const canConfirm = ['registered_restaurant','canteen','delivery'].includes(source);
+  const branchOptions = confirmed && !suggestions.branches.some(site => site.id === confirmed.id)
+    ? [confirmed, ...suggestions.branches] : suggestions.branches;
   return <fieldset className="exposure">
     <legend>Food exposure {number}</legend>
     {remove && <button type="button" className="text-action" onClick={remove}>Remove this exposure</button>}
@@ -53,7 +56,10 @@ function ExposureFields({id, number, suggestions, search, remove}: {
     <datalist id={prefix + '-food-list'}>{suggestions.foods.map(item => <option key={item} value={item}/>)}</datalist>
     {food.trim().length >= 2 && <button className="text-action" type="button" onClick={() => search(food)}>Find food suggestions</button>}
     <label>4. Where did you get or consume it?
-      <select name={prefix + '-source'} value={source} onChange={event => setSource(event.target.value)}>
+      <select name={prefix + '-source'} value={source} onChange={event => {
+        setSource(event.target.value);
+        setConfirmed(undefined);
+      }}>
         <option value="unknown">Unknown</option><option value="registered_restaurant">Registered restaurant</option>
         <option value="unregistered_restaurant">Restaurant or outlet, manual entry</option>
         <option value="canteen">Canteen</option><option value="street_vendor">Street vendor</option>
@@ -63,9 +69,11 @@ function ExposureFields({id, number, suggestions, search, remove}: {
       <div className="form-row search-row"><label>Search establishments<input value={query} maxLength={100}
         onChange={event => setQuery(event.target.value)} placeholder="Name or locality"/></label>
         <Button className="secondary" type="button" onClick={() => search(query)}>Search</Button></div>
-      <label>Confirm an establishment<select name={prefix + '-branch'} required={source === 'registered_restaurant'}>
-        <option value="">Choose a result</option>{suggestions.branches.map(site =>
+      <label>Confirm an establishment<select name={prefix + '-branch'} required={source === 'registered_restaurant'}
+        value={confirmed?.id ?? ''} onChange={event => setConfirmed(branchOptions.find(site => site.id === event.target.value))}>
+        <option value="">Choose a result</option>{branchOptions.map(site =>
           <option value={site.id} key={site.id}>{site.name} · {site.address}</option>)}</select></label>
+      <input type="hidden" name={prefix + '-confirmed-name'} value={confirmed?.name ?? ''}/>
       {source === 'registered_restaurant' && <p className="muted">If it is missing, use the manual entry option.</p>}
     </>}
     {source !== 'unknown' && <div className="form-row">
@@ -133,10 +141,10 @@ export function ReportComplaint() {
     const exposures = ids.map(id => {
       const field = 'exposure-' + id;
       const get = (key: string) => String(form.get(field + '-' + key) ?? '') || undefined;
-      const site = suggestions.branches.find(item => item.id === get('branch'));
       return {
         food_text:get('food'),source_type:get('source') || 'unknown',branch_id:get('branch'),
-        establishment_text:get('establishment') || site?.name, exposure_area:get('area'),consumed:fromTime(form,field+'-consumed'),
+        establishment_text:get('establishment') || get('confirmed-name'), exposure_area:get('area'),
+        consumed:fromTime(form,field+'-consumed'),
       };
     });
     setBusy(true);
