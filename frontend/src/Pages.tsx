@@ -114,7 +114,7 @@ export function Workspace() {
     {staff?.is_synthetic && <p className="kicker">SYNTHETIC DEMO ACCOUNT</p>}
     <div className="tile-grid">{Array.from(available.values()).map(area =>
       <Panel key={area.path}><h2>{area.title}</h2><Link to={area.path}>Open workspace →</Link>
-        {area.path === '/workspace/investigations' && <div><Link to="/workspace/registry-review">Registry review →</Link>
+        {area.path === '/workspace/investigations' && <div><Link to="/workspace/overview">Investigator overview →</Link>{' · '}<Link to="/workspace/registry-review">Registry review →</Link>
           {' · '}<Link to="/workspace/evidence-review">Professional evidence review →</Link>
           {' · '}<Link to="/workspace/scientific-references">Scientific references →</Link></div>}
       </Panel>)}</div>

@@ -16,6 +16,7 @@ from trace_bite.outbreak_analysis import (
 from trace_bite.persistence.models import evidence as e, investigation as i
 from trace_bite.security import Database, Principal, audit, now, require_role
 from trace_bite.supply_graph import SupplyGraph, possible_pathways
+from trace_bite.output_statistics import investigation_statistics
 
 router = APIRouter(prefix="/api/v1/investigations", tags=["Investigations"])
 Analyst = Annotated[Principal, Depends(require_role("investigator", "reviewer"))]
@@ -383,6 +384,7 @@ def analyze(investigation_id: UUID, data: AnalysisInput, db: Database, actor: An
     result = {
         "investigation": summary(root), "cutoff": scope.cutoff, "configuration": asdict(config), **clusters,
         "timing": exposure_intervals(patients), "descriptive": descriptive(patients),
+        "output_statistics": investigation_statistics(scope, patients),
         "study": comparison_study(study), "baseline": historical_comparison(
             patients, baseline.window_end, baseline.window_days, baseline.prior_windows, baseline.coverage_start,
         ) if baseline else {"state": "unavailable", "reason": "No comparable reporting coverage was specified."},
@@ -415,4 +417,34 @@ def trace(investigation_id: UUID, db: Database, actor: Analyst, case_id: UUID | 
             network.add_forward(distribution)
         result = {"direction": "forward", "distribution": distribution, **network.view(seed, direction="forward")}
     log_read(db, actor, root, "investigation.trace")
+    return result
+
+
+@router.get("/{investigation_id}/graph")
+def filtered_graph(investigation_id: UUID, db: Database, actor: Analyst, restaurant_id: UUID | None = None,
+                   supplier_id: UUID | None = None, ingredient_id: UUID | None = None,
+                   start: AwareDatetime | None = None, end: AwareDatetime | None = None):
+    root = get_investigation(db, actor, investigation_id)
+    scope = snapshot(db, root)
+    if start and end and start > end:
+        raise HTTPException(422, "Start must precede end.")
+    meals = []
+    for meal in scope.exposures:
+        branch = meal["branch_details"] or {}
+        if restaurant_id and branch.get("restaurant_id") != str(restaurant_id):
+            continue
+        timing = meal["timing"]
+        if start and (not timing["end"] or timing["end"] < start):
+            continue
+        if end and (not timing["start"] or timing["start"] > end):
+            continue
+        components = [item for recipe in meal["recipes"] for item in recipe["ingredients"]]
+        if ingredient_id or supplier_id:
+            if not any((not ingredient_id or item["id"] == str(ingredient_id)) and
+                       (not supplier_id or any(link["supplier_id"] == str(supplier_id)
+                        for link in item["supplier_links"] + item["deliveries"])) for item in components):
+                continue
+        meals.append(meal)
+    result = SupplyGraph().from_snapshot(scope, meals).view()
+    log_read(db, actor, root, "investigation.graph_filters")
     return result

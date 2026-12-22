@@ -29,11 +29,14 @@ class SupplyGraph:
             self.edge(supplier, occurrence, "recorded_supplier_missing_batch", "incomplete")
         return occurrence
 
-    def from_snapshot(self, snapshot):
+    def from_snapshot(self, snapshot, exposures=None):
+        selected = snapshot.exposures if exposures is None else exposures
         representative = {case: key for key, values in snapshot.groups.items() for case in values}
+        selected_groups = {representative[case] for item in selected for case in item["case_ids"]}
         for key, members in snapshot.groups.items():
-            self.node("individual", key, "Case " + key[:8], case_ids=members)
-        for item in snapshot.exposures:
+            if exposures is None or key in selected_groups:
+                self.node("individual", key, "Case " + key[:8], case_ids=members)
+        for item in selected:
             exposure = self.node("exposure", item["id"], item["food"]["raw"] or "Reported exposure",
                                  exposure_start=item["timing"]["start"], exposure_end=item["timing"]["end"])
             version = item["evidence_version_id"]
@@ -67,7 +70,7 @@ class SupplyGraph:
                         occurrence = self.delivery_path(delivery)
                         self.edge(occurrence, component, "possible_ingredient_use", "candidate",
                                   delivery_revision_id=delivery["id"], evidence_version_id=version)
-        for item in snapshot.lab_results:
+        for item in snapshot.lab_results if exposures is None else ():
             evidence_id = item["evidence_version_id"]
             evidence = self.node("evidence", evidence_id, "Laboratory evidence", evidence_version_id=evidence_id)
             sample = self.node("sample", item["sample_id"], item["label"], sample_type=item["sample_type"])

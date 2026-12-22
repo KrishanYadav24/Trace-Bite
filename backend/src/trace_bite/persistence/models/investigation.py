@@ -361,3 +361,32 @@ class AuditEvent(Identified, Record, Recorded, Base):
 class SeedRun(Record, Recorded, Base):
     __tablename__ = "seed_runs"
     version: Mapped[str] = mapped_column(primary_key=True)
+
+
+class RecommendationDisposition(Record, Recorded, Base):
+    __tablename__ = "recommendation_dispositions"
+    run_id: Mapped[UUID] = reference("analysis_runs.id", primary_key=True, index=False)
+    action_code: Mapped[str] = mapped_column(primary_key=True)
+    state: Mapped[str]
+    reason: Mapped[str]
+    actor_id: Mapped[UUID] = reference("users.id")
+    __table_args__ = (choices("state", "reviewed", "requested", "completed", "rejected"),)
+
+
+class ReportAcknowledgement(Record, Recorded, Base):
+    __tablename__ = "report_acknowledgements"
+    delivery_id: Mapped[UUID] = reference("report_deliveries.id", primary_key=True, index=False)
+    acknowledged_by: Mapped[UUID] = reference("users.id")
+
+
+class ProfessionalEvidenceRequest(Identified, Record, Recorded, Base):
+    __tablename__ = "professional_evidence_requests"
+    investigation_id: Mapped[UUID] = reference("investigations.id")
+    organisation_id: Mapped[UUID] = reference("organisations.id")
+    requested_by: Mapped[UUID] = reference("users.id")
+    summary: Mapped[str]
+    response_submission_id: Mapped[UUID | None] = reference("professional_submissions.id")
+    responded_at: Mapped[datetime | None]
+    __table_args__ = (
+        CheckConstraint("(response_submission_id IS NULL) = (responded_at IS NULL)", name="response_attribution"),
+    )

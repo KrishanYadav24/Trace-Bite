@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Core, ElementDefinition } from 'cytoscape';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api, json } from './api';
 import { useAuth } from './auth';
 import { Button, EvidenceLabel, Header, Notice, Panel } from './components/ui';
+import { CountChart, GeoDistribution } from './Overview';
 
 type Investigation = {id:string; title:string; status:string; case_definition:string};
 type Review = {decision:string; reason:string; revision:number; choice_id:string|null};
@@ -13,14 +14,15 @@ type Evidence = {id:string; version_id:string; version:number; extraction:string
   source:{id:string;kind:string;submitted_at:string;document_reference:string|null}; fields:{
     path:string;raw:unknown;normalized:unknown;state:string;locator:{kind:string;reference:string};
   }[]; collections:{id:string; label:string; outcome:string;collection_date:string|null}[]};
-type Exposure = {id:string; case_ids:string[]; food:{raw:string|null}; branch_details:{name:string}|null;
+type Exposure = {id:string; case_ids:string[]; food:{raw:string|null}; branch_details:{name:string;restaurant_id:string;restaurant_name:string}|null;
   timing:{start:string|null;end:string|null;state:string}; recipes:{id:string;revision:number;ingredients:{id:string;name:{raw:string};
-    deliveries:{id:string;batch_id:string|null;batch:string|null;supplier:string}[]}[]}[]};
+    supplier_links:{supplier_id:string;supplier:string}[]; deliveries:{id:string;batch_id:string|null;batch:string|null;supplier:string;supplier_id:string}[]}[]}[]};
 type Integration = {investigation:Investigation; case_count:number; original_case_count:number; evidence:Evidence[];
   exposures:Exposure[]; findings:Finding[]; duplicate_candidates:Duplicate[];
+  cases?:{id:string;status:string;classification:string;evidence_version_ids:string[]}[];
   relationships:{id:string;from:string;to:string;relationship:string;reason:string}[]};
 type Graph = {nodes:{id:string;kind:string;label:string}[];
-  edges:{id:string;source:string;target:string;relation:string;state:string}[];
+  edges:{id:string;source:string;target:string;relation:string;state:string;evidence_version_id?:string;registry_revision_id?:string;delivery_revision_id?:string}[];
   paths?:{nodes:string[];edges:string[];status:string}[]; truncated:boolean; interpretation:string};
 type Analysis = {clusters:{id:string;status:string;signal_level:string;case_ids:string[];earliest_onset:string;latest_onset:string;
   patterns:{kind:string;reference:string;linked_pairs:number}[]}[];
@@ -29,6 +31,8 @@ type Analysis = {clusters:{id:string;status:string;signal_level:string;case_ids:
     references?:{profile_id:string;name:string;source_ids:string[]}[]}[]};
   descriptive:{case_count:number;observed_people:number;symptom_frequencies:Record<string,number>;
     food_exposure_frequencies:Record<string,number>;onset_curve_utc:Record<string,number>;uncertain_onset_day_count:number};
+  output_statistics?:{restaurant_exposure_frequencies:Record<string,number>;exposure_timeline:Record<string,number>;
+    geography:{latitude:number;longitude:number;case_groups:number}[];geography_note:string};
   study:{state:string;reason?:string;table?:number[][];attack_rates?:Record<string,number>;
     odds_ratio?:{value:number|null;confidence_95:(number|null)[]};relative_risk?:{value:number|null};fisher_exact_two_sided_p?:number};
   baseline:{state:string;reason?:string;observed?:number;historical_mean?:number};
@@ -69,7 +73,10 @@ function TraceGraph({graph}: {graph:Graph}) {
       core.current = instance;
       instance.on('tap','node,edge',event => {
         const data = event.target.data();
-        setSelected(data.kind ? data.label+' · '+plain(data.kind) : plain(data.relation)+' · '+data.state);
+        setSelected(data.kind ? data.label+' · '+plain(data.kind) : plain(data.relation)+' · '+data.state+
+          (data.evidence_version_id?' · Evidence '+data.evidence_version_id:'')+
+          (data.delivery_revision_id?' · Delivery '+data.delivery_revision_id:'')+
+          (data.registry_revision_id?' · Registry '+data.registry_revision_id:''));
       });
       instance.on('tap',event => {
         if (event.target === instance) setSelected('Select a node or edge to inspect it.');
@@ -94,6 +101,9 @@ function TraceGraph({graph}: {graph:Graph}) {
       <ul className="record-list">{graph.edges.map(edge => <li key={edge.id}>
         <span>{nodes.get(edge.source)} → {nodes.get(edge.target)}</span>
         <span>{plain(edge.relation)} · {edge.state}</span>
+        {edge.evidence_version_id&&<span>Evidence {edge.evidence_version_id}</span>}
+        {edge.registry_revision_id&&<span>Registry revision {edge.registry_revision_id}</span>}
+        {edge.delivery_revision_id&&<span>Delivery revision {edge.delivery_revision_id}</span>}
       </li>)}</ul>
       {graph.paths?.map((path,index) => <p key={index}>{path.nodes.map(key => nodes.get(key)).join(' → ')}</p>)}
     </details>
@@ -111,16 +121,11 @@ function EvidenceCard({item}: {item:Evidence}) {
   </details>;
 }
 
-function gridStats(entries: Record<string,number>, empty: string): ReactNode {
-  const rows = Object.entries(entries);
-  return rows.length ? <dl className="analysis-counts">{rows.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    : <p>{empty}</p>;
-}
-
 export function Investigations() {
   const {staff} = useAuth();
+  const [params] = useSearchParams();
   const [list,setList] = useState<Investigation[]>([]);
-  const [selected,setSelected] = useState('');
+  const [selected,setSelected] = useState(params.get('selected')||'');
   const [integration,setIntegration] = useState<Integration>();
   const [analysis,setAnalysis] = useState<Analysis>();
   const [trace,setTrace] = useState<Graph>();
@@ -133,6 +138,10 @@ export function Investigations() {
   const [loading,setLoading] = useState(true);
   const csrf = staff?.csrf_token;
   const base = '/investigations/'+selected;
+  const meals=integration?.exposures||[];
+  const ingredients=meals.flatMap(meal=>meal.recipes.flatMap(recipe=>recipe.ingredients));
+  const restaurants=new Map(meals.flatMap(meal=>meal.branch_details?[[meal.branch_details.restaurant_id,meal.branch_details.restaurant_name] as const]:[]));
+  const suppliers=new Map(ingredients.flatMap(item=>[...(item.supplier_links||[]),...item.deliveries].map(link=>[link.supplier_id,link.supplier] as const)));
 
   useEffect(() => {
     api<{items:Investigation[]}>('/investigations').then(data => setList(data.items))
@@ -220,7 +229,8 @@ export function Investigations() {
         {list.map(row => <option key={row.id} value={row.id}>{row.title}</option>)}
       </select></label>}
       {integration && <><p>{integration.investigation.case_definition}</p>
-        <Link to={'/workspace/investigations/'+selected+'/hypotheses'}>Compare and save hypotheses →</Link></>}
+        <p><Link to={'/workspace/investigations/'+selected+'/hypotheses'}>Compare and save hypotheses →</Link></p>
+        <p><Link to={'/workspace/investigations/'+selected+'/reports'}>Recommendations, reports and history →</Link></p></>}
     </Panel><Panel><details><summary>Create an investigation</summary><form onSubmit={create}>
       <label>Investigation title<input name="title" required maxLength={160}/></label>
       <label>Case definition<textarea name="case_definition" required maxLength={1200}/></label>
@@ -236,6 +246,10 @@ export function Investigations() {
         <div className="work-grid">
           <Panel><h2>Evidence and provenance</h2>
             <p>{integration.case_count} reviewed-count case group(s) from {integration.original_case_count} original records.</p>
+            <details><summary>Scoped case records</summary><ul className="record-list">{integration.cases?.map(item=><li key={item.id}>
+              <strong>Case {item.id.slice(0,8)} · {plain(item.status)}</strong><span>{plain(item.classification)}</span>
+              {item.evidence_version_ids.map(id=><a key={id} href={'/api/v1'+base+'/evidence?version_id='+id}>Evidence {id.slice(0,8)}</a>)}
+            </li>)}</ul></details>
             <details><summary>Filter evidence or retrieve a version</summary><form onSubmit={filterEvidence}>
               <label>Source<select name="source"><option value="">All sources</option>{['complaint','hospital','laboratory','inspection','registry']
                 .map(source => <option key={source}>{source}</option>)}</select></label>
@@ -290,6 +304,16 @@ export function Investigations() {
             </div>)}
           </details>)}
         </Panel></div>
+        <Panel><h2>Filter exposure graph</h2><form onSubmit={event=>{
+          event.preventDefault();const form=new FormData(event.currentTarget);const query=new URLSearchParams();
+          for(const [key,value] of form.entries()) if(value) query.set(key,['start','end'].includes(key)?new Date(String(value)).toISOString():String(value));
+          void act(async()=>setTrace(await api<Graph>(base+'/graph?'+query)));
+        }}><div className="form-row">
+          <label>Restaurant<select name="restaurant_id"><option value="">All</option>{Array.from(restaurants).map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label>
+          <label>Supplier<select name="supplier_id"><option value="">All</option>{Array.from(suppliers).map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label>
+          <label>Ingredient<select name="ingredient_id"><option value="">All</option>{Array.from(new Map(ingredients.map(item=>[item.id,item.name.raw]))).map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label>
+          <label>Exposure from<input type="datetime-local" name="start"/></label><label>Exposure to<input type="datetime-local" name="end"/></label>
+        </div><Button disabled={working}>Filter graph</Button></form></Panel>
         {staff?.is_synthetic && staff.roles.includes('investigator') && <Panel className="advisories"><h2>Synthetic intake</h2>
           <Button className="secondary" disabled={working} onClick={() => void act(async () => {
             setIntake((await api<{items:NonNullable<typeof intake>}>('/investigations/intake')).items);
@@ -346,10 +370,13 @@ export function Investigations() {
           </li>)}</ul>
         </Panel><Panel><h2>Descriptive epidemiology</h2>
           <p>{analysis.descriptive.case_count} affected case groups among {analysis.descriptive.observed_people} observed people.</p>
-          <h3>Onset curve (UTC dates)</h3>{gridStats(analysis.descriptive.onset_curve_utc,'No exact onset days.')}
+          <h3>Onset curve (UTC dates)</h3><CountChart entries={analysis.descriptive.onset_curve_utc} empty="No exact onset days."/>
           <p>{analysis.descriptive.uncertain_onset_day_count} affected cases without a single onset day.</p>
-          <h3>Symptoms</h3>{gridStats(analysis.descriptive.symptom_frequencies,'No reported symptom frequencies.')}
-          <h3>Food exposures</h3>{gridStats(analysis.descriptive.food_exposure_frequencies,'No named exposures.')}
+          <h3>Symptoms</h3><CountChart entries={analysis.descriptive.symptom_frequencies} empty="No reported symptom frequencies."/>
+          <h3>Food exposures</h3><CountChart entries={analysis.descriptive.food_exposure_frequencies} empty="No named exposures."/>
+          {analysis.output_statistics&&<><h3>Restaurant exposures</h3><CountChart entries={analysis.output_statistics.restaurant_exposure_frequencies} empty="No linked restaurants."/>
+            <h3>Exposure timeline</h3><CountChart entries={analysis.output_statistics.exposure_timeline} empty="No dated exposures."/>
+            <h3>Approximate geographical distribution</h3><GeoDistribution cells={analysis.output_statistics.geography} note={analysis.output_statistics.geography_note}/></>}
           <h3>Comparison study</h3>{analysis.study.state==='computed' ? <p>Odds ratio {text(analysis.study.odds_ratio?.value)} ·
             relative risk {text(analysis.study.relative_risk?.value)} · Fisher p {text(analysis.study.fisher_exact_two_sided_p)}</p>:
             <p>{analysis.study.reason}</p>}

@@ -1,0 +1,1334 @@
+{
+  "id": "b29b6f0b-5315-412c-82ab-a60a70214475",
+  "report_id": "24d2b7d1-6bcd-4dd4-bf11-d534353adf28",
+  "run_id": "151c301b-ac55-4e4e-b7d8-0c2e360786fc",
+  "version": 1,
+  "predecessor_id": null,
+  "review": "draft",
+  "snapshot": {
+    "audience": "simulated_academic_authority",
+    "label": "Foodborne Outbreak Investigator · simulated academic investigation",
+    "schema_version": 2,
+    "investigation_id": "7dab882a-3778-59a0-bb21-41ad5449ddb0",
+    "report_version": 1,
+    "synthetic": true,
+    "run_id": "151c301b-ac55-4e4e-b7d8-0c2e360786fc",
+    "investigation_status": "candidate",
+    "run_number": 1,
+    "model_version": "ordinal-v1",
+    "catalog_version": "2026.12.23-1",
+    "outcome": "insufficient_evidence",
+    "affected_case_groups": 16,
+    "candidate_cluster_count": 1,
+    "hypotheses": [
+      {
+        "id": "0baa5862-aace-5a3b-b952-052a00b2db73",
+        "label": "Food: Synthetic Menu Item 04",
+        "dimension": "source",
+        "rank": 1,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 2,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence confirming that the specific food or lot was used in the reported meal.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 2 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "food_id": "47aff0bf-43ec-5a86-b2e1-54455cc17a7d"
+        }
+      },
+      {
+        "id": "3a685463-8230-5d79-a26e-8d10a43f14a0",
+        "label": "Ingredient candidate · 3a685463",
+        "dimension": "source",
+        "rank": 1,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 2,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence confirming that the specific food or lot was used in the reported meal.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 2 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "ingredient_id": "4f382015-2d67-5975-ab58-44e795f56a08"
+        }
+      },
+      {
+        "id": "953b29c2-1222-51f7-a4e0-2b5eadc5541c",
+        "label": "Ingredient: tomato",
+        "dimension": "source",
+        "rank": 1,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 2,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence confirming that the specific food or lot was used in the reported meal.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 2 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "ingredient_id": "c58ce56c-0b8f-5c7c-91c1-17079cf3f981"
+        }
+      },
+      {
+        "id": "0d84aa02-cdbc-511d-8fc3-48801450b333",
+        "label": "Restaurant: Synthetic Branch 04",
+        "dimension": "source",
+        "rank": 1,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 2,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "A conclusive result for the relevant material.",
+          "A contemporaneous reviewed record distinguishing local preparation, storage or another pathway.",
+          "Independent verification of the reported exposure links."
+        ],
+        "explanation": "Relative support: 2 ordinal points across 3 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "branch_id": "6a6a53dc-ad8b-5933-8ac5-e3d107a5326f"
+        }
+      },
+      {
+        "id": "1aa51eae-8b98-5b11-b16f-c0649adf5a49",
+        "label": "Shared batch: LOT-03",
+        "dimension": "source",
+        "rank": 5,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 1,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence confirming that the specific food or lot was used in the reported meal.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 1 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "batch_id": "98a69cc3-5809-52c5-9d80-541998e95c75",
+          "supplier_id": "2a2b3dc0-cd3c-58f3-a0b2-557b566c891a",
+          "ingredient_id": "c58ce56c-0b8f-5c7c-91c1-17079cf3f981"
+        }
+      },
+      {
+        "id": "ecdd3aae-9d64-59eb-ab77-ec089b91cb94",
+        "label": "Supplier: Synthetic Supplier 04",
+        "dimension": "source",
+        "rank": 5,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 1,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence confirming that the specific food or lot was used in the reported meal.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 1 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "supplier_id": "2a2b3dc0-cd3c-58f3-a0b2-557b566c891a"
+        }
+      },
+      {
+        "id": "70f0df58-a988-54e2-b01a-f20f1c5b4df0",
+        "label": "Supplier candidate · 70f0df58",
+        "dimension": "source",
+        "rank": 5,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 1,
+        "supporting_evidence_count": 16,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence confirming that the specific food or lot was used in the reported meal.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 1 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "supplier_id": "b589e4e5-5af4-50c4-ac3a-bca060b6e626"
+        }
+      },
+      {
+        "id": "972628aa-f0ed-50da-8e13-27b346077a0a",
+        "label": "Cross contamination: Synthetic Branch 04",
+        "dimension": "source",
+        "rank": 8,
+        "support_level": "insufficient_support",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 0,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "A contemporaneous reviewed record distinguishing local preparation, storage or another pathway.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "branch_id": "6a6a53dc-ad8b-5933-8ac5-e3d107a5326f"
+        }
+      },
+      {
+        "id": "0d4a46d0-e221-510c-aa2e-5921e19e57b2",
+        "label": "Multiple candidate · 0d4a46d0",
+        "dimension": "source",
+        "rank": 8,
+        "support_level": "unresolved_alternative",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 0,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence linking or separating the candidate clusters.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 0 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {}
+      },
+      {
+        "id": "aaaa9e69-bd80-50bb-9bcd-60035556e123",
+        "label": "Preparation: Synthetic Branch 04",
+        "dimension": "source",
+        "rank": 8,
+        "support_level": "insufficient_support",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 0,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "A contemporaneous reviewed record distinguishing local preparation, storage or another pathway.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "branch_id": "6a6a53dc-ad8b-5933-8ac5-e3d107a5326f"
+        }
+      },
+      {
+        "id": "5d9216f4-994a-5a30-a97f-8ee81373354a",
+        "label": "Storage: Synthetic Branch 04",
+        "dimension": "source",
+        "rank": 8,
+        "support_level": "insufficient_support",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 0,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "A contemporaneous reviewed record distinguishing local preparation, storage or another pathway.",
+          "Independent verification of the reported exposure links.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {
+          "branch_id": "6a6a53dc-ad8b-5933-8ac5-e3d107a5326f"
+        }
+      },
+      {
+        "id": "f916af4e-cd2b-5024-9538-cb08e42eb70b",
+        "label": "Unknown candidate · f916af4e",
+        "dimension": "source",
+        "rank": 8,
+        "support_level": "unresolved_alternative",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 0,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent evidence that can distinguish the competing source explanations.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 0 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {}
+      },
+      {
+        "id": "295b8a8c-a54c-5e2e-aaec-45796e0aebd4",
+        "label": "Unrelated candidate · 295b8a8c",
+        "dimension": "source",
+        "rank": 8,
+        "support_level": "unresolved_alternative",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 0,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Documented alternative exposures and a comparable background population.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 0 evidence blocks.",
+        "scientific_reference_ids": [],
+        "registry_target_ids": {}
+      },
+      {
+        "id": "729001be-068c-5935-9d25-252b73b59975",
+        "label": "Norovirus gastroenteritis",
+        "dimension": "clinical_profile",
+        "rank": 1,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 1,
+        "supporting_evidence_count": 9,
+        "contradictory_evidence_count": 6,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465"
+        ],
+        "contradictory_evidence_ids": [
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b"
+        ],
+        "missing_evidence": [
+          "Independent verification of the reported exposure links.",
+          "Independent, reviewed confirmation of the clinical pattern.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 1 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [
+          "cdc-outbreak-etiology"
+        ],
+        "registry_target_ids": {
+          "profile_id": "norovirus"
+        }
+      },
+      {
+        "id": "ea32e933-59b3-5509-91c5-0d1a71255284",
+        "label": "Scombrotoxin (histamine) fish poisoning",
+        "dimension": "clinical_profile",
+        "rank": 1,
+        "support_level": "compatible_or_limited",
+        "relative_evidence_points": 1,
+        "supporting_evidence_count": 19,
+        "contradictory_evidence_count": 0,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "1e517d9f-ff76-5567-aa07-8c0963d323d6",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a56fdf42-9a15-50c9-8d5f-bd80c872e275",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "debd217e-e829-5e33-ae6d-3f31061b54e2",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [],
+        "missing_evidence": [
+          "Independent verification of the reported exposure links.",
+          "Independent, reviewed confirmation of the clinical pattern.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 1 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [
+          "fda-seafood"
+        ],
+        "registry_target_ids": {
+          "profile_id": "seafood-histamine"
+        }
+      },
+      {
+        "id": "0ddd957b-4280-5b18-baf6-5f48c311e1ee",
+        "label": "Cyclospora cayetanensis infection",
+        "dimension": "clinical_profile",
+        "rank": 3,
+        "support_level": "insufficient_support",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 19,
+        "contradictory_evidence_count": 15,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "1e517d9f-ff76-5567-aa07-8c0963d323d6",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a56fdf42-9a15-50c9-8d5f-bd80c872e275",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "debd217e-e829-5e33-ae6d-3f31061b54e2",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465"
+        ],
+        "missing_evidence": [
+          "Independent verification of the reported exposure links.",
+          "Independent, reviewed confirmation of the clinical pattern.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [
+          "cdc-cyclospora-symptoms"
+        ],
+        "registry_target_ids": {
+          "profile_id": "cyclospora"
+        }
+      },
+      {
+        "id": "e841684b-429b-5267-928c-c8177c306c3c",
+        "label": "Giardia infection",
+        "dimension": "clinical_profile",
+        "rank": 3,
+        "support_level": "insufficient_support",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 19,
+        "contradictory_evidence_count": 15,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "1e517d9f-ff76-5567-aa07-8c0963d323d6",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a56fdf42-9a15-50c9-8d5f-bd80c872e275",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "debd217e-e829-5e33-ae6d-3f31061b54e2",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465"
+        ],
+        "missing_evidence": [
+          "Independent verification of the reported exposure links.",
+          "Independent, reviewed confirmation of the clinical pattern.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [
+          "cdc-giardia-symptoms"
+        ],
+        "registry_target_ids": {
+          "profile_id": "giardia"
+        }
+      },
+      {
+        "id": "49bd0844-a7a1-5d9a-801c-4af284066a85",
+        "label": "Ciguatera fish poisoning",
+        "dimension": "clinical_profile",
+        "rank": 3,
+        "support_level": "insufficient_support",
+        "relative_evidence_points": 0,
+        "supporting_evidence_count": 19,
+        "contradictory_evidence_count": 15,
+        "supporting_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "1e517d9f-ff76-5567-aa07-8c0963d323d6",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a56fdf42-9a15-50c9-8d5f-bd80c872e275",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "debd217e-e829-5e33-ae6d-3f31061b54e2",
+          "f64384db-5833-5500-9caf-fa039f19d465",
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ],
+        "contradictory_evidence_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c",
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "94dd7502-c237-56fd-975b-743ac6de6537",
+          "955603cc-1e07-583c-89c5-37182c032d41",
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "baa501e1-2055-5835-9f71-020d53cc523b",
+          "c83693f7-4558-5585-ad94-a653c999452c",
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "f64384db-5833-5500-9caf-fa039f19d465"
+        ],
+        "missing_evidence": [
+          "Independent verification of the reported exposure links.",
+          "Independent, reviewed confirmation of the clinical pattern.",
+          "Relevant, attributed laboratory evidence."
+        ],
+        "explanation": "Relative support: 0 ordinal points across 1 evidence blocks.",
+        "scientific_reference_ids": [
+          "fda-seafood"
+        ],
+        "registry_target_ids": {
+          "profile_id": "seafood-ciguatera"
+        }
+      }
+    ],
+    "statistics": {
+      "case_count": 16,
+      "observed_people": 26,
+      "symptom_frequencies": {
+        "nausea": 16
+      },
+      "food_exposure_frequencies": {
+        "Synthetic Menu Item 04": 16
+      },
+      "onset_curve_utc": {
+        "2025-06-08": 5,
+        "2025-06-09": 5,
+        "2025-06-10": 5
+      },
+      "uncertain_onset_day_count": 1,
+      "limitation": "Frequencies describe observed records and reviewed duplicates only.",
+      "restaurant_exposure_frequencies": {
+        "Synthetic Branch 04": 16
+      },
+      "exposure_timeline": {
+        "2025-06-08": 9,
+        "2025-06-09": 7
+      },
+      "geography": [
+        {
+          "latitude": 0.0,
+          "longitude": 0.1,
+          "case_groups": 16
+        }
+      ],
+      "geography_note": "Rounded restaurant exposure locations, cells with at least three affected case groups. Counts may overlap.",
+      "supply_chain": [
+        {
+          "food": "Synthetic Menu Item 04",
+          "restaurant": "Synthetic Branch 04",
+          "food_id": "47aff0bf-43ec-5a86-b2e1-54455cc17a7d",
+          "branch_id": "6a6a53dc-ad8b-5933-8ac5-e3d107a5326f",
+          "ingredient_id": "c58ce56c-0b8f-5c7c-91c1-17079cf3f981",
+          "supplier_id": "2a2b3dc0-cd3c-58f3-a0b2-557b566c891a",
+          "batch_id": "98a69cc3-5809-52c5-9d80-541998e95c75",
+          "recipe_revision_id": "2eb75afa-273d-56fc-9c72-f32f27b0d959",
+          "ingredient": "tomato",
+          "supplier": "Synthetic Supplier 04",
+          "batch": "LOT-03",
+          "delivery_revision_id": "dd05ab7a-73a0-5076-a412-ca036b154377",
+          "evidence_version_ids": [
+            "0d68921f-08b6-5751-bfab-debce086f02c",
+            "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+            "434be585-341d-5ab9-ace5-3c78ddee8184",
+            "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+            "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+            "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+            "94dd7502-c237-56fd-975b-743ac6de6537",
+            "955603cc-1e07-583c-89c5-37182c032d41",
+            "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+            "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+            "baa501e1-2055-5835-9f71-020d53cc523b",
+            "c83693f7-4558-5585-ad94-a653c999452c",
+            "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+            "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+            "f64384db-5833-5500-9caf-fa039f19d465",
+            "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+          ],
+          "relationship": "Candidate ingredient use"
+        }
+      ],
+      "laboratory_findings": [
+        {
+          "evidence_version_id": "55883121-049f-5fc7-b10c-45edc5258806",
+          "sample_type": "environmental",
+          "outcome": "inconclusive",
+          "verification": "unverified",
+          "batch_reference": null,
+          "branch_reference": "6a6a53dc-ad8b-5933-8ac5-e3d107a5326f"
+        }
+      ],
+      "evidence_appendix": [
+        {
+          "version_id": "0d68921f-08b6-5751-bfab-debce086f02c",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "0e47ced5-be84-53c2-b2fc-f843c6d8c1fa",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "1cf49aea-755f-53a9-8bd0-3ee5db64b545",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "1e517d9f-ff76-5567-aa07-8c0963d323d6",
+          "source_kind": "hospital",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "434be585-341d-5ab9-ace5-3c78ddee8184",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "4c5e4770-0be5-5454-b783-089c25f4ef52",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "53c423cd-23f7-500b-b0f1-d9e1cead4c01",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "55883121-049f-5fc7-b10c-45edc5258806",
+          "source_kind": "laboratory",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "57ae6dca-1fd0-567d-a7fc-de0feef2d211",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "94dd7502-c237-56fd-975b-743ac6de6537",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "955603cc-1e07-583c-89c5-37182c032d41",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "9994ff08-4cf1-5d1b-86dc-efcf7528d20e",
+          "source_kind": "inspection",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "9c1c213d-044e-5d0f-8967-2fa7a3b08d48",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "9c77c22d-e62b-5205-bb9c-b857780c48a8",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "a56fdf42-9a15-50c9-8d5f-bd80c872e275",
+          "source_kind": "hospital",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "b7fe364b-d174-5688-b81e-b4680b9ca621",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "b87c08bc-718c-5236-ae11-4cbf3fe3cbdd",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "baa501e1-2055-5835-9f71-020d53cc523b",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "c83693f7-4558-5585-ad94-a653c999452c",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "d1017988-fb96-57a7-a22c-4e8a40d6c841",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "d8fc8d71-875b-54cf-854f-fd09c8a671fe",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "db3b2872-7836-5b4b-af0b-02fac85bdff4",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "debd217e-e829-5e33-ae6d-3f31061b54e2",
+          "source_kind": "hospital",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "e56b217a-3f4b-5311-b459-3eea2537b402",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "f64384db-5833-5500-9caf-fa039f19d465",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        },
+        {
+          "version_id": "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb",
+          "source_kind": "complaint",
+          "verification": "unverified",
+          "version": 1
+        }
+      ]
+    },
+    "model_assumptions": [
+      "Independent causal pathways may coexist. Source and clinical profile rankings have separate dimensions.",
+      "Counts refer to observed, canonically deduplicated cases. Multiple reports do not multiply support.",
+      "Dated deliveries provide candidate links. Product use and responsibility require independent corroboration.",
+      "A limited negative result reduces relevant support only; contradictory results remain visible.",
+      "Missing data has no score. Parameters are illustrative decision-support weights, not estimated probabilities."
+    ],
+    "ranking_unstable": true,
+    "comparison_study": {},
+    "evidence_gaps": [
+      {
+        "id": "044e59e1-85d9-542c-bdd1-c365ed07c914",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "57ae6dca-1fd0-567d-a7fc-de0feef2d211"
+        ]
+      },
+      {
+        "id": "091e222e-1507-5a41-a5ba-d6c06a6640dd",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "4c5e4770-0be5-5454-b783-089c25f4ef52"
+        ]
+      },
+      {
+        "id": "2f775c56-a050-5924-9dd9-8d3fb2033f4b",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "b87c08bc-718c-5236-ae11-4cbf3fe3cbdd"
+        ]
+      },
+      {
+        "id": "312e7ac4-3b44-5658-ae8d-66c8bb8022b1",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "a7a57626-2a3a-5b9d-a1e2-c8c8d612ffdd"
+        ]
+      },
+      {
+        "id": "46d7d855-8a16-5a96-a072-1ba0b23867d1",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "d8fc8d71-875b-54cf-854f-fd09c8a671fe"
+        ]
+      },
+      {
+        "id": "47f47d63-60e7-592f-bd2d-c2bac28f35db",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "955603cc-1e07-583c-89c5-37182c032d41"
+        ]
+      },
+      {
+        "id": "5e167f45-f9ab-5b8f-b6d9-de9f286447af",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "e56b217a-3f4b-5311-b459-3eea2537b402"
+        ]
+      },
+      {
+        "id": "654465b5-bf58-5b71-abf1-a4a4b59e1e3f",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "94dd7502-c237-56fd-975b-743ac6de6537"
+        ]
+      },
+      {
+        "id": "7ae55a8d-359a-5e86-83a9-6a90a4a9b2d7",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "f64384db-5833-5500-9caf-fa039f19d465"
+        ]
+      },
+      {
+        "id": "9512b682-65ae-5164-9a8d-0b381fb6588c",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "db3b2872-7836-5b4b-af0b-02fac85bdff4"
+        ]
+      },
+      {
+        "id": "a0cc3a16-c56c-5c7d-9aaa-f981c4b5c518",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "72f5f1b0-4b11-58bf-be1c-b4ddf72a462b"
+        ]
+      },
+      {
+        "id": "a6b78444-436f-5248-8101-08dda0ae9c55",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "baa501e1-2055-5835-9f71-020d53cc523b"
+        ]
+      },
+      {
+        "id": "a9123c3f-ad17-5f3e-8862-e7a96665dc10",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "fd6e9f5f-facd-5700-9ee1-ebe16b8d31eb"
+        ]
+      },
+      {
+        "id": "ab69fd6c-f162-55b6-9eaf-d7157faf2842",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "434be585-341d-5ab9-ace5-3c78ddee8184"
+        ]
+      },
+      {
+        "id": "ae4afc6d-7547-5362-ba48-1c69d9474139",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "d1017988-fb96-57a7-a22c-4e8a40d6c841"
+        ]
+      },
+      {
+        "id": "aea83309-304d-5a84-aa0f-28b8b546cf9e",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "0e47ced5-be84-53c2-b2fc-f843c6d8c1fa"
+        ]
+      },
+      {
+        "id": "bf6e3b1c-710f-5c3c-ac84-a5a4b41d87ef",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "b7fe364b-d174-5688-b81e-b4680b9ca621"
+        ]
+      },
+      {
+        "id": "c1f74437-9516-5a84-a8bf-3f7d5b06fb51",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "c83693f7-4558-5585-ad94-a653c999452c"
+        ]
+      },
+      {
+        "id": "c377217c-4522-5e87-b078-5dc38d48db8e",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "0d68921f-08b6-5751-bfab-debce086f02c"
+        ]
+      },
+      {
+        "id": "cd235217-c7cf-5b02-a0e0-015a9ced00e1",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "3fa932a7-5ecd-5585-b8a3-e1f3c9aba4af"
+        ]
+      },
+      {
+        "id": "db13c033-c5bf-5ca1-a610-cca5bdc16678",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "53c423cd-23f7-500b-b0f1-d9e1cead4c01"
+        ]
+      },
+      {
+        "id": "df1463fd-88e9-5956-b766-c258b1eddaaa",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "1cf49aea-755f-53a9-8bd0-3ee5db64b545"
+        ]
+      },
+      {
+        "id": "e23d294a-8200-5aa1-a86e-d8a634e1b949",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "8a6ef9b4-3aba-589d-83a0-d63f8cb7c833"
+        ]
+      },
+      {
+        "id": "e59b9dd8-141f-5bc8-ae07-1f6fef5f4ac2",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "d3a39ce1-80c6-5b70-9ce4-2b51b0ad461b"
+        ]
+      },
+      {
+        "id": "ef699175-22aa-5237-98bc-77de17c71064",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "9c77c22d-e62b-5205-bb9c-b857780c48a8"
+        ]
+      },
+      {
+        "id": "f2d26f39-58d7-5c51-8c13-cb1cbaf75705",
+        "code": "missing_delivery",
+        "evidence_version_ids": [
+          "9c1c213d-044e-5d0f-8967-2fa7a3b08d48"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": 1,
+        "id": "purchase_trace",
+        "action": "Obtain purchase invoices and reconcile batch numbers and delivery dates",
+        "kind": "records",
+        "reason": "The dated trace has unresolved links or competing supplier and ingredient explanations.",
+        "missing_evidence": "Contemporaneous purchase invoices, lot identifiers and verified delivery records.",
+        "hypothesis_ids": [
+          "0baa5862-aace-5a3b-b952-052a00b2db73",
+          "3a685463-8230-5d79-a26e-8d10a43f14a0",
+          "953b29c2-1222-51f7-a4e0-2b5eadc5541c",
+          "1aa51eae-8b98-5b11-b16f-c0649adf5a49",
+          "ecdd3aae-9d64-59eb-ab77-ec089b91cb94",
+          "70f0df58-a988-54e2-b01a-f20f1c5b4df0",
+          "aaaa9e69-bd80-50bb-9bcd-60035556e123",
+          "f916af4e-cd2b-5024-9538-cb08e42eb70b"
+        ],
+        "expected_usefulness": "high",
+        "responsible_stakeholder": "Investigator with restaurant and supplier records staff",
+        "urgency": "prompt",
+        "feasibility": "high",
+        "estimated_cost": "low",
+        "privacy": "business records only",
+        "availability": "verify existence",
+        "information_gain_bits": null,
+        "prioritization": "qualitative_rules",
+        "limitations": "Use authorised channels and independently verify collection, timing, and relevance."
+      },
+      {
+        "priority": 2,
+        "id": "lab_review",
+        "action": "Request relevant laboratory records and reconcile conflicting results",
+        "kind": "laboratory_review",
+        "reason": "An attributed finding could separate competing source explanations or clarify an existing result.",
+        "missing_evidence": "Reviewed result, sample linkage, verification and collection context.",
+        "hypothesis_ids": [
+          "3a685463-8230-5d79-a26e-8d10a43f14a0",
+          "953b29c2-1222-51f7-a4e0-2b5eadc5541c",
+          "0d84aa02-cdbc-511d-8fc3-48801450b333",
+          "1aa51eae-8b98-5b11-b16f-c0649adf5a49",
+          "f916af4e-cd2b-5024-9538-cb08e42eb70b",
+          "295b8a8c-a54c-5e2e-aaec-45796e0aebd4"
+        ],
+        "expected_usefulness": "high",
+        "responsible_stakeholder": "Investigator with the authorised laboratory liaison",
+        "urgency": "prompt",
+        "feasibility": "moderate",
+        "estimated_cost": "medium",
+        "privacy": "restricted source records",
+        "availability": "verify existence",
+        "information_gain_bits": null,
+        "prioritization": "qualitative_rules",
+        "limitations": "Use authorised channels and independently verify collection, timing, and relevance."
+      },
+      {
+        "priority": 3,
+        "id": "interviews",
+        "action": "Collect targeted exposure histories, including unaffected exposed respondents",
+        "kind": "records",
+        "reason": "Comparable histories can distinguish common exposures, coincidental illnesses, and competing alternatives.",
+        "missing_evidence": "Scoped exposure histories from affected and unaffected eligible participants, including timing and denominator coverage.",
+        "hypothesis_ids": [
+          "0baa5862-aace-5a3b-b952-052a00b2db73",
+          "0d84aa02-cdbc-511d-8fc3-48801450b333",
+          "0d4a46d0-e221-510c-aa2e-5921e19e57b2",
+          "f916af4e-cd2b-5024-9538-cb08e42eb70b",
+          "295b8a8c-a54c-5e2e-aaec-45796e0aebd4"
+        ],
+        "expected_usefulness": "high",
+        "responsible_stakeholder": "Assigned investigative interview team",
+        "urgency": "routine",
+        "feasibility": "moderate",
+        "estimated_cost": "medium",
+        "privacy": "minimum pseudonymous interview fields",
+        "availability": "requires participation",
+        "information_gain_bits": null,
+        "prioritization": "qualitative_rules",
+        "limitations": "Use authorised channels and independently verify collection, timing, and relevance."
+      },
+      {
+        "priority": 4,
+        "id": "local_records",
+        "action": "Verify existing preparation, storage and inspection records",
+        "kind": "inspection",
+        "reason": "A local pathway and an incoming ingredient pathway can leave different records.",
+        "missing_evidence": "Dated, reviewed inspection or preparation and storage documentation relevant to the reported exposure.",
+        "hypothesis_ids": [
+          "3a685463-8230-5d79-a26e-8d10a43f14a0",
+          "953b29c2-1222-51f7-a4e0-2b5eadc5541c",
+          "0d84aa02-cdbc-511d-8fc3-48801450b333",
+          "ecdd3aae-9d64-59eb-ab77-ec089b91cb94",
+          "70f0df58-a988-54e2-b01a-f20f1c5b4df0",
+          "972628aa-f0ed-50da-8e13-27b346077a0a",
+          "aaaa9e69-bd80-50bb-9bcd-60035556e123",
+          "5d9216f4-994a-5a30-a97f-8ee81373354a"
+        ],
+        "expected_usefulness": "moderate",
+        "responsible_stakeholder": "Assigned investigator and authorised site records liaison",
+        "urgency": "routine",
+        "feasibility": "moderate",
+        "estimated_cost": "medium",
+        "privacy": "site records only",
+        "availability": "verify existence",
+        "information_gain_bits": null,
+        "prioritization": "qualitative_rules",
+        "limitations": "Use authorised channels and independently verify collection, timing, and relevance."
+      },
+      {
+        "priority": 5,
+        "id": "alternatives",
+        "action": "Review independent alternative exposure histories and unrelated illness",
+        "kind": "records",
+        "reason": "The current observations permit alternatives to a single common food source.",
+        "missing_evidence": "Documented alternate exposures, reporting coverage and differences between case groups.",
+        "hypothesis_ids": [
+          "0d4a46d0-e221-510c-aa2e-5921e19e57b2",
+          "f916af4e-cd2b-5024-9538-cb08e42eb70b",
+          "295b8a8c-a54c-5e2e-aaec-45796e0aebd4"
+        ],
+        "expected_usefulness": "moderate",
+        "responsible_stakeholder": "Assigned investigator",
+        "urgency": "routine",
+        "feasibility": "moderate",
+        "estimated_cost": "medium",
+        "privacy": "minimum pseudonymous fields",
+        "availability": "verify existence",
+        "information_gain_bits": null,
+        "prioritization": "qualitative_rules",
+        "limitations": "Use authorised channels and independently verify collection, timing, and relevance."
+      }
+    ],
+    "scientific_references": [
+      {
+        "id": "cdc-cyclospora-symptoms",
+        "publisher": "CDC",
+        "title": "Symptoms of Cyclosporiasis",
+        "url": "https://www.cdc.gov/cyclosporiasis/signs-symptoms/index.html",
+        "published_on": "2026-09-11",
+        "retrieved_on": "2026-12-23",
+        "scope": "Watery diarrhoea and the distinction between usual and wider timing.",
+        "reuse": "citation_and_project_authored_summary",
+        "review_status": "source_checked"
+      },
+      {
+        "id": "cdc-giardia-symptoms",
+        "publisher": "CDC",
+        "title": "Symptoms of Giardia Infection",
+        "url": "https://www.cdc.gov/giardia/signs-symptoms/index.html",
+        "published_on": "2026-11-13",
+        "retrieved_on": "2026-12-23",
+        "scope": "Public health description of giardiasis symptoms and usual onset.",
+        "reuse": "citation_and_project_authored_summary",
+        "review_status": "source_checked"
+      },
+      {
+        "id": "cdc-outbreak-etiology",
+        "publisher": "CDC",
+        "title": "Confirming an Etiology in Foodborne Outbreaks",
+        "url": "https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html",
+        "published_on": "2025-07-30",
+        "retrieved_on": "2026-12-23",
+        "scope": "CDC outbreak reference. Distinguishes syndrome and timing from confirmation criteria.",
+        "reuse": "citation_and_project_authored_summary",
+        "review_status": "source_checked"
+      },
+      {
+        "id": "fda-seafood",
+        "publisher": "FDA",
+        "title": "How to Report Seafood-Related Toxin and Scombrotoxin Fish Poisoning Illnesses",
+        "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/how-report-seafood-related-toxin-and-scombrotoxin-fish-poisoning-illnesses",
+        "published_on": null,
+        "retrieved_on": "2026-12-23",
+        "scope": "Clinical overlap and source investigation for naturally occurring seafood hazards.",
+        "reuse": "citation_and_project_authored_summary",
+        "review_status": "source_checked"
+      }
+    ],
+    "rank_changes": [],
+    "has_previous_version": false,
+    "limitations": [
+      "Relative evidence scores are ordinal and uncalibrated.",
+      "A suspected source or compatibility finding does not determine causation or responsibility.",
+      "Recommendations are for review within the academic simulation."
+    ]
+  },
+  "investigation_id": "7dab882a-3778-59a0-bb21-41ad5449ddb0",
+  "created_at": "2026-12-23T03:03:51.976080+05:30"
+}

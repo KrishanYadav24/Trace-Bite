@@ -9,6 +9,7 @@ import { ScientificReferences } from './Knowledge';
 import { Investigations } from './Investigations';
 import { Hypotheses } from './Hypotheses';
 import { ReportWorkflow, ReportInbox } from './ReportWorkflow';
+import { InvestigatorOverview } from './Overview';
 import './styles.css';
 
 function Shell() {
@@ -40,6 +41,7 @@ function Shell() {
         <Route path="/workspace/evidence-review" element={<Protected roles={['investigator','reviewer']}><ProfessionalCenter/></Protected>}/>
         <Route path="/workspace/scientific-references" element={<Protected roles={['investigator','reviewer']}><ScientificReferences/></Protected>}/>
         <Route path="/workspace/investigations" element={<Protected roles={['investigator','reviewer']}><Investigations/></Protected>}/>
+        <Route path="/workspace/overview" element={<Protected roles={['investigator','reviewer']}><InvestigatorOverview/></Protected>}/>
         <Route path="/workspace/investigations/:investigationId/hypotheses" element={<Protected roles={['investigator','reviewer']}><Hypotheses/></Protected>}/>
         <Route path="/workspace/investigations/:investigationId/reports" element={<Protected roles={['investigator','reviewer']}><ReportWorkflow/></Protected>}/>
         <Route path="/workspace/registry-review" element={<Protected roles={['investigator','administrator','reviewer']}><RegistryReview/></Protected>}/>

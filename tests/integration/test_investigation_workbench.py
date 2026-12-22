@@ -3,6 +3,7 @@ from secrets import token_urlsafe
 from uuid import uuid4
 
 import pytest
+import pymupdf
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
@@ -44,7 +45,7 @@ def workbench(tmp_path):
                 digest = PASSWORDS.hash(password)
                 reviewer = demo_reviewer(session)
                 professionals = session.scalars(select(r.User).where(r.User.handle.in_((
-                    "syn-laboratory-01-representative", "syn-sandbox-01-representative",
+                    "syn-laboratory-01-representative", "syn-laboratory-02-representative", "syn-sandbox-01-representative",
                 )))).all()
                 for user in (investigator, outsider, reviewer, *professionals):
                     session.merge(Credential(user_id=user.id, password_hash=digest))
@@ -75,6 +76,7 @@ def test_scoped_evidence_review_and_duplicate_count_preserve_originals(workbench
     response = client.get(endpoint(0)+"/integration")
     assert response.status_code == 200, response.text
     before = response.json()
+    dashboard_before = client.get("/api/v1/investigator/overview").json()
     lab = client.get(endpoint(0)+"/evidence", params={"source":"laboratory","limit":20})
     assert lab.status_code == 200, lab.text
     assert {item["outcome"] for row in lab.json()["items"] for item in row["collections"]} >= {"positive", "negative"}
@@ -93,6 +95,9 @@ def test_scoped_evidence_review_and_duplicate_count_preserve_originals(workbench
     }, headers=headers)
     assert result.status_code == 201, result.text
     after = client.get(endpoint(0)+"/integration").json()
+    dashboard_after = client.get("/api/v1/investigator/overview").json()
+    assert dashboard_after["reported_people"] == dashboard_before["reported_people"] - 1
+    assert dashboard_after["complaints"] == dashboard_before["complaints"]
     assert after["case_count"] == before["case_count"] - 1
     assert after["original_case_count"] == before["original_case_count"]
     assert len(after["evidence"]) == len(before["evidence"])
@@ -223,12 +228,39 @@ def test_simulated_review_feedback_changes_leading_source_and_preserves_versions
     assert all(item["information_gain_bits"] is None and item["hypothesis_ids"] for item in advice["items"])
     draft = post(base + "/reports", {"run_id": initial["id"]}, analyst)
     version_url = base + "/reports/" + draft["id"]
+    assert draft["snapshot"]["statistics"]["case_count"] == initial["result"]["affected_case_groups"]
+    overview = client.get("/api/v1/investigator/overview")
+    assert overview.status_code == 200, overview.text
+    assert overview.json()["reported_people"] > 0
+    assert overview.json()["candidate"] + overview.json()["active"] > 0
+    graph = client.get(base + "/graph", params={"restaurant_id": str(fixture_id(r.Restaurant, 0))})
+    assert graph.status_code == 200, graph.text
+    assert {node["id"] for node in graph.json()["nodes"] if node["kind"] == "restaurant"} == {
+        "restaurant:" + str(fixture_id(r.Restaurant, 0)),
+    }
+    action_url = base + f"/hypothesis-runs/{initial['id']}/recommendations/{advice['items'][0]['id']}"
+    post(action_url, {"state": "reviewed", "reason": "Reviewed records request"}, analyst, 200)
+    assert client.get(base + f"/hypothesis-runs/{initial['id']}/recommendations").json()["items"][0]["state"] == "reviewed"
     recipients = client.get(base + "/reports").json()["recipients"]
     recipient = {"recipient_id": recipients[0]["id"]}
     post(version_url + "/deliveries", recipient, analyst, 409)
     post(version_url + "/review", {"decision": "approved", "reason": "Synthetic independent review"}, analyst, 403)
     reviewer = sign_in(client, password, "synthetic-platform-reviewer")
     post(version_url + "/review", {"decision": "approved", "reason": "Synthetic independent review"}, reviewer, 200)
+    exported = client.get(version_url + "/export/json").json()
+    assert exported["snapshot"] == draft["snapshot"] and exported["version"] == 1
+    assert exported["snapshot"]["statistics"]["geography"]
+    assert all(cell["case_groups"] >= 3 for cell in exported["snapshot"]["statistics"]["geography"])
+    pdf = client.get(version_url + "/export/pdf")
+    assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
+    with pymupdf.open(stream=pdf.content, filetype="pdf") as document:
+        content = "\n".join(page.get_text() for page in document)
+        assert "ACADEMIC DECISION SUPPORT" in content and str(fixture_id(i.Investigation, 0)) in content
+        assert "Evidence appendix" in content and str(draft["snapshot"]["affected_case_groups"]) in content
+    sign_in(client, password, "synthetic-unassigned-test")
+    assert client.get(version_url + "/export/pdf").status_code == 404
+    assert client.get(version_url + "/export/json").status_code == 404
+    assert client.get("/api/v1/investigator/overview").json()["recent"] == []
     analyst = sign_in(client, password)
     delivered = post(version_url + "/deliveries", recipient, analyst)
     assert post(version_url + "/deliveries", recipient, analyst)["id"] == delivered["id"]
@@ -238,17 +270,32 @@ def test_simulated_review_feedback_changes_leading_source_and_preserves_versions
     assert received[0]["report"]["id"] == draft["id"]
     assert received[0]["report"]["snapshot"]["audience"] == "simulated_academic_authority"
     assert client.get(base + "/reports").status_code == 403
+    assert client.get("/api/v1/investigator/overview").status_code == 403
+    ack_url = "/api/v1/sandbox/deliveries/" + delivered["id"] + "/acknowledge"
+    ack = post(ack_url, {}, sandbox, 200)
+    assert ack["acknowledged_at"] and post(ack_url, {}, sandbox, 200)["acknowledged_at"] == ack["acknowledged_at"]
+    assert client.get("/api/v1/sandbox/deliveries/" + delivered["id"] + "/export/json").json()["snapshot"] == draft["snapshot"]
     request_path = "/api/v1/sandbox/deliveries/" + delivered["id"] + "/requests"
     request_body = {"kind": "laboratory", "summary": "Review existing independent synthetic environmental findings."}
     request = post(request_path, request_body, sandbox)
     assert post(request_path, request_body, sandbox)["id"] == request["id"]
 
+    analyst = sign_in(client, password)
+    professional = post(base + "/professional-requests", {
+        "organisation_id": str(fixture_id(r.Organisation, "SYN-LABORATORY-01")),
+        "summary": "Review an already collected synthetic laboratory record.",
+    }, analyst)
+    sign_in(client, password, "syn-laboratory-02-representative")
+    assert client.get("/api/v1/professional-requests").json()["items"] == []
     lab = sign_in(client, password, "syn-laboratory-01-representative")
+    assert client.get("/api/v1/professional-requests").json()["items"][0]["id"] == professional["id"]
     submission = post("/api/v1/laboratory-submissions", {
         "metadata": {"external_submission_id": "SYN-FEEDBACK-WATER"},
         "fields": {"sample_id": "SYN-FEEDBACK-WATER", "sample_type": "water",
                    "branch_id": str(fixture_id(r.Branch, 0)), "outcome": "positive"},
     }, lab, 202)
+    response_url = "/api/v1/professional-requests/" + professional["id"] + "/response"
+    post(response_url, {"submission_id": submission["id"]}, lab, 200)
     analyst = sign_in(client, password)
     submission_url = "/api/v1/submissions/" + submission["id"]
     post(submission_url + "/review", {"expected_version": 1, "decision": "accept",

@@ -107,3 +107,14 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .91r
   .content { padding-block: 1rem 2rem; }
   .form-row { grid-template-columns: 1fr; }
 }
+
+.overview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin:1rem 0; }
+.overview-grid h2 { font-size:1rem; min-height:2.5rem; }
+.overview-number { display:block; font-size:2.6rem; color:#17695e; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
+.overview-grid p { color:#51656f; font-size:.9rem; }
+.count-chart { display:grid; gap:.65rem; margin:.8rem 0 1.5rem; }
+.chart-row { display:grid; grid-template-columns:minmax(94px,1.1fr) minmax(65px,1.5fr) 2.5rem; gap:.5rem; align-items:center; font-size:.88rem; }
+.chart-track { background:#e4efed; border-radius:4px; height:12px; }
+.chart-bar { height:100%; background:#188070; border-radius:4px; }
+.geo-plot { height:230px; position:relative; border:1px solid #b8d4cf; border-radius:8px; background-color:#edf5f2; background-image:linear-gradient(#c9dfda 1px,transparent 1px),linear-gradient(90deg,#c9dfda 1px,transparent 1px); background-size:20% 20%; }
+.geo-point { position:absolute; transform:translate(-50%,50%); border:2px solid white; color:white; background:#16746a; min-width:2.1rem; min-height:2.1rem; border-radius:100%; font-weight:700; box-shadow:0 1px 3px #35586742; padding:4px; }

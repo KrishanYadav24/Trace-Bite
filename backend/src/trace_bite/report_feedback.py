@@ -79,30 +79,60 @@ def ranking_difference(previous, current):
     }
 
 
-def safe_report_heading(candidate):
+def safe_report_heading(candidate, statistics):
     if candidate["kind"] == "pathogen":
         return candidate["description"]
+    fields = {
+        "shared_batch": ("batch_id", "batch"), "ingredient": ("ingredient_id", "ingredient"),
+        "supplier": ("supplier_id", "supplier"), "food": ("food_id", "food"),
+        "restaurant": ("branch_id", "restaurant"), "preparation": ("branch_id", "restaurant"),
+        "storage": ("branch_id", "restaurant"), "cross_contamination": ("branch_id", "restaurant"),
+    }
     label = candidate["kind"].replace("_", " ").capitalize()
+    if candidate["kind"] in fields:
+        identifier, title = fields[candidate["kind"]]
+        target = candidate["target"].get(identifier)
+        match = next((row[title] for row in statistics.get("supply_chain", ())
+                      if target and row.get(identifier) == target), None)
+        if match:
+            return f"{label}: {match}"
     return f"{label} candidate · {candidate['id'][:8]}"
 
 
-def report_snapshot(run, difference):
+def report_snapshot(run, difference, root, version):
     result = run.result_snapshot
+    statistics = result.get("report_statistics", {})
     hypotheses = [{
-        "id": candidate["id"], "label": safe_report_heading(candidate),
+        "id": candidate["id"], "label": safe_report_heading(candidate, statistics),
         "dimension": candidate["dimension"], "rank": candidate["rank"], "support_level": candidate["support_level"],
         "relative_evidence_points": candidate["relative_evidence_points"],
         "supporting_evidence_count": len(candidate["supporting_evidence_ids"]),
         "contradictory_evidence_count": len(candidate["contradictory_evidence_ids"]),
+        "supporting_evidence_ids": candidate["supporting_evidence_ids"],
+        "contradictory_evidence_ids": candidate["contradictory_evidence_ids"],
+        "missing_evidence": candidate["missing_evidence"],
+        "explanation": candidate["explanation"],
+        "scientific_reference_ids": candidate["scientific_reference_ids"],
+        "registry_target_ids": {key: value for key, value in candidate["target"].items()
+                                if key.endswith("_id") and value is not None},
     } for candidate in result["hypotheses"]]
     actions = recommendations(result)
     return {
         "audience": "simulated_academic_authority",
         "label": "Foodborne Outbreak Investigator · simulated academic investigation",
+        "schema_version": 2,
+        "investigation_id": str(root.id), "report_version": version,
+        "synthetic": root.is_synthetic, "run_id": str(run.id),
+        "investigation_status": root.status,
         "run_number": run.run_number,
         "model_version": result["model_version"], "catalog_version": result["catalog_version"],
         "outcome": result["outcome"], "affected_case_groups": result["affected_case_groups"],
         "candidate_cluster_count": result["candidate_cluster_count"], "hypotheses": hypotheses,
+        "statistics": statistics,
+        "model_assumptions": result["assumptions"], "ranking_unstable": result["ranking_unstable"],
+        "comparison_study": {key: value for key, value in (result.get("verified_comparison") or {}).items()
+                             if key not in {"case_definition", "population", "exposure_definition"}},
+        "evidence_gaps": result.get("evidence_gaps", []),
         "recommendations": actions, "scientific_references": result["scientific_references"],
         "rank_changes": [
             {"hypothesis_id": row["hypothesis_id"], "movement": row["movement"],
@@ -141,7 +171,7 @@ def create_report_version(db, root, actor, run, *, difference=None):
         id=uuid4(), investigation_id=root.id, report_id=parent.id, run_id=run.id,
         predecessor_id=latest.id if latest else None, version=latest.version + 1 if latest else 1,
         authored_by=actor.user_id, is_synthetic=root.is_synthetic,
-        snapshot=report_snapshot(run, difference),
+        snapshot=report_snapshot(run, difference, root, latest.version + 1 if latest else 1),
     )
     db.add(row)
     db.flush()

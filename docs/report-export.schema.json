@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "ReportSnapshot": {
+      "additionalProperties": true,
+      "properties": {
+        "schema_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Version"
+        },
+        "audience": {
+          "const": "simulated_academic_authority",
+          "title": "Audience",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "run_number": {
+          "title": "Run Number",
+          "type": "integer"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        },
+        "catalog_version": {
+          "title": "Catalog Version",
+          "type": "string"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "affected_case_groups": {
+          "minimum": 0,
+          "title": "Affected Case Groups",
+          "type": "integer"
+        },
+        "candidate_cluster_count": {
+          "minimum": 0,
+          "title": "Candidate Cluster Count",
+          "type": "integer"
+        },
+        "hypotheses": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "recommendations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Recommendations",
+          "type": "array"
+        },
+        "scientific_references": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Scientific References",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "audience",
+        "label",
+        "run_number",
+        "model_version",
+        "catalog_version",
+        "outcome",
+        "affected_case_groups",
+        "candidate_cluster_count",
+        "hypotheses",
+        "recommendations",
+        "scientific_references",
+        "limitations"
+      ],
+      "title": "ReportSnapshot",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "report_id": {
+      "format": "uuid",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "investigation_id": {
+      "format": "uuid",
+      "title": "Investigation Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "predecessor_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Predecessor Id"
+    },
+    "review": {
+      "enum": [
+        "draft",
+        "approved",
+        "returned"
+      ],
+      "title": "Review",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/ReportSnapshot"
+    }
+  },
+  "required": [
+    "id",
+    "report_id",
+    "run_id",
+    "investigation_id",
+    "version",
+    "predecessor_id",
+    "review",
+    "created_at",
+    "snapshot"
+  ],
+  "title": "ReportExport",
+  "type": "object"
+}

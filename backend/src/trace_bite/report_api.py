@@ -6,6 +6,8 @@ from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import Response
 from pydantic import Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
@@ -17,6 +19,8 @@ from trace_bite.reasoning_api import find_run
 from trace_bite.reasoning_runs import save_run
 from trace_bite.recommendations import recommendations
 from trace_bite.report_feedback import create_report_version, ranking_difference, report_summary
+from trace_bite.report_pdf import report_pdf
+from trace_bite.report_schema import ReportExport
 from trace_bite.security import Database, Principal, audit, now, require_role
 
 router = APIRouter(prefix="/api/v1", tags=["Recommendations and simulated report review"])
@@ -65,6 +69,11 @@ class FeedbackDecision(Input):
     reason: Reason
 
 
+class ActionDecision(Input):
+    state: Literal["reviewed", "requested", "completed", "rejected"]
+    reason: Reason
+
+
 def stable_digest(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -106,9 +115,31 @@ def feedback_view(db, row, *, include_diff=False):
 def next_actions(investigation_id: UUID, run_id: UUID, db: Database, actor: Analyst):
     root = get_investigation(db, actor, investigation_id)
     run = find_run(db, root.id, run_id)
-    result = {"run_id": run.id, "mode": "qualitative_rules", "items": recommendations(run.result_snapshot)}
+    states = {row.action_code: row for row in db.scalars(select(i.RecommendationDisposition).where(
+        i.RecommendationDisposition.run_id == run.id))}
+    items = [{**item, "state": states[item["id"]].state if item["id"] in states else "pending",
+              "disposition_reason": states[item["id"]].reason if item["id"] in states else None}
+             for item in recommendations(run.result_snapshot)]
+    result = {"run_id": run.id, "mode": "qualitative_rules", "items": items}
     log_read(db, actor, root, "recommendations.read")
     return result
+
+
+@router.post("/investigations/{investigation_id}/hypothesis-runs/{run_id}/recommendations/{action_code}")
+def set_action(investigation_id: UUID, run_id: UUID, action_code: str, data: ActionDecision, db: Database, actor: Analyst):
+    root = get_investigation(db, actor, investigation_id, lock=True)
+    run = find_run(db, root.id, run_id)
+    if action_code not in {item["id"] for item in recommendations(run.result_snapshot)}:
+        raise HTTPException(404, "Recommendation was not found.")
+    row = db.get(i.RecommendationDisposition, (run_id, action_code))
+    if row is None:
+        row = i.RecommendationDisposition(run_id=run_id, action_code=action_code, is_synthetic=root.is_synthetic,
+                                          actor_id=actor.user_id, state=data.state, reason=data.reason)
+        db.add(row)
+    elif (row.state, row.reason) != (data.state, data.reason):
+        row.state, row.reason, row.actor_id, row.recorded_at = data.state, data.reason, actor.user_id, now()
+    log_read(db, actor, root, "recommendation." + data.state + "." + action_code)
+    return {"id": action_code, "state": data.state, "reason": data.reason}
 
 
 @router.get("/investigations/{investigation_id}/reports")
@@ -130,8 +161,10 @@ def reports(investigation_id: UUID, db: Database, actor: Analyst):
     feedback = [feedback_view(db, row) for row in db.scalars(select(i.InvestigationFeedback).where(
         i.InvestigationFeedback.investigation_id == root.id
     ).order_by(i.InvestigationFeedback.recorded_at.desc()).limit(100))]
+    delivery_status = [delivery_view(db, row) for row in db.scalars(select(i.ReportDelivery).join(i.ReportVersion, i.ReportVersion.id == i.ReportDelivery.version_id)
+                       .where(i.ReportVersion.investigation_id == root.id).order_by(i.ReportDelivery.delivered_at.desc()))]
     log_read(db, actor, root, "reports.list")
-    return {"versions": versions, "requests": requests, "recipients": recipients, "feedback": feedback}
+    return {"versions": versions, "requests": requests, "recipients": recipients, "feedback": feedback, "deliveries": delivery_status}
 
 
 @router.post("/investigations/{investigation_id}/reports", status_code=201)
@@ -150,6 +183,25 @@ def read_report(investigation_id: UUID, version_id: UUID, db: Database, actor: A
     result = report_summary(db, get_version(db, root, version_id), include_snapshot=True)
     log_read(db, actor, root, "reports.read_version")
     return result
+
+
+def export_version(db, version, format):
+    output = jsonable_encoder({**report_summary(db, version, include_snapshot=True),
+                               "investigation_id": version.investigation_id, "created_at": version.recorded_at})
+    ReportExport.model_validate(output)
+    filename = f"tracebite-{version.investigation_id}-v{version.version}.{format}"
+    content = report_pdf(output) if format == "pdf" else json.dumps(output, ensure_ascii=False, indent=2).encode("utf-8")
+    return Response(content, media_type="application/pdf" if format == "pdf" else "application/json",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+
+@router.get("/investigations/{investigation_id}/reports/{version_id}/export/{format}")
+def export_report(investigation_id: UUID, version_id: UUID, format: Literal["pdf", "json"], db: Database, actor: Analyst):
+    root = get_investigation(db, actor, investigation_id)
+    version = get_version(db, root, version_id)
+    output = export_version(db, version, format)
+    log_read(db, actor, root, "reports.export." + format)
+    return output
 
 
 @router.post("/investigations/{investigation_id}/reports/{version_id}/review")
@@ -188,7 +240,7 @@ def deliver_report(investigation_id: UUID, version_id: UUID, data: Recipient, db
         )
         db.add(delivery)
         db.flush()
-    result = {"id": delivery.id, "receipt": delivery.receipt_ref, "status": delivery.status, "simulated": True}
+    result = delivery_view(db, delivery)
     log_read(db, actor, root, "reports.deliver_to_academic_sandbox")
     return result
 
@@ -198,6 +250,45 @@ def sandbox_owner(db, actor):
     if not org or org.kind != "sandbox" or not org.is_synthetic or not actor.is_synthetic:
         raise HTTPException(403, "Use an authorised academic simulation account.")
     return org.id
+
+
+def delivery_view(db, delivery):
+    ack = db.get(i.ReportAcknowledgement, delivery.id)
+    return {"id": delivery.id, "version_id": delivery.version_id, "recipient_id": delivery.recipient_id,
+            "receipt": delivery.receipt_ref, "status": delivery.status, "delivered_at": delivery.delivered_at,
+            "acknowledged_at": ack.recorded_at if ack else None, "simulated": True}
+
+
+def owned_delivery(db, actor, delivery_id, *, lock=False):
+    owner = sandbox_owner(db, actor)
+    query = select(i.ReportDelivery).where(i.ReportDelivery.id == delivery_id, i.ReportDelivery.recipient_id == owner,
+             i.ReportDelivery.is_synthetic.is_(True), i.ReportDelivery.status == "delivered")
+    row = db.scalar(query.with_for_update() if lock else query)
+    if not row:
+        raise HTTPException(404, "Simulated delivery was not found.")
+    return row
+
+
+@router.post("/sandbox/deliveries/{delivery_id}/acknowledge")
+def acknowledge(delivery_id: UUID, db: Database, actor: Authority):
+    delivery = owned_delivery(db, actor, delivery_id, lock=True)
+    ack = db.get(i.ReportAcknowledgement, delivery.id)
+    if not ack:
+        db.add(i.ReportAcknowledgement(delivery_id=delivery.id, acknowledged_by=actor.user_id, is_synthetic=True))
+        db.flush()
+        audit(db, actor, "sandbox.acknowledge", "report_delivery", delivery.id)
+    result = delivery_view(db, delivery)
+    db.commit()
+    return result
+
+
+@router.get("/sandbox/deliveries/{delivery_id}/export/{format}")
+def export_delivered(delivery_id: UUID, format: Literal["pdf", "json"], db: Database, actor: Authority):
+    delivery = owned_delivery(db, actor, delivery_id)
+    output = export_version(db, db.get(i.ReportVersion, delivery.version_id), format)
+    audit(db, actor, "sandbox.export." + format, "report_delivery", delivery.id)
+    db.commit()
+    return output
 
 
 @router.get("/sandbox/inbox")
@@ -213,6 +304,7 @@ def inbox(db: Database, actor: Authority):
                     .where(i.AuthorityEvidenceRequest.delivery_id == delivery.id)
                     .order_by(i.AuthorityEvidenceRequest.recorded_at).limit(20))]
         items.append({"delivery_id": delivery.id, "receipt": delivery.receipt_ref, "received_at": delivery.delivered_at,
+                      "acknowledged_at": delivery_view(db, delivery)["acknowledged_at"],
                       "report": report_summary(db, version, include_snapshot=True), "requests": requests})
     audit(db, actor, "sandbox.read_inbox", "organisation", owner)
     db.commit()

@@ -13,7 +13,7 @@ type Candidate = {
 export type HypothesisRun = {
   id:string; number:number; created_at:string; reused?:boolean;
   result:{
-    outcome:string; ranking_unstable:boolean; leading_source_key:string|null; model_version:string;
+    outcome:string; ranking_unstable:boolean; leading_source_key:string|null; model_version:string; assumptions?:string[];
     hypotheses:Candidate[]; scientific_references:{id:string;title:string;url:string}[];
     sensitivity:{scenario:string; changed:boolean; leading_candidate_keys:string[]}[];
   };
@@ -30,6 +30,7 @@ export function Hypotheses() {
   const [error,setError] = useState('');
   const [pending,setPending] = useState(false);
   const [study,setStudy] = useState('');
+  const [compare,setCompare] = useState<string[]>([]);
 
   async function reload() {
     setHistory((await api<{items:{id:string;number:number;outcome:string}[]}>(base)).items);
@@ -46,6 +47,7 @@ export function Hypotheses() {
         ? await api<HypothesisRun>(base,json('POST',{study_id:study.trim()||undefined}),staff?.csrf_token)
         : await api<HypothesisRun>(base+'/'+value);
       setRun(selected);
+      setCompare(selected.result.hypotheses.filter(item=>item.dimension==='source').slice(0,2).map(item=>item.id));
       if (value==='create') {
         setStatus(selected.reused?'This evidence already has a saved analysis.':'Investigation analysis saved.');
         await reload();
@@ -75,6 +77,7 @@ export function Hypotheses() {
       <Panel className="advisories">
         <h2>Run {run.number} · {name(run.result.outcome)}</h2>
         <p>Model {run.result.model_version}. Scores compare evidence support and have no probability interpretation.</p>
+        <details><summary>Model assumptions</summary><ul>{run.result.assumptions?.map(item=><li key={item}>{item}</li>)}</ul></details>
         {run.result.ranking_unstable && <Notice>Leading candidates change under at least one illustrative sensitivity test.</Notice>}
         <details><summary>Sensitivity scenarios</summary><ul className="record-list">
           {run.result.sensitivity.map(item=><li key={item.scenario}><strong>{name(item.scenario)}</strong>
@@ -82,6 +85,15 @@ export function Hypotheses() {
           </li>)}
         </ul></details>
       </Panel>
+      <Panel><h2>Compare competing hypotheses</h2><div className="work-grid">{[0,1].map(index=>{
+        const candidate=run.result.hypotheses.find(item=>item.id===compare[index]);
+        return <div key={index}><label>Candidate {index+1}<select value={compare[index]||''} onChange={event=>setCompare(previous=>previous.map((value,position)=>position===index?event.target.value:value))}>
+          <option value="">Choose candidate</option>{run.result.hypotheses.filter(item=>item.dimension==='source').map(item=><option value={item.id} key={item.id}>{item.description}</option>)}
+        </select></label>{candidate&&<><strong>{candidate.relative_evidence_points} ordinal points · {name(candidate.support_level)}</strong><p>{candidate.explanation}</p>
+          <h3>Supporting and contradictory evidence</h3><ul>{candidate.signals.map((signal,int)=> <li key={int}>{signal.reason} ({signal.points} points)
+            {[...signal.evidence_ids,...signal.conflict_ids].map((id,key)=><p key={key}><a href={'/api/v1/investigations/'+investigationId+'/evidence?version_id='+id}>Evidence {id.slice(0,8)}</a></p>)}
+          </li>)}</ul><h3>Missing evidence</h3><ul>{candidate.missing_evidence.map(gap=><li key={gap}>{gap}</li>)}</ul></>}</div>;
+      })}</div></Panel>
       <div className="work-grid">{['source','clinical_profile'].map(dimension=><Panel key={dimension}>
         <h2>{dimension==='source'?'Source explanations':'Group-level clinical profiles'}</h2>
         {run.result.hypotheses.filter(item=>item.dimension===dimension).map(item=>
@@ -91,6 +103,7 @@ export function Hypotheses() {
             <ul className="record-list">{item.signals.map((signal,index)=><li key={index}><strong>{signal.reason}</strong>
               <span>{name(signal.group)} · {signal.points} relative points</span>
               {signal.evidence_ids.map(id=><a key={id} href={'/api/v1/investigations/'+investigationId+'/evidence?version_id='+id}>Evidence {id.slice(0,8)}</a>)}
+              {signal.conflict_ids.map(id=><a key={id} href={'/api/v1/investigations/'+investigationId+'/evidence?version_id='+id}>Contradictory evidence {id.slice(0,8)}</a>)}
             </li>)}</ul>
             {!!item.missing_evidence.length && <><h3>Missing evidence</h3><ul>{item.missing_evidence.map(gap=><li key={gap}>{gap}</li>)}</ul></>}
             {!!item.supply_chain_paths.length && <p>{item.supply_chain_paths.length} candidate supply paths. See the saved analysis for attributed path IDs.</p>}

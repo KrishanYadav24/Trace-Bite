@@ -13,6 +13,7 @@ from trace_bite.hypothesis_engine import rank
 from trace_bite.investigation_api import documented, snapshot
 from trace_bite.knowledge import get_retriever
 from trace_bite.outbreak_analysis import ClusterConfig, comparison_study, detect, exposure_intervals, patient_profiles
+from trace_bite.output_statistics import investigation_statistics
 from trace_bite.persistence.models import investigation as i, registry as r
 
 
@@ -71,6 +72,7 @@ def save_run(db, root, actor, *, analysis_time=None, study_id=None, lookback_day
         affected_case_groups=sum(row["affected"] for row in patients.values()),
         screened_case_groups=len(patients),
         candidate_cluster_count=len(clusters["clusters"]),
+        report_statistics=investigation_statistics(scope, patients),
         verified_comparison=study,
         evidence_gaps=[{"id": item["id"], "code": item["code"], "evidence_version_ids": item["evidence_version_ids"]}
                        for item in sorted(scope.findings.values(), key=lambda value: value["id"])

@@ -14,6 +14,7 @@ const display = (value:unknown) => value === null || value === undefined ? '' :
 export function ProfessionalCenter({kind}: {kind?: Kind}) {
   const {staff} = useAuth();
   const [history,setHistory] = useState<Submission[]>([]);
+  const [requests,setRequests] = useState<{id:string;summary:string;requested_at:string;response_submission_id:string|null}[]>([]);
   const [detail,setDetail] = useState<Detail>();
   const [pending,setPending] = useState(false);
   const [initial,setInitial] = useState(true);
@@ -26,6 +27,7 @@ export function ProfessionalCenter({kind}: {kind?: Kind}) {
   async function historyList() {
     const result = await api<{items:Submission[]}>('/submissions' + (kind ? '?kind='+kind : ''));
     setHistory(result.items);
+    if (kind) setRequests((await api<{items:typeof requests}>('/professional-requests')).items);
   }
   async function loadSubmission(id: string) {
     setDetail(await api<Detail>('/submissions/'+id));
@@ -131,6 +133,15 @@ export function ProfessionalCenter({kind}: {kind?: Kind}) {
         </li>)}</ul> : <Notice>{initial?'Loading submissions…':'No submissions in this workspace.'}</Notice>}
       </Panel>
     </div>
+    {kind&&<Panel><h2>Authorised evidence requests</h2>
+      {!requests.length&&<p>No requests have been received.</p>}
+      <ul className="record-list">{requests.map(item=><li key={item.id}><strong>{item.summary}</strong><span>{new Date(item.requested_at).toLocaleString()}</span>
+        {item.response_submission_id?<span>Response linked: {item.response_submission_id}</span>:<form onSubmit={event=>{
+          event.preventDefault();const data=new FormData(event.currentTarget);
+          void actions(async()=>{await api('/professional-requests/'+item.id+'/response',json('POST',{submission_id:data.get('submission_id')}),csrf);await historyList();setMessage('Response linked.');});
+        }}><label>Link a submission<select name="submission_id" required><option value="">Select your submission</option>{history.map(row=><option key={row.id} value={row.id}>{row.id} · {row.state}</option>)}</select></label><Button disabled={pending||!history.length}>Link response</Button></form>}
+      </li>)}</ul>
+    </Panel>}
     {detail && <Panel className="advisories">
       <h2>Extraction for {detail.kind} report</h2>
       <p>Revision {detail.version} · {labels(detail.state)}. {detail.reason}</p>

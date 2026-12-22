@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Prompt 12 · Investigation recommendations and reviewed evidence feedback |
+| Current phase | Prompt 13 · Investigator dashboard and government output system |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | Stakeholder intake, evidence integration and review, candidate clustering, epidemiological summaries, an interactive supply-chain workbench, explainable hypothesis ranking and a simulated report feedback workflow. |
+| Application | Stakeholder intake, evidence integration and review, candidate clustering, epidemiological summaries, an interactive supply-chain workbench, explainable hypothesis ranking a simulated report feedback workflow, scoped dashboards and evidence-linked PDF/JSON exports. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -32,11 +32,12 @@
 - [Evidence integration and investigation workbench](INVESTIGATION_WORKBENCH.md)
 - [Hypothesis reasoning and model assumptions](AI_REASONING_MODEL.md)
 - [Investigation recommendations and evidence feedback](INVESTIGATION_FEEDBACK.md)
+- [Investigator dashboard and academic outputs](INVESTIGATOR_OUTPUTS.md)
 - This project status record
 
 ## Next phase
 
-Continue with the subsequent reporting and evaluation phases. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
+Prompt 14 evaluation and broader acceptance testing remain pending. Docker Compose execution, OCR with local language data and the five-person complaint timing study remain unverified.
 
 ## Update convention
 
@@ -58,3 +59,5 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | Prompt 11 | Implemented grouped ordinal reasoning, sensitivity analysis, separate experimental Bayesian inference, and persisted scoped hypothesis runs. Exercised all six synthetic scenarios. |
 | Prompt 12 | Implemented evidence-gap recommendations, qualitative prioritization, standalone expected information gain, independent report and feedback reviews, simulated delivery, and idempotent reanalysis with versioned reports. The synthetic dairy-batch lead changed after new laboratory evidence was reviewed. |
 | Prompts 11–12 verification | 44 Python tests passed against PostgreSQL, four Playwright tests passed, and the frontend production build succeeded. Migration revision `0010` matches the SQLAlchemy metadata. |
+| Prompt 13 | Implemented live overview and investigation visualizations, evidence-linked report snapshots and PDF/JSON downloads, recommendation dispositions, scoped professional requests, and timestamped simulated acknowledgements. Sample synthetic reports are included. |
+| Prompt 13 verification | 44 Python tests passed against PostgreSQL, five Playwright tests passed, the production build passed, and Alembic revision `0011` matches SQLAlchemy metadata. Two synthetic PDF and JSON report pairs were generated and the PDF pages visually inspected. |
