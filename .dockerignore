@@ -1,0 +1,7 @@
+.git
+.venv
+.env
+.private
+**/node_modules
+**/__pycache__
+synthetic_datasets/expected_results

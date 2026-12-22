@@ -3,11 +3,11 @@
 | Field | State |
 | --- | --- |
 | Project | Foodborne Outbreak Investigator · Team 59 |
-| Current phase | Phase 1 · Database and synthetic evidence foundation complete |
+| Current phase | Prompt 4 · Application foundation |
 | Phase 0 delivery | Six planning documents prepared |
 | Architecture | v1.0 approved for the database foundation |
 | Baseline | Approved master specification v1.0 |
-| Application | PostgreSQL persistence implemented. Stakeholder interfaces, service authorization and investigation workflows remain pending. |
+| Application | React and FastAPI foundation with scoped staff sessions, protected workspaces and private upload staging. |
 | Verified requirements | 0 of 35 across essential, advanced and simulated integration requirements |
 
 ## Delivered
@@ -23,11 +23,12 @@
 - [Repository structure](REPOSITORY_STRUCTURE.md)
 - [PostgreSQL schema, ER diagram, data dictionary and setup](DATABASE_DESIGN.md)
 - [Synthetic dataset and evaluator separation](SYNTHETIC_DATASET_SPEC.md)
+- [Application setup and synthetic accounts](APPLICATION_SETUP.md)
 - This project status record
 
 ## Next phase
 
-Continue Phase 1 with the registry and evidence application services, scoped authorization and retention decisions. Verify the master specification's acceptance criteria through the stakeholder workflow before closing those requirements. The database verification used local PostgreSQL 17.12. Docker Compose execution remains unverified on this host.
+Implement the restaurant and supplier registry workflows. Public complaint intake, professional extraction, analysis and simulated report delivery are pending. Docker Compose execution remains unverified on this host.
 
 ## Update convention
 
@@ -38,3 +39,4 @@ At the end of every subsequent phase, record the phase outcome, verified IDs, ev
 | 0 | Documentation prepared. Implementation and application acceptance testing are pending. |
 | Architecture · 2026-12-21 | v1.0 documents the 15 layers, planned API, stakeholder access controls, offline analysis, Mermaid workflows and target repository structure. Implementation and application acceptance testing are pending. |
 | Phase 1 database · 2026-12-21 | Alembic revision `0002` and fixture `synthetic-v1` validated on PostgreSQL 17.12. Verified migration rollback and upgrade, model parity, deterministic seeding and exports, and database integrity. |
+| Prompt 4 | Implemented the application shell, real staff authentication, organisation scope, audited upload staging and development setup. |

@@ -1,0 +1,43 @@
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './auth';
+import { About, Landing, Login, Pending, Privacy, Protected, UploadStage, Workspace } from './Pages';
+import './styles.css';
+
+function Shell() {
+  const {staff, logout} = useAuth();
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header"><div className="container bar">
+      <Link className="brand" to="/"><span className="brand-icon" aria-hidden="true">+</span> TraceBite</Link>
+      <nav aria-label="Main"><Link to="/report">Report illness</Link><Link to="/track">Track complaint</Link>
+        {staff ? <><Link to="/workspace">Workspace</Link>
+          <button className="sign-in" onClick={() => void logout().catch(() => {})}>Sign out</button></>
+          : <Link className="sign-in" to="/login">Staff sign in</Link>}
+      </nav>
+    </div></header>
+    <main id="main" className="container content">
+      <Routes>
+        <Route path="/" element={<Landing/>}/>
+        <Route path="/report" element={<Pending title="Report suspected foodborne illness" text="Public intake is pending."/ >}/>
+        <Route path="/track" element={<Pending title="Track a complaint" text="Complaint tracking is pending."/ >}/>
+        <Route path="/organizations/register" element={<Pending title="Organisation registration" text="Existing representatives can sign in. Online registration is pending."/ >}/>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/privacy" element={<Privacy/>}/>
+        <Route path="/about" element={<About/>}/>
+        <Route path="/workspace" element={<Protected><Workspace/></Protected>}/>
+        <Route path="/workspace/restaurant" element={<Protected roles={['restaurant_representative']}><Pending title="Restaurant records" text="Registry editing is pending."/></Protected>}/>
+        <Route path="/workspace/supplier" element={<Protected roles={['supplier_representative']}><Pending title="Supplier distribution records" text="Registry editing is pending."/></Protected>}/>
+        <Route path="/workspace/hospital" element={<Protected roles={['hospital_representative']}><UploadStage kind="hospital"/></Protected>}/>
+        <Route path="/workspace/laboratory" element={<Protected roles={['laboratory_representative']}><UploadStage kind="laboratory"/></Protected>}/>
+        <Route path="/workspace/investigations" element={<Protected roles={['investigator','administrator','reviewer']}><Pending title="Investigator workspace" text="Investigation analysis is pending."/></Protected>}/>
+        <Route path="/workspace/inbox" element={<Protected roles={['simulated_reviewer']}><Pending title="Simulated Government Reviewer (Academic)" text="No report delivery is available yet."/></Protected>}/>
+        <Route path="*" element={<Pending title="Page not found" text="Use the navigation to return to the project."/ >}/>
+      </Routes>
+    </main>
+    <footer><div className="container bar"><span>TraceBite · Team 59 academic prototype</span>
+      <nav aria-label="Footer"><Link to="/privacy">Privacy and data use</Link><Link to="/about">About</Link></nav></div></footer>
+  </>;
+}
+
+createRoot(document.getElementById('root')!).render(<BrowserRouter><AuthProvider><Shell/></AuthProvider></BrowserRouter>);

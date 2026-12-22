@@ -49,7 +49,8 @@ def test_seed_counts_labels_and_idempotency(engine, db):
         GROUP BY kind ORDER BY kind
     """)).all() == [("hospital", 3), ("laboratory", 2)]
     for table in Base.metadata.sorted_tables:
-        assert not db.scalar(text(f"SELECT EXISTS (SELECT 1 FROM {table.name} WHERE NOT is_synthetic)"))
+        if "is_synthetic" in table.c:
+            assert not db.scalar(text(f"SELECT EXISTS (SELECT 1 FROM {table.name} WHERE NOT is_synthetic)"))
     assert not seed(engine)
 
 

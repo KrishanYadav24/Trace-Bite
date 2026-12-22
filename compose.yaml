@@ -14,6 +14,39 @@ services:
       retries: 15
     volumes:
       - trace_bite_db:/var/lib/postgresql/data
+  migrate:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    environment:
+      TRACE_BITE_DATABASE_URL: "postgresql+psycopg://trace_bite:${TRACE_BITE_DB_PASSWORD:?set database password}@db:5432/trace_bite"
+    command: ["python", "-m", "alembic", "-c", "database/alembic.ini", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    environment:
+      TRACE_BITE_DATABASE_URL: "postgresql+psycopg://trace_bite:${TRACE_BITE_DB_PASSWORD:?set database password}@db:5432/trace_bite"
+      TRACE_BITE_ENV: development
+      TRACE_BITE_ORIGIN: "http://127.0.0.1:${TRACE_BITE_WEB_PORT:-8080}"
+      TRACE_BITE_PRIVATE_DIR: /app/private
+    volumes:
+      - trace_bite_private:/app/private
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+    ports:
+      - "127.0.0.1:${TRACE_BITE_WEB_PORT:-8080}:80"
+    depends_on:
+      - api
 
 volumes:
   trace_bite_db:
+  trace_bite_private:
